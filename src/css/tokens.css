@@ -1,21 +1,54 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
   --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(97.5% 0.006 240); --color-paper-2: oklch(95% 0.011 245); --color-paper-3: oklch(91.5% 0.017 248);
-  --color-ink: oklch(35% 0.105 256); --color-ink-2: oklch(28% 0.1 257); --color-muted: oklch(49% 0.07 255);
-  --color-rule: oklch(35% 0.105 256 / 0.85); --color-rule-2: oklch(35% 0.105 256 / 0.3);
-  --color-grid: oklch(35% 0.105 256 / 0.06); --color-grid-2: oklch(35% 0.105 256 / 0.14);
-  --color-accent: oklch(35% 0.105 256); --color-accent-ink: oklch(97.5% 0.006 240); --color-focus: oklch(35% 0.105 256);
+
+  /* A4 아침 노트(밝게): 따뜻한 종이색 바탕, 초록 강조 하나 */
+  --color-paper: oklch(97.6% 0.011 88);
+  --color-card: oklch(99.4% 0.008 84);
+  --color-paper-2: oklch(95.5% 0.018 140);
+  --color-paper-3: oklch(93% 0.02 150);
+  --color-code: oklch(96.5% 0.02 160);
+  --color-ink: oklch(21% 0.025 170); --color-ink-2: oklch(31% 0.02 170); --color-muted: oklch(46% 0.024 165);
+  --color-rule: oklch(86.5% 0.022 140); --color-rule-2: oklch(90.5% 0.018 140);
+  --color-accent: oklch(50% 0.13 160); --color-accent-strong: oklch(42% 0.11 162); --color-accent-ink: oklch(99% 0.006 160);
+  --color-accent-soft: oklch(90% 0.07 160); --color-accent-soft-ink: oklch(30% 0.08 162);
+  --color-focus: oklch(50% 0.13 160);
+  --color-error: oklch(52% 0.17 25); --color-success: oklch(45% 0.12 150); --color-unsure: oklch(50% 0.12 70);
+  --color-scrim: oklch(20% 0.03 170 / 0.45);
+  --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.06), 0 8px 20px -14px oklch(40% 0.08 165 / 0.25);
+  --shadow-raised: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 20px 40px -24px oklch(40% 0.08 165 / 0.35);
+
   --font-korean: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-display: "Chakra Petch", var(--font-korean); --font-body: var(--font-korean);
-  --font-outlier: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Roboto Mono", monospace;
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 2px; --shadow-card: none;
-  --tracking-display: -0.012em; --display-weight: 600; --sheet-inset: 20px; --tick: 14px;
+  --font-display: "Study Serif", "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Batang", serif;
+  --font-body: var(--font-korean);
+  --font-outlier: "DM Mono", ui-monospace, "Cascadia Mono", "Roboto Mono", monospace;
+  --radius-card: 16px; --radius-control: 12px; --radius-code: 10px; --radius-pill: 999px;
+  --rule-hair: 1px; --rule-heavy: 2px; --rule-accent: 4px;
+  --tracking-display: -0.01em; --display-weight: 700;
+}
+
+/* A7 명조 제목 다크: 휴대폰이 다크 모드면 짙은 올리브 갈색 바탕에 밝은 초록 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(23% 0.016 115);
+    --color-card: oklch(27% 0.018 115);
+    --color-paper-2: oklch(31% 0.02 118);
+    --color-paper-3: oklch(34% 0.02 125);
+    --color-code: oklch(19% 0.014 120);
+    --color-ink: oklch(94% 0.014 90); --color-ink-2: oklch(84% 0.016 95); --color-muted: oklch(74% 0.02 100);
+    --color-rule: oklch(38% 0.02 120); --color-rule-2: oklch(33% 0.02 120);
+    --color-accent: oklch(76% 0.14 158); --color-accent-strong: oklch(82% 0.12 158); --color-accent-ink: oklch(20% 0.04 160);
+    --color-accent-soft: oklch(36% 0.07 158); --color-accent-soft-ink: oklch(90% 0.08 158);
+    --color-focus: oklch(80% 0.13 158);
+    --color-error: oklch(74% 0.14 25); --color-success: oklch(80% 0.13 150); --color-unsure: oklch(82% 0.12 80);
+    --color-scrim: oklch(8% 0.01 120 / 0.6);
+    --shadow-card: none;
+    --shadow-raised: 0 20px 40px -24px oklch(5% 0.01 120 / 0.8);
+  }
 }

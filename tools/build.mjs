@@ -37,6 +37,12 @@ for (const s of subjects) {
   writeFileSync(join(DIST, 'data', `${s.id}.json`), JSON.stringify(merged[s.id]));
 }
 
+// 제목 명조는 서브셋이다. 데이터 제목에 서브셋에 없는 한글이 생기면 tools/subset-serif.py 를 다시 돌리라고 알린다.
+const serifChars = new Set(readFileSync(join(SRC, 'fonts', 'serif-chars.txt'), 'utf8'));
+const titleText = subjects.map((s) => s.name + s.short).join('') + Object.values(merged).flatMap((m) => m.points.map((p) => p.title)).join('');
+const missing = [...new Set(titleText)].filter((c) => c >= '가' && c <= '힣' && !serifChars.has(c));
+if (missing.length) console.warn(`경고: 제목 명조 서브셋에 없는 글자 ${missing.length}자(${missing.join('')}). python tools/subset-serif.py 를 다시 실행하세요.`);
+
 // 정적 선렌더: 과목 레지스터 + 과목별 출제 포인트 레지스터
 const prio = { must: '반드시', high: '강조', normal: '일반' };
 let pre = `<div class="head"><h1>기말 학습</h1><p>교수가 짚은 출제 포인트를 시험과 같은 형식으로 반복합니다. 문제 풀이는 자바스크립트를 켜야 동작합니다.</p></div>
