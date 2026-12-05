@@ -1,0 +1,10 @@
+[
+ {
+  "id": "C-0001", "subject": "crisis", "pointIds": ["C-fire-elements"], "type": "enumerate",
+  "prompt": "불이 붙을 수 있는 조건인 불의 3요소를 모두 쓰세요.",
+  "k": 3, "n": 3, "answerSet": ["가연물", "점화원", "산소"], "synonyms": {"산소": ["산소공급원"], "점화원": ["열원"]},
+  "sources": [{"doc": "crisis", "page": 43}],
+  "evidence": "교안 43쪽 '불이 붙을 수 있는 조건 — 불의 3요소: 가연물, 점화원, 산소 / 연쇄반응(불의 4요소)'",
+  "generated": true, "reviewed": false
+ }
+]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="build" content="__BUILD__">
+<meta name="theme-color" content="#f5f8fb">
+<meta name="robots" content="noindex">
+<meta name="description" content="자바 심화, 위기대응과 안전관리, 모바일 프로그래밍 기말 출제 포인트를 시험 형식으로 반복하는 학습 앱">
+<title>기말 학습</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/chakra-petch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+<header class="masthead"><div class="masthead__in">
+<a class="mark" href="#/">기말 학습</a>
+<nav class="subjtabs" aria-label="과목">
+<a class="subjtab" href="#/java" data-subject="java">자바</a><a class="subjtab" href="#/crisis" data-subject="crisis">위기대응</a><a class="subjtab" href="#/mobile" data-subject="mobile">모바일</a>
+</nav>
+</div></header>
+<main>
+<div class="skeleton sk" aria-hidden="true"><div class="sk__bar sk__bar--title"></div><div class="sk__bar sk__bar--short"></div><div class="sk__table"><div class="sk__row"></div><div class="sk__row"></div><div class="sk__row"></div><div class="sk__row"></div></div></div>
+<div class="prerender">__PRERENDER__</div>
+<div id="app" aria-live="polite"></div>
+</main>
+<dialog class="sheet" id="source" aria-label="원본 보기">
+<div class="sheet__bar"><span class="sheet__title">원본</span><button class="cmd cmd--quiet" type="button" data-prev>이전 쪽</button><button class="cmd cmd--quiet" type="button" data-next>다음 쪽</button><button class="cmd cmd--quiet" type="button" data-close>닫기</button></div>
+<div class="sheet__body"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden><span>새 버전이 있습니다.</span><button class="cmd" type="button">새로고침</button></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

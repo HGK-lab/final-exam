@@ -1,0 +1,32 @@
+{
+ "docs": {
+  "crisis": {
+   "label": "위기대응 교안",
+   "subject": "crisis"
+  },
+  "java12": {
+   "label": "12장 스레드와 멀티태스킹",
+   "subject": "java"
+  },
+  "java13": {
+   "label": "13장 입출력 스트림과 파일 입출력",
+   "subject": "java"
+  },
+  "mobile04": {
+   "label": "수업자료 4",
+   "subject": "mobile"
+  }
+ },
+ "pages": {
+  "crisis:42": "pages/crisis/crisis-p042.webp",
+  "crisis:43": "pages/crisis/crisis-p043.webp",
+  "crisis:44": "pages/crisis/crisis-p044.webp",
+  "java12:16": "pages/java/java12-p016.webp",
+  "java12:17": "pages/java/java12-p017.webp",
+  "java12:18": "pages/java/java12-p018.webp",
+  "java13:13": "pages/java/java13-p013.webp",
+  "mobile04:5": "pages/mobile/mobile04-p005.webp",
+  "mobile04:6": "pages/mobile/mobile04-p006.webp",
+  "mobile04:7": "pages/mobile/mobile04-p007.webp"
+ }
+}

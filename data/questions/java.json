@@ -1,0 +1,12 @@
+[
+ {
+  "id": "J-0001", "subject": "java", "pointIds": ["J-must-timer"], "type": "code-blank", "variantOf": "J-must-timer",
+  "prompt": "1초마다 n을 출력하는 TimerThread입니다. 빈칸에 들어갈 코드를 쓰세요.",
+  "code": "class TimerThread extends Thread {\n    int n = 0;\n    @Override\n    public void run() {\n        while(true) {\n            System.out.println(n);\n            n++;\n            try {\n                sleep(1000);\n            }\n            catch(InterruptedException e){return;}\n        }\n    }\n}",
+  "blanks": [{"line": 8, "start": 16, "end": 28, "answer": "sleep(1000);", "accept": ["Thread.sleep(1000);"]}],
+  "dim": [{"line": 0, "start": 0, "end": 35}, {"line": 10, "start": 12, "end": 51}],
+  "sources": [{"doc": "java12", "page": 17}],
+  "evidence": "교안 12장 17쪽: try { sleep(1000); // 1초 동안 잠을 잔 후 깨어난다. }",
+  "generated": true, "reviewed": false
+ }
+]

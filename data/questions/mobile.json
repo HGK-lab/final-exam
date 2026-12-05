@@ -1,0 +1,11 @@
+[
+ {
+  "id": "M-0001", "subject": "mobile", "pointIds": ["M-pref-methods"], "type": "method-role",
+  "method": "pref.edit()",
+  "prompt": "SharedPreferences.Editor editor = pref.edit(); 에서 edit() 메서드의 역할과, 수정한 내용을 반영하는 메서드를 서술하세요.",
+  "rubric": ["edit()는 프레퍼런스 객체를 수정할 Editor를 돌려준다", "수정 후 commit() 또는 apply()로 반영(배치 처리)한다", "프레퍼런스는 <키, 값> 조합으로 데이터를 저장한다"],
+  "sources": [{"doc": "mobile04", "page": 6}],
+  "evidence": "수업자료 4, 6쪽: SharedPreferences.Editor editor = pref.edit() — 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 배치 처리",
+  "generated": true, "reviewed": false
+ }
+]

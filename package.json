@@ -1,0 +1,9 @@
+{
+  "name": "final-exam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/simulate-queue.mjs && node tools/check-no-reuse.mjs"
+  }
+}

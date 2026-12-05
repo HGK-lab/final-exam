@@ -1,0 +1,3 @@
+[
+ {"id": "J-must-timer", "subject": "java", "title": "TimerThread 예제 코드 빈칸 (반드시 출제)", "sources": [{"doc": "java12", "page": 17}, {"memo": "자바 시험 범위 메모: 12장 스레드 예제 17쪽 꼭 내신다는 부분"}], "priority": "must", "status": "confirmed"}
+]
