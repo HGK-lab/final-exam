@@ -153,3 +153,6 @@ fieldset.opts { padding: 0; margin: 0; }
 .fieldset { border: 0; padding: 0; margin: 0; }
 .fieldset legend { padding: 0; margin-bottom: var(--space-xs); }
 .opt--box { border: var(--rule-hair) solid var(--color-rule); min-width: 88px; }
+.mark { display: inline-flex; align-items: center; min-height: 44px; }
+.subjtab { min-height: 44px; }
+.register td a { display: inline-flex; align-items: center; min-height: 44px; }

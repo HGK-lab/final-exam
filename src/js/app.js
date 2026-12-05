@@ -320,8 +320,8 @@ function renderSheet() {
       body.querySelector('[data-page-loading]')?.remove();
     });
     img.addEventListener('error', () => {
-      body.querySelector('[data-page-loading]').innerHTML = navigator.onLine
-        ? '이미지를 불러오지 못했습니다. 잠시 후 다시 열어 보세요.'
+      body.querySelector('[data-page-loading]').textContent = navigator.onLine
+        ? '이미지를 불러오지 못했습니다. 인터넷이 끊겼다면 연결된 상태에서 과목 화면의 오프라인 저장을 먼저 눌러 주세요.'
         : '오프라인입니다. 과목 화면에서 오프라인 저장을 하면 원본을 볼 수 있습니다.';
     });
     img.src = src;
