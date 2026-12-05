@@ -473,7 +473,10 @@ function showUpdate(worker) {
   sw.waiting = worker;
   toast.hidden = false;
 }
+// 새로고침은 사용자가 토스트를 눌러 업데이트를 요청했을 때만 한다(첫 설치 때 controllerchange 로 저절로 새로고침되지 않게).
+let updateRequested = false;
 toast.querySelector('button').addEventListener('click', () => {
+  updateRequested = true;
   sw.waiting?.postMessage('SKIP_WAITING');
   toast.hidden = true;
 });
@@ -481,7 +484,7 @@ toast.querySelector('button').addEventListener('click', () => {
 if ('serviceWorker' in navigator) {
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloaded) return;
+    if (reloaded || !updateRequested) return;
     reloaded = true;
     location.reload();
   });
