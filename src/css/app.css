@@ -156,3 +156,10 @@ fieldset.opts { padding: 0; margin: 0; }
 .mark { display: inline-flex; align-items: center; min-height: 44px; }
 .subjtab { min-height: 44px; }
 .register td a { display: inline-flex; align-items: center; min-height: 44px; }
+.qfig { grid-template-columns: minmax(0, 1fr); }
+.qfig > *, .qfig__form > *, .reveal > * { min-width: 0; }
+.qfig__form { display: grid; gap: var(--space-md); min-width: 0; }
+.sheet__bar { flex-wrap: wrap; }
+.sheet__title { flex: 1 1 100%; }
+.sheet__bar .cmd { flex: 1 1 0; min-width: 0; padding: 0 var(--space-xs); }
+@media (min-width: 40rem) { .sheet__title { flex: 1 1 auto; } .sheet__bar .cmd { flex: none; padding: 0 var(--space-lg); } }
