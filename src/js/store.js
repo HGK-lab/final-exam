@@ -18,8 +18,14 @@ export function load(subject) {
   return migrate(read(PREFIX + subject));
 }
 
+// 저장 한도 초과·사생활 보호 모드에서도 풀이가 멈추지 않게 실패는 false 로 돌려준다
 export function save(subject, state) {
-  localStorage.setItem(PREFIX + subject, JSON.stringify(state));
+  try {
+    localStorage.setItem(PREFIX + subject, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function exportAll() {

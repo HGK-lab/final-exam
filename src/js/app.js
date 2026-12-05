@@ -279,11 +279,18 @@ function wireQuestion() {
     b.addEventListener('click', () => {
       const st = store.load(subject);
       record(st, q, b.dataset.grade, Date.now());
-      store.save(subject, st);
+      if (!store.save(subject, st)) alertSaveFailed();
       location.hash = `#/${subject}/drill?t=${st.turn}`;
     }),
   );
   art.querySelector('[data-source]').addEventListener('click', () => openSource(q));
+}
+
+function alertSaveFailed() {
+  const t = document.getElementById('toast');
+  t.querySelector('span').textContent = '기록을 저장하지 못했습니다. 저장 공간을 확인하고 기록 백업을 해 두세요.';
+  t.querySelector('button').hidden = true;
+  t.hidden = false;
 }
 
 // ---------- original page sheet ----------
@@ -433,7 +440,9 @@ function wireMisc() {
 }
 
 // ---------- router ----------
+let routeSeq = 0;
 async function route() {
+  const seq = ++routeSeq;
   const hash = location.hash.replace(/^#\/?/, '').split('?')[0];
   const [a, b, c] = hash.split('/');
   app.setAttribute('aria-busy', 'true');
@@ -449,6 +458,7 @@ async function route() {
   } catch (err) {
     html = errorState('데이터를 불러오지 못했습니다', navigator.onLine ? `서버 응답을 읽지 못했습니다 (${err.message}).` : '오프라인이고, 이 화면의 데이터가 아직 저장되지 않았습니다. 온라인에서 한 번 열어 주세요.', location.hash || '#/');
   }
+  if (seq !== routeSeq) return; // 그사이 다른 화면으로 이동함
   app.innerHTML = html;
   app.removeAttribute('aria-busy');
   document.documentElement.classList.add('ready');
@@ -477,7 +487,8 @@ function showUpdate(worker) {
 let updateRequested = false;
 toast.querySelector('button').addEventListener('click', () => {
   updateRequested = true;
-  sw.waiting?.postMessage('SKIP_WAITING');
+  if (sw.waiting) sw.waiting.postMessage('SKIP_WAITING');
+  else location.reload();
   toast.hidden = true;
 });
 

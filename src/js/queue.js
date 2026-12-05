@@ -22,8 +22,14 @@ export function emptyState() {
 export function migrate(raw) {
   if (!raw || typeof raw !== 'object') return emptyState();
   const s = { ...emptyState(), ...raw };
-  if (typeof s.q !== 'object' || s.q === null) s.q = {};
+  if (typeof s.q !== 'object' || s.q === null || Array.isArray(s.q)) s.q = {};
+  for (const [id, rec] of Object.entries(s.q)) {
+    if (!rec || !Array.isArray(rec.h)) delete s.q[id];
+    else s.q[id] = { h: rec.h.filter((r) => r === 'right' || r === 'unsure' || r === 'wrong'), t: Number(rec.t) || 0, n: Number(rec.n) || 0 };
+  }
   if (!Array.isArray(s.reinsert)) s.reinsert = [];
+  s.reinsert = s.reinsert.filter((r) => r && typeof r.id === 'string' && Number.isFinite(r.due));
+  if (!Number.isFinite(s.turn)) s.turn = 0;
   s.schemaVersion = SCHEMA_VERSION;
   return s;
 }

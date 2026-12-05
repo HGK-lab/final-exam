@@ -1,7 +1,7 @@
 // src/ + data/ + pages/ 를 dist/ 로 묶는다. 과목별 data 병합, 정적 선렌더(스크립트 꺼도 내용 보임), SW 셸 목록·빌드 해시 주입.
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -58,7 +58,8 @@ for (const s of subjects) {
 // 빌드 해시: sw.js·index.html 을 뺀 dist 내용 + index 템플릿 + sw 템플릿
 const hash = createHash('sha256');
 const files = walk(DIST).sort();
-for (const f of files) hash.update(relative(DIST, f)).update(readFileSync(f));
+// 경로 구분자를 '/' 로 맞춰 Windows 와 CI(Linux) 빌드의 해시가 같게 한다
+for (const f of files) hash.update(relative(DIST, f).split(sep).join('/')).update(readFileSync(f));
 hash.update(readFileSync(join(SRC, 'index.html'))).update(readFileSync(join(SRC, 'sw.js'))).update(pre);
 const BUILD = hash.digest('hex').slice(0, 10);
 
