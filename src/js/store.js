@@ -1,5 +1,5 @@
 // 진행 기록 저장. 키는 exam-app:{subject} 로 고정하고, 버전은 값 안의 schemaVersion 으로만 관리한다.
-import { emptyState, migrate, SCHEMA_VERSION } from './queue.js';
+import { migrate, SCHEMA_VERSION } from './queue.js';
 
 export const SUBJECT_IDS = ['java', 'crisis', 'mobile'];
 const PREFIX = 'exam-app:';
@@ -50,9 +50,6 @@ export function importAll(text) {
   return n;
 }
 
-export function reset(subject) {
-  save(subject, emptyState());
-}
 
 export function probeCount() {
   const v = read(PROBE_KEY);
