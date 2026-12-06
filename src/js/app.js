@@ -118,11 +118,11 @@ async function subjectView(id) {
   d.questions.forEach((q) => q.pointIds.forEach((pid) => byPoint.get(pid)?.push(q)));
   const lastOf = (qs) => RESULT[lastResult(qs, st)] || '–';
   const rows = d.points
-    .map((p) => {
+    .map((p, i) => {
       const qs = byPoint.get(p.id) || [];
       const pr = PRIO[p.priority] || p.priority;
       const tent = p.status === 'tentative' ? ' <span class="flag flag--plain">미확정 범위</span>' : '';
-      return `<tr><td class="num">${esc(p.id)}</td><td><a href="#/learn/${id}/${encodeURIComponent(p.id)}">${esc(p.title)}</a>${tent}</td><td>${pr}</td><td class="num">${qs.length}</td><td>${lastOf(qs)}</td></tr>`;
+      return `<tr><td class="num">${i + 1}</td><td><a href="#/learn/${id}/${encodeURIComponent(p.id)}">${esc(p.title)}</a>${tent}</td><td>${pr}</td><td class="num">${qs.length}</td><td>${lastOf(qs)}</td></tr>`;
     })
     .join('');
   return `${subjSwitch(list, id, (x) => `#/${x}`)}<div class="head"><h1>${esc(s.short)}</h1><p>${esc(s.scope)}</p><p>${esc(s.format)}</p></div>
@@ -197,7 +197,7 @@ async function noteView(id, pid) {
   if (!s) return errorState('없는 과목입니다', `주소의 과목 이름(${id})을 찾지 못했습니다.`, '#/');
   const d = await subjectData(id);
   const p = d.points.find((x) => x.id === pid);
-  if (!p) return errorState('출제 포인트를 찾지 못했습니다', `${pid} 포인트가 이 과목에 없습니다. 범위가 바뀌어 빠진 포인트일 수 있습니다.`, `#/learn/${id}`);
+  if (!p) return errorState('출제 포인트를 찾지 못했습니다', '주소의 포인트가 이 과목에 없습니다. 범위가 바뀌어 빠진 포인트일 수 있습니다.', `#/learn/${id}`);
   rememberSubject(id);
   const qs = questionsOf(d, p.id);
   const last = lastResult(qs, store.load(id));
@@ -355,13 +355,13 @@ async function questionView(id, qid, pid) {
   const d = await subjectData(id);
   if (!d.questions.length) return subjectView(id);
   const point = pid ? d.points.find((x) => x.id === pid) : null;
-  if (pid && !point) return errorState('출제 포인트를 찾지 못했습니다', `${pid} 포인트가 이 과목에 없습니다.`, `#/${id}`);
+  if (pid && !point) return errorState('출제 포인트를 찾지 못했습니다', '주소의 포인트가 이 과목에 없습니다. 범위가 바뀌어 빠진 포인트일 수 있습니다.', `#/${id}`);
   const pool = forPoint(d.questions, pid);
   if (!pool.length) return noteView(id, pid);
   const st = store.load(id);
   const q = qid ? d.questions.find((x) => x.id === qid) : pick(pool, st, Date.now(), { mustIds: mustIds(d) });
-  if (!q) return errorState('문제를 찾지 못했습니다', `${qid} 번호의 문제가 이 과목에 없습니다. 범위가 바뀌어 빠진 문제일 수 있습니다.`, `#/${id}`);
-  const tags = [`<span class="flag">AI 예상문제</span>`, q.reviewed ? '' : `<span class="flag">미검토</span>`, d.points.some((p) => q.pointIds.includes(p.id) && p.status === 'tentative') ? `<span class="flag">미확정 범위</span>` : '', `<span class="flag flag--plain">${TYPE_LABEL[q.type] || q.type}</span>`, `<span class="flag flag--plain num">${esc(q.id)}</span>`].join('');
+  if (!q) return errorState('문제를 찾지 못했습니다', '주소의 문제가 이 과목에 없습니다. 범위가 바뀌어 빠진 문제일 수 있습니다.', `#/${id}`);
+  const tags = [`<span class="flag">AI 예상문제</span>`, q.reviewed ? '' : `<span class="flag">미검토</span>`, d.points.some((p) => q.pointIds.includes(p.id) && p.status === 'tentative') ? `<span class="flag">미확정 범위</span>` : '', `<span class="flag flag--plain">${TYPE_LABEL[q.type] || q.type}</span>`, `<span class="flag flag--plain"><span><span class="num">${d.questions.length}</span>문제 중 <span class="num">${d.questions.indexOf(q) + 1}</span>번</span></span>`].join('');
   const scope = point
     ? `<div class="drillscope"><span class="faint">포인트 문제 <span class="num">${pool.length}</span>개만 풉니다</span><a class="link" href="#/learn/${id}/${encodeURIComponent(point.id)}">노트로 돌아가기</a><a class="link" href="#/${id}/drill">과목 전체 풀기</a></div>`
     : '';

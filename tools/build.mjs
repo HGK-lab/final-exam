@@ -52,7 +52,7 @@ let pre = `<div class="head"><h1>기말 학습</h1><p>교수가 짚은 출제 �
 for (const s of subjects) {
   const { points, questions } = merged[s.id];
   const rows = points
-    .map((p) => `<tr><td class="num">${esc(p.id)}</td><td>${esc(p.title)}</td><td>${prio[p.priority] || esc(p.priority)}</td><td class="num">${questions.filter((q) => q.pointIds.includes(p.id)).length}</td></tr>`)
+    .map((p, i) => `<tr><td class="num">${i + 1}</td><td>${esc(p.title)}</td><td>${prio[p.priority] || esc(p.priority)}</td><td class="num">${questions.filter((q) => q.pointIds.includes(p.id)).length}</td></tr>`)
     .join('');
   pre += `<section class="section" id="p-${s.id}"><h2>${esc(s.short)}</h2><p class="faint">${esc(s.format)}</p>${
     points.length
