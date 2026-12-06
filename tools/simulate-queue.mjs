@@ -1,5 +1,5 @@
 // AC6 반복 출제 시나리오 검사. 실패하면 exit 1.
-import { emptyState, pick, record, COOLDOWN } from '../src/js/queue.js';
+import { emptyState, pick, record, forPoint, COOLDOWN } from '../src/js/queue.js';
 
 let failures = 0;
 const check = (name, ok, detail = '') => {
@@ -88,6 +88,28 @@ for (const r of [0, 0.5, 0.99]) {
     for (let j = 1; j <= COOLDOWN; j += 1) if (seen[i + j] === seen[i]) ok = false;
   }
   check('쿨다운 3문항', ok);
+}
+
+// 6) 포인트별 풀기: 걸러 낸 목록에서만 나오고, 다른 포인트의 오답 재출제는 끼어들지 않는다
+{
+  const qs = mk(8, (i) => ({ pointIds: [i < 3 ? 'PA' : 'PB'] }));
+  const only = forPoint(qs, 'PA');
+  check('forPoint 걸러 내기', only.length === 3 && only.every((q) => q.pointIds.includes('PA')), `${only.length}개`);
+  check('forPoint 빈 pointId 는 전체', forPoint(qs, '').length === qs.length);
+  const s = emptyState();
+  let now = 0;
+  const other = qs.find((q) => q.pointIds.includes('PB'));
+  record(s, other, 'wrong', now, fixedRng(0));
+  let leaked = 0;
+  for (let i = 0; i < 20; i += 1) {
+    now += 1000;
+    const q = pick(only, s, now);
+    if (!q.pointIds.includes('PA')) leaked += 1;
+    record(s, q, i % 3 ? 'right' : 'wrong', now, fixedRng(0));
+  }
+  check('포인트 밖 문제 0', leaked === 0, `${leaked}회`);
+  const one = forPoint(qs, 'PA').slice(0, 1);
+  check('문제 1개 포인트도 계속 나온다', pick(one, s, now + 1)?.id === one[0].id);
 }
 
 if (failures) {

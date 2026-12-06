@@ -110,6 +110,13 @@ export function record(state, question, result, now, rng = Math.random) {
   return state;
 }
 
+// 한 출제 포인트의 문제만 남긴다. pointId 가 없으면 과목 전체를 그대로 돌려준다.
+// 걸러 낸 목록을 pick 에 넘기면 다른 포인트의 오답 재출제(reinsert)는 건너뛰고, 기록은 과목 상태에 그대로 쌓인다.
+export function forPoint(questions, pointId) {
+  if (!pointId) return questions;
+  return questions.filter((q) => (q.pointIds || []).includes(pointId));
+}
+
 export function summary(questions, state) {
   let seen = 0;
   let right = 0;
