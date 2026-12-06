@@ -98,8 +98,7 @@
    {
     "prompt": "2~3번 줄이 하는 일을 서술하세요.",
     "rubric": [
-     "입력한 글(txt01, txt02)을 \"editText01\", \"editText02\" 키에 넣기",
-     "<키, 값> 조합으로 넣기"
+     "입력한 글(txt01, txt02)을 \"editText01\", \"editText02\" 키에 넣기"
     ]
    },
    {
@@ -149,50 +148,6 @@
    }
   ],
   "evidence": "수업자료 4, 17쪽: 데이터 읽기 Context.openFileInput() 메소드 호출, FileInputStream 오브젝트를 얻어서 처리 / 데이터 쓰기 Context.openFileOutput() 메소드 호출, FileOutputStream. 31쪽: InputStream과 OutputStream의 인스턴스를 받아오는 부분",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0006",
-  "subject": "mobile",
-  "pointIds": [
-   "M-raw",
-   "M-file-io"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 7에서 저장된 메모를 여는 코드입니다. 물음에 답하세요.",
-  "code": "try {\n    in = openFileInput(LOCAL_FILE);\n} catch (FileNotFoundException e) {\n    in = getResources().openRawResource(R.raw.raw_data);\n}",
-  "parts": [
-   {
-    "prompt": "이 코드가 처음 실행할 때와 저장된 메모가 있을 때 각각 어떤 파일을 여는지 서술하세요.",
-    "rubric": [
-     "저장된 메모 파일(LOCAL_FILE)이 있으면 그 파일 열기",
-     "처음 실행이라 파일이 없으면 FileNotFoundException 발생, res/raw의 raw_data(원본 파일) 열기"
-    ]
-   },
-   {
-    "prompt": "4번 줄의 openRawResource()에 무엇을 넘기는지와 raw 파일의 특징을 서술하세요.",
-    "rubric": [
-     "파일명 대신 리소스 ID(R.raw.raw_data) 전달",
-     "res/raw 파일은 읽기 전용(수정 불가)"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 18
-   },
-   {
-    "doc": "mobile04",
-    "page": 19
-   },
-   {
-    "doc": "mobile04",
-    "page": 31
-   }
-  ],
-  "evidence": "수업자료 4, 31쪽: in = openFileInput(LOCAL_FILE); catch (FileNotFoundException e) { in = getResources().openRawResource(R.raw.raw_data); }. 18쪽: res/raw, 읽을 수만 있음, 매개변수로 파일명 대신 리소스 ID 지정. 19쪽: 작성한 내용이 없는 경우 원본 파일(raw/raw_data.txt)을 보여줌",
   "generated": true,
   "reviewed": true
  },
@@ -316,11 +271,11 @@
   ],
   "type": "method-role",
   "method": "생명주기",
-  "prompt": "액티비티가 실행되어 화면에 보이기까지 호출되는 생명주기 메서드를 순서대로 쓰고, 실행 중에 다른 액티비티가 앞으로 와 화면이 가려졌다가 사용자가 돌아오면 어떤 메서드가 호출되는지 서술하세요.",
+  "prompt": "액티비티가 실행되어 화면에 보이기까지 호출되는 생명주기 메서드를 순서대로 쓰세요. 또 실행 중에 다른 액티비티가 앞으로 오면 호출되는 메서드와, 화면이 아직 보이는 그 상태에서 사용자가 바로 돌아오면 호출되는 메서드를 쓰세요.",
   "rubric": [
    "실행: onCreate() → onStart() → onResume() 순서",
    "다른 액티비티가 앞으로 오면 onPause() 호출",
-   "사용자가 돌아오면 onResume()이 호출되어 다시 실행 중(보이지 않게 되어 onStop()까지 갔다면 onRestart() → onStart() → onResume())"
+   "사용자가 돌아오면 onResume() 호출, 다시 실행 중"
   ],
   "sources": [
    {
@@ -329,86 +284,6 @@
    }
   ],
   "evidence": "수업자료 4, 21쪽 액티비티 생명주기 그림: Activity launched → onCreate() → onStart() → onResume() → Activity running, Another activity comes into the foreground → onPause(), User returns to the activity → onResume(), The activity is no longer visible → onStop(), User navigates to the activity → onRestart() → onStart()",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0012",
-  "subject": "mobile",
-  "pointIds": [
-   "M-lifecycle",
-   "M-file-io"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 7에서 onPause()를 오버라이딩한 코드입니다. 물음에 답하세요.",
-  "code": "String s = edit01.getText().toString();\nif (s.length() == 0) {\n    deleteFile(LOCAL_FILE);\n    return;\n}\nOutputStream out = openFileOutput(LOCAL_FILE, MODE_PRIVATE);",
-  "parts": [
-   {
-    "prompt": "메모 칸이 빈 채로 앱을 나가면 어떻게 되는지 서술하세요.",
-    "rubric": [
-     "입력 글의 길이가 0이면 저장 파일(LOCAL_FILE)을 deleteFile()로 지우고 종료",
-     "그래서 다음 실행 때는 원본 raw 파일 내용 표시"
-    ]
-   },
-   {
-    "prompt": "6번 줄의 MODE_PRIVATE의 뜻과, 저장을 onPause()에서 하는 이유를 서술하세요.",
-    "rubric": [
-     "MODE_PRIVATE는 다른 어플에서 접근 불가",
-     "onPause()는 화면을 떠날 때(재개 전) 호출되어 데이터 저장에 적합",
-     "그래서 다시 실행하면 마지막에 작성한 내용 표시"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 16
-   },
-   {
-    "doc": "mobile04",
-    "page": 32
-   }
-  ],
-  "evidence": "수업자료 4, 32쪽: if(s.length() == 0) { deleteFile(LOCAL_FILE); return; } OutputStream out = openFileOutput(LOCAL_FILE, MODE_PRIVATE); MODE_PRIVATE 다른 어플에서 접근 불가, onPause() 재개되기 전 데이터 저장. 16쪽: 재시작 시 이전 실행 시 최종 작성한 결과를 보여주도록 함",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0013",
-  "subject": "mobile",
-  "pointIds": [
-   "M-streams"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 7에서 파일 내용을 읽어 메모 칸에 채우는 코드입니다. 물음에 답하세요.",
-  "code": "reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));\nString s;\nwhile ((s = reader.readLine()) != null) {\n    edit01.append(s);\n    edit01.append(\"\\n\");\n}",
-  "parts": [
-   {
-    "prompt": "BufferedReader가 어떤 클래스인지 서술하세요.",
-    "rubric": [
-     "Reader 스트림에 버퍼링 기능을 추가한 입력 스트림 클래스"
-    ]
-   },
-   {
-    "prompt": "3~6번 줄이 하는 일을 서술하세요.",
-    "rubric": [
-     "readLine()으로 파일을 한 줄씩 읽기",
-     "읽은 줄과 줄바꿈을 edit01에 덧붙이기",
-     "더 읽을 줄이 없어 null이 나오면 반복 종료"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 30
-   },
-   {
-    "doc": "mobile04",
-    "page": 31
-   }
-  ],
-  "evidence": "수업자료 4, 31쪽: reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)); while ((s = reader.readLine()) != null) { edit01.append(s); edit01.append(\"\\n\"); } — readLine() 메소드를 이용하여 한줄씩 읽어서 처리. 30쪽: BufferedReader — Reader 스트림에 버퍼링 기능을 추가한 입력 스트림 클래스",
   "generated": true,
   "reviewed": true
  },
@@ -492,8 +367,7 @@
   "rubric": [
    "\"onClick\" 메시지를 토스트 알림으로 출력",
    "세 번째 인자는 메시지 길이(표시 시간)",
-   "Toast.LENGTH_SHORT 또는 Toast.LENGTH_LONG 사용",
-   "show()를 불러야 화면에 표시"
+   "Toast.LENGTH_SHORT 또는 Toast.LENGTH_LONG 사용"
   ],
   "sources": [
    {
@@ -625,15 +499,14 @@
    "M-touch"
   ],
   "type": "code-explain",
-  "prompt": "실습 9의 터치 이벤트 처리 코드 일부입니다. 물음에 답하세요.",
+  "prompt": "수업자료 5, 32쪽에 실린 터치 이벤트 코드 일부입니다(12/06 공지의 실습 코드는 ACTION_MOVE에서 좌표를 표시). 물음에 답하세요.",
   "code": "if (event.getAction() == MotionEvent.ACTION_DOWN) {\n    text01.setText(\"ACTION_DOWN\");\n    return true;\n}\nif (event.getAction() == MotionEvent.ACTION_MOVE) {\n    text01.setText(\"ACTION_MOVE\");\n    return true;\n}",
   "parts": [
    {
-    "prompt": "ACTION_DOWN, ACTION_MOVE, ACTION_UP이 각각 언제 발생하는지 서술하세요.",
+    "prompt": "ACTION_DOWN과 ACTION_MOVE가 각각 언제 발생하는지 서술하세요.",
     "rubric": [
      "ACTION_DOWN: 터치할 때(누를 때)",
-     "ACTION_MOVE: 터치한 상태로 움직일 때",
-     "ACTION_UP: 뗄 때"
+     "ACTION_MOVE: 터치한 상태로 움직일 때"
     ]
    },
    {
@@ -664,31 +537,36 @@
   "pointIds": [
    "M-touch"
   ],
-  "type": "method-role",
-  "method": "getX() / getY()",
-  "prompt": "onTouch(View v, MotionEvent event)에서 사용자가 터치한 위치의 좌표를 얻는 방법을 서술하세요.",
-  "rubric": [
-   "event.getX(), event.getY()로 터치한 뷰 안에서의 x, y 좌표 얻기",
-   "event.getRawX(), event.getRawY()로 화면 전체 기준 좌표 얻기",
-   "좌표는 MotionEvent 객체(event)에서 꺼내기"
-  ],
+  "type": "code-explain",
+  "prompt": "12/06 공지에 실린 이벤트 실습 코드의 onTouch() 일부입니다. 물음에 답하세요.",
   "sources": [
    {
     "doc": "mobile05",
     "page": 32
    },
    {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "18:03"
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "18:12"
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    }
   ],
-  "evidence": "수업자료 5, 32쪽: onTouch(View v, MotionEvent event). 12/02 수업 대본 18:03~18:12: 실습하면서 리턴값 제어, 2중 등록, 좌표 처리 코드를 진행했다(수업 실습)",
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: ACTION_MOVE에서 int rawX = (int)event.getRawX(); int rawY = (int)event.getRawY(); int x = (int)event.getX(); int y = (int)event.getY(); text01.setText(\"getRawX/Y ... getX/Y ...\"). 수업자료 5, 32쪽: ACTION_MOVE 터치한 상태로 움직일 때",
   "generated": true,
-  "reviewed": true
+  "reviewed": true,
+  "code": "if (event.getAction() == MotionEvent.ACTION_MOVE) {\n    int rawX = (int) event.getRawX();\n    int rawY = (int) event.getRawY();\n    int x = (int) event.getX();\n    int y = (int) event.getY();",
+  "parts": [
+   {
+    "prompt": "2~3번 줄과 4~5번 줄이 얻는 좌표의 차이를 서술하세요.",
+    "rubric": [
+     "getRawX()·getRawY(): 화면 전체 기준 좌표",
+     "getX()·getY(): 터치한 뷰(텍스트뷰) 안 기준 좌표"
+    ]
+   },
+   {
+    "prompt": "이 코드가 언제 실행되는지 서술하세요.",
+    "rubric": [
+     "텍스트뷰를 터치한 상태로 움직일 때(ACTION_MOVE)"
+    ]
+   }
+  ]
  },
  {
   "id": "M-0022",
@@ -698,21 +576,20 @@
    "M-listeners"
   ],
   "type": "code-explain",
-  "prompt": "한 버튼에 클릭과 롱클릭 리스너를 둘 다 등록한 코드입니다. 물음에 답하세요.",
-  "code": "btn02.setOnClickListener(this);\nbtn02.setOnLongClickListener(this);\n\npublic boolean onLongClick(View v) {\n    Toast.makeText(this, \"onLongClick\", Toast.LENGTH_LONG).show();\n    return false;\n}",
+  "prompt": "12/06 공지에 실린 이벤트 실습 코드 일부입니다. btn01에 두 리스너를 함께 등록했습니다. 물음에 답하세요.",
+  "code": "btn01.setOnClickListener(this);\nbtn01.setOnLongClickListener(this);\n\npublic boolean onLongClick(View v) {\n    Toast.makeText(this, \"onLongClick\", Toast.LENGTH_LONG).show();\n    return true;\n}",
   "parts": [
    {
-    "prompt": "btn02를 길게 눌렀다 떼면 어떤 토스트가 나오는지 서술하세요. onClick()은 \"onClick\" 토스트를 띄웁니다.",
+    "prompt": "btn01을 길게 눌렀다 떼면 어떤 토스트가 나오는지 서술하세요. onClick()은 \"onClick\" 토스트를 띄웁니다.",
     "rubric": [
-     "\"onLongClick\" 토스트 표시",
-     "onLongClick()이 false를 돌려줘 이벤트를 소비하지 않았으므로 손을 뗄 때 onClick()도 호출, \"onClick\" 토스트도 표시"
+     "\"onLongClick\" 토스트만 표시",
+     "onLongClick()이 true를 돌려줘 이벤트를 소비했으므로 손을 떼도 onClick() 미호출"
     ]
    },
    {
-    "prompt": "6번 줄을 return true;로 바꾸면 결과가 어떻게 달라지는지 서술하세요.",
+    "prompt": "6번 줄을 return false;로 바꾸면 결과가 어떻게 달라지는지 서술하세요.",
     "rubric": [
-     "true는 롱클릭에서 이벤트를 다 처리(소비)했다는 뜻",
-     "그래서 onClick()은 미호출, \"onLongClick\" 토스트만 표시"
+     "false는 이벤트를 소비하지 않은 것이라 손을 뗄 때 onClick()도 호출, \"onLongClick\"에 이어 \"onClick\" 토스트도 표시"
     ]
    }
   ],
@@ -722,11 +599,14 @@
     "page": 30
    },
    {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
     "transcript": "모바일 프로그래밍 기초_261202.txt",
     "time": "18:03"
    }
   ],
-  "evidence": "수업자료 5, 30쪽: public boolean onLongClick(View v) { Toast.makeText(this, \"onLongClick\", Toast.LENGTH_LONG).show(); return false; }. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때(수업 실습)",
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); onLongClick() { Toast.makeText(this, \"onLongClick\", ...).show(); return true; }. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때",
   "generated": true,
   "reviewed": true
  },
@@ -738,11 +618,10 @@
   ],
   "type": "method-role",
   "method": "onTouch() 리턴값",
-  "prompt": "onTouch()가 ACTION_DOWN에서 true를 돌려줄 때와 false를 돌려줄 때 그 뒤의 ACTION_MOVE, ACTION_UP 처리가 어떻게 다른지 서술하세요.",
+  "prompt": "실습 텍스트뷰(text01)에 등록한 onTouch()가 ACTION_DOWN에서 true를 돌려줄 때와 false를 돌려줄 때, 그 뒤의 ACTION_MOVE, ACTION_UP 처리가 어떻게 다른지 서술하세요.",
   "rubric": [
    "true는 이벤트를 소비했다는 뜻이라 뒤이은 ACTION_MOVE, ACTION_UP도 같은 리스너로 전달",
-   "false면 이벤트를 소비하지 않은 것이라, 실습의 텍스트뷰처럼 스스로 터치를 처리하지 않는 뷰에서는 뒤이은 MOVE, UP이 이 리스너로 미전달",
-   "실습 코드가 각 동작에서 return true를 하는 이유"
+   "false면 이벤트를 소비하지 않은 것이라, 스스로 터치를 처리하지 않는 텍스트뷰에는 뒤이은 MOVE, UP 미전달"
   ],
   "sources": [
    {
@@ -750,11 +629,10 @@
     "page": 32
    },
    {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "18:03"
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    }
   ],
-  "evidence": "수업자료 5, 32쪽: ACTION_DOWN, ACTION_MOVE, ACTION_UP 처리 뒤 return true; 마지막 return false;. 12/02 수업 대본 18:03: 리턴값이 제어하는 거(수업 실습)",
+  "evidence": "수업자료 5, 32쪽과 12/06 최종 공지 이벤트 실습 코드: ACTION_DOWN, ACTION_MOVE, ACTION_UP 처리 뒤 각각 return true; 마지막 return false;",
   "generated": true,
   "reviewed": true
  },
@@ -964,11 +842,125 @@
     "page": 31
    },
    {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "18:03"
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    }
   ],
-  "evidence": "수업자료 5, 31쪽: onKey() — KEYCODE_VOLUME_UP / DOWN 처리 후 return false;. 12/02 수업 대본 18:03: 리턴값이 제어하는 거(수업 실습)",
+  "evidence": "수업자료 5, 31쪽과 12/06 최종 공지 이벤트 실습 코드: onKey() — KEYCODE_VOLUME_UP / DOWN 처리 후 return false;",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "M-0031",
+  "subject": "mobile",
+  "pointIds": [
+   "M-home-key"
+  ],
+  "type": "code-explain",
+  "prompt": "12/06 공지에 실린 이벤트 실습 코드 일부입니다. 물음에 답하세요.",
+  "code": "@Override\nprotected void onUserLeaveHint() {\n    super.onUserLeaveHint();\n    Toast.makeText(this, \"홈키\", Toast.LENGTH_LONG).show();\n}",
+  "parts": [
+   {
+    "prompt": "onUserLeaveHint()가 언제 호출되는지 서술하세요.",
+    "rubric": [
+     "사용자가 홈 키 등으로 직접 앱을 떠나 액티비티가 백그라운드로 가기 직전에 호출"
+    ]
+   },
+   {
+    "prompt": "앱 실행 중 홈 키를 누르면 어떻게 되는지 서술하세요.",
+    "rubric": [
+     "onUserLeaveHint()가 호출되어 \"홈키\" 토스트 표시"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 17
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "17:13"
+   }
+  ],
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: protected void onUserLeaveHint() { super.onUserLeaveHint(); Toast.makeText(this, \"홈키\", Toast.LENGTH_LONG).show(); }. 수업자료 5, 17쪽 키 코드 표: KEYCODE_HOME 홈 버튼(보조 근거). 12/02 수업 대본 17:13: \"그렇다고 홈버튼하고 백버튼을 여기서 다 했죠?\"",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "M-0032",
+  "subject": "mobile",
+  "pointIds": [
+   "M-web-back"
+  ],
+  "type": "code-explain",
+  "prompt": "12/06 공지에 실린 이벤트 실습 코드 일부입니다. 물음에 답하세요.",
+  "code": "callback = new OnBackPressedCallback(true) {\n    @Override\n    public void handleOnBackPressed() {\n        Toast.makeText(MainActivity.this, \"BackPressed\", Toast.LENGTH_LONG).show();\n        // finish();\n    }\n};\ngetOnBackPressedDispatcher().addCallback(this, callback);",
+  "parts": [
+   {
+    "prompt": "이 앱에서 Back 키를 누르면 어떻게 되는지 서술하세요.",
+    "rubric": [
+     "handleOnBackPressed()가 호출되어 \"BackPressed\" 토스트 표시",
+     "finish()가 주석 처리되어 앱(액티비티)은 계속 실행"
+    ]
+   },
+   {
+    "prompt": "8번 줄이 하는 일과, onBackPressed()를 오버라이딩하지 않고 이 방식을 쓰는 이유를 서술하세요.",
+    "rubric": [
+     "getOnBackPressedDispatcher()로 얻은 디스패처에 콜백 등록",
+     "등록해야 Back 키를 누를 때 handleOnBackPressed() 호출",
+     "기존 onBackPressed() 오버라이딩 방식이 막혀서(사용 중단) 콜백 방식 사용"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 41
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "17:13"
+   }
+  ],
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: callback = new OnBackPressedCallback(true) { handleOnBackPressed() { Toast.makeText(MainActivity.this, \"BackPressed\", ...).show(); // finish(); } }; getOnBackPressedDispatcher().addCallback(this, callback); onBackPressed() 오버라이딩은 주석 처리. 12/02 수업 대본 17:13~17:23: \"백프레스드 콜백이랑 백프레스드 이스페이처 써가지고 백프레스드 기존 거 막힌 거 처리하는 거\"(이스페이처는 디스패처의 받아쓰기 오류)",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "M-0033",
+  "subject": "mobile",
+  "pointIds": [
+   "M-raw"
+  ],
+  "type": "method-role",
+  "method": "res/raw",
+  "prompt": "실습 7에서 처음 실행할 때 보여 줄 원본 파일을 두는 폴더와, 그 폴더에 둔 파일의 특징을 서술하세요.",
+  "rubric": [
+   "res/raw 폴더(res/raw/파일명)",
+   "앱 패키지에 포함되는 파일",
+   "읽기 전용(수정 불가)"
+  ],
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 18
+   },
+   {
+    "doc": "mobile04",
+    "page": 19
+   },
+   {
+    "doc": "mobile04",
+    "page": 23
+   }
+  ],
+  "evidence": "수업자료 4, 18쪽: 작성된 파일을 패키지에 포함시키는 방법, 파일 위치 res/raw, 특징 읽을 수만 있음. 19쪽: 작성한 내용이 없는 경우 원본 파일(raw/raw_data.txt)을 보여줌. 23쪽: 관련 리소스 디렉터리 및 파일 추가 res/raw/파일명, 수정 불가, 읽기 전용",
   "generated": true,
   "reviewed": true
  }

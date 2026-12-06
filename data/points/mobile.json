@@ -113,10 +113,6 @@
    {
     "doc": "mobile04",
     "page": 31
-   },
-   {
-    "doc": "mobile04",
-    "page": 32
    }
   ],
   "summary": "파일은 디바이스나 저장 매체에 직접 저장. 읽을 때는 Context.openFileInput()으로 FileInputStream을, 쓸 때는 Context.openFileOutput()으로 FileOutputStream을 얻어 처리. 두 메서드는 InputStream과 OutputStream의 인스턴스를 받아 오는 부분.",
@@ -140,7 +136,6 @@
    ]
   },
   "memorize": [
-   "실습 파일 이름: LOCAL_FILE = \"memo_data.txt\"",
    "MODE_PRIVATE: 다른 어플에서 접근 불가"
   ],
   "subject": "mobile",
@@ -149,7 +144,7 @@
  {
   "id": "M-raw",
   "chapter": "실습 7 파일 저장",
-  "title": "res/raw 원본 파일과 openRawResource()",
+  "title": "res/raw 원본 파일",
   "priority": "normal",
   "sources": [
    {
@@ -163,20 +158,9 @@
    {
     "doc": "mobile04",
     "page": 23
-   },
-   {
-    "doc": "mobile04",
-    "page": 31
    }
   ],
-  "summary": "작성된 파일을 앱 패키지에 넣으려면 res/raw 폴더에 배치. 이 파일은 읽기 전용(수정 불가). Resources 클래스의 openRawResource()에 파일명 대신 리소스 ID(R.raw.파일명)를 넘겨 읽기. 실습은 저장된 메모 파일이 없으면 raw_data.txt를 대신 표시.",
-  "keyLines": {
-   "code": "try {\n    in = openFileInput(LOCAL_FILE);\n} catch (FileNotFoundException e) {\n    in = getResources().openRawResource(R.raw.raw_data);\n}",
-   "hl": [
-    2,
-    4
-   ]
-  },
+  "summary": "작성된 파일을 앱 패키지에 넣으려면 res/raw 폴더에 배치. 이 파일은 읽기 전용(수정 불가). 실습은 사용자가 작성한 내용이 없으면 원본 파일(raw/raw_data.txt)을 표시. 파일을 읽는 코드는 시험 범위 제외(12/06 공지).",
   "subject": "mobile",
   "status": "confirmed"
  },
@@ -246,7 +230,7 @@
   "id": "M-lifecycle",
   "chapter": "실습 7 파일 저장",
   "title": "액티비티 생명주기와 onPause() 오버라이딩",
-  "priority": "must",
+  "priority": "high",
   "sources": [
    {
     "doc": "mobile04",
@@ -265,7 +249,7 @@
     "time": "10:41"
    }
   ],
-  "summary": "실습 7은 앱을 다시 시작하면 마지막에 작성한 내용을 보여 주려고 onPause()를 오버라이딩해 메모 저장. onPause()는 절전 상태가 되거나 새로운 액티비티가 시작될 때(초점 상실) 호출. 재개(resume) 전에 데이터 저장, 애니메이션 중지, 프로세서를 쓰는 작업 중단을 담당.",
+  "summary": "실습 7은 앱을 다시 시작하면 마지막에 작성한 내용을 보여 주려고 onPause()를 오버라이딩해 메모 저장. onPause()는 절전 상태가 되거나 새로운 액티비티가 시작될 때(초점 상실) 호출. 재개(resume) 전에 데이터 저장, 애니메이션 중지, 프로세서를 쓰는 작업 중단을 담당. 파일을 읽고 쓰는 코드 자체는 시험 범위 제외(12/06 공지).",
   "steps": [
    "실행: onCreate() → onStart() → onResume() → 실행 중(Activity running)",
    "다른 액티비티가 앞으로 오면 onPause(). 사용자가 돌아오면 onResume()",
@@ -273,55 +257,12 @@
    "종료되거나 시스템이 없애면 onDestroy()"
   ],
   "keyLines": {
-   "code": "@Override\nprotected void onPause() {\n    super.onPause();\n    String s = edit01.getText().toString();\n    if (s.length() == 0) {\n        deleteFile(LOCAL_FILE);\n        return;\n    }",
+   "code": "@Override\nprotected void onPause() {\n    super.onPause();\n    // 재개 전 데이터 저장\n}",
    "hl": [
     2,
-    3,
-    6
-   ]
-  },
-  "subject": "mobile",
-  "status": "confirmed"
- },
- {
-  "id": "M-streams",
-  "chapter": "실습 7 파일 저장",
-  "title": "InputStream·BufferedReader·readLine()",
-  "priority": "normal",
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 30
-   },
-   {
-    "doc": "mobile04",
-    "page": 31
-   },
-   {
-    "doc": "mobile04",
-    "page": 32
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "11:03"
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "11:22"
-   }
-  ],
-  "summary": "InputStream은 입력 스트림 클래스들의 최상위 클래스, OutputStream은 모든 출력 스트림 클래스들의 최상위 클래스. BufferedReader는 Reader 스트림에 버퍼링 기능을 더한 입력 스트림이며 readLine()으로 한 줄씩 읽기. 순수 자바 API라 일부 범위 제외 가능(교수님 설명).",
-  "keyLines": {
-   "code": "reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));\nString s;\nwhile ((s = reader.readLine()) != null) {\n    edit01.append(s);\n    edit01.append(\"\\n\");\n}",
-   "hl": [
-    1,
     3
    ]
   },
-  "memorize": [
-   "readLine(): 한 줄씩 읽고, 더 읽을 줄이 없으면 null",
-   "PrintWriter: 문자 단위로 특정한 스트림에 작성"
-  ],
   "subject": "mobile",
   "status": "confirmed"
  },
@@ -529,15 +470,10 @@
     "page": 32
    },
    {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "18:03"
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "18:12"
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    }
   ],
-  "summary": "onTouch(View v, MotionEvent event)에서 event.getAction()을 MotionEvent 상수와 비교해 동작 구분. 실습의 터치는 텍스트뷰 안에서만 발생. 터치한 위치는 event.getX()·getY()로 뷰 안의 좌표를, getRawX()·getRawY()로 화면 전체 기준 좌표를 얻기(수업 실습).",
+  "summary": "onTouch(View v, MotionEvent event)에서 event.getAction()을 MotionEvent 상수와 비교해 동작 구분. 실습의 터치는 텍스트뷰 안에서만 발생. 실습 코드는 ACTION_MOVE에서 getRawX()·getRawY()로 화면 전체 기준 좌표를, getX()·getY()로 뷰 안의 좌표를 얻어 텍스트뷰에 표시(실습 코드). 제스처는 시험 범위 제외(12/06 공지).",
   "table": {
    "head": [
     "상수",
@@ -559,12 +495,21 @@
    ]
   },
   "subject": "mobile",
-  "status": "confirmed"
+  "status": "confirmed",
+  "keyLines": {
+   "code": "if (event.getAction() == MotionEvent.ACTION_MOVE) {\n    int rawX = (int) event.getRawX();\n    int rawY = (int) event.getRawY();\n    int x = (int) event.getX();\n    int y = (int) event.getY();\n    return true;\n}",
+   "hl": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
  },
  {
   "id": "M-event-return",
   "chapter": "실습 9 이벤트",
-  "title": "이벤트 리턴값과 리스너 중복 등록",
+  "title": "이벤트 리턴값과 클릭·롱클릭 중복 등록",
   "priority": "high",
   "sources": [
    {
@@ -580,16 +525,53 @@
     "page": 32
    },
    {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
     "transcript": "모바일 프로그래밍 기초_261202.txt",
     "time": "18:03"
    }
   ],
-  "summary": "boolean을 돌려주는 콜백(onLongClick, onKey, onTouch)은 리턴값으로 이벤트 소비 여부를 알림. true면 이 리스너가 이벤트를 다 처리했다는 뜻이라 뒤따르는 기본 처리 없음, false면 이벤트가 계속 전달(수업 실습).",
+  "summary": "boolean을 돌려주는 콜백(onLongClick, onKey, onTouch)은 리턴값으로 이벤트 소비 여부를 알림. true면 이 리스너가 이벤트를 다 처리했다는 뜻이라 뒤따르는 처리 없음, false면 이벤트가 계속 전달(실습 코드).",
   "memorize": [
-   "한 버튼에 클릭과 롱클릭을 둘 다 등록하고 onLongClick이 false를 돌려주면, 길게 누른 뒤 손을 뗄 때 onClick도 호출. true면 onClick 미호출(수업 실습)",
-   "onTouch가 ACTION_DOWN에서 true를 돌려줘야 뒤이은 ACTION_MOVE, ACTION_UP도 같은 리스너로 전달. 실습의 텍스트뷰처럼 스스로 터치를 처리하지 않는 뷰에서 false를 돌려주면 뒤이은 동작 미전달(수업 실습)",
-   "onKey가 false를 돌려주면 키 이벤트가 소비되지 않아 기본 동작(예: 볼륨 조절)도 그대로 실행(수업 실습)",
-   "같은 뷰에 setOnClickListener()를 두 번 부르면 앞의 리스너는 교체되고 마지막에 등록한 리스너만 동작(수업 실습)"
+   "실습 코드는 btn01 하나에 setOnClickListener와 setOnLongClickListener를 둘 다 등록(실습 코드)",
+   "onLongClick이 true를 돌려주면 길게 누른 뒤 손을 떼도 onClick 미호출, \"onLongClick\" 토스트만 표시. false면 onClick도 호출(실습 코드)",
+   "교안 30쪽 코드의 onLongClick은 false 반환, 12/06 공지 실습 코드는 true 반환",
+   "onTouch는 ACTION_DOWN·MOVE·UP에서 모두 true를 돌려줘 뒤이은 동작을 계속 받기. 실습의 텍스트뷰처럼 스스로 터치를 처리하지 않는 뷰에서 DOWN에 false를 돌려주면 뒤이은 동작 미전달(실습 코드)",
+   "onKey가 false를 돌려주면 키 이벤트가 소비되지 않아 기본 동작(예: 볼륨 조절)도 그대로 실행(실습 코드)"
+  ],
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-home-key",
+  "chapter": "실습 9 이벤트",
+  "title": "홈 키 처리: onUserLeaveHint()",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 17
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "17:13"
+   }
+  ],
+  "summary": "실습 코드는 onUserLeaveHint()를 오버라이딩해 홈 키를 누를 때 \"홈키\" 토스트를 표시. onUserLeaveHint()는 사용자가 홈 키 등으로 직접 앱을 떠나 액티비티가 백그라운드로 가기 직전에 호출되는 메서드(실습 코드).",
+  "keyLines": {
+   "code": "@Override\nprotected void onUserLeaveHint() {\n    super.onUserLeaveHint();\n    Toast.makeText(this, \"홈키\", Toast.LENGTH_LONG).show();\n}",
+   "hl": [
+    2,
+    4
+   ]
+  },
+  "memorize": [
+   "홈 키는 앱의 onKey()로 전달되지 않아 onUserLeaveHint()로 감지",
+   "교안 키 코드 표의 KEYCODE_HOME: 홈 버튼"
   ],
   "subject": "mobile",
   "status": "confirmed"
@@ -699,15 +681,14 @@
     "page": 41
    },
    {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "17:13"
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    },
    {
     "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "17:23"
+    "time": "17:13"
    }
   ],
-  "summary": "Back 키를 눌렀을 때 이전 페이지로 돌아갈 수 있으면 돌아가게 하려고 OnBackPressedCallback을 만들고 handleOnBackPressed()를 오버라이딩. canGoBack()이 true면 goBack()으로 이전 페이지로, 아니면 finish()로 액티비티 종료. 만든 콜백은 getOnBackPressedDispatcher()로 얻은 디스패처에 addCallback()으로 등록. 기존 뒤로가기 처리 방식이 막혀서 쓰는 방식(교수님 설명).",
+  "summary": "Back 키 처리는 OnBackPressedCallback을 만들어 handleOnBackPressed()를 오버라이딩하고, getOnBackPressedDispatcher()로 얻은 디스패처에 addCallback()으로 등록. 기존 onBackPressed() 오버라이딩 방식이 막혀서 쓰는 방식(교수님 설명). WebView 실습은 canGoBack()이 true면 goBack()으로 이전 페이지로, 아니면 finish()로 종료. 이벤트 실습 코드는 \"BackPressed\" 토스트만 띄우고 finish()는 주석 처리(실습 코드).",
   "keyLines": {
    "code": "callback = new OnBackPressedCallback(true) {\n    @Override\n    public void handleOnBackPressed() {\n        if (web01.canGoBack()) {\n            web01.goBack();\n        } else {\n            finish();\n        }\n    }\n};\ngetOnBackPressedDispatcher().addCallback(this, callback);",
    "hl": [
