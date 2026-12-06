@@ -1,49 +1,15 @@
-// 빌드 해시와 셸 파일 목록은 tools/build.mjs 가 채운다.
-const BUILD = '__BUILD__';
-const SHELL_CACHE = `shell-${BUILD}`;
-const PAGES_CACHE = 'pages-v1';
-const SHELL = __SHELL__;
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => Promise.all(SHELL.map((url) => cache.add(new Request(url, { cache: 'reload' }))))),
-  );
-});
+// 앱은 온라인 전용이다(오프라인 저장 기능을 뺐다). 이 파일은 예전 버전이 폰·브라우저에 설치한 서비스 워커를 대신해
+// 남은 캐시를 모두 지우고 스스로 해제한다. 화면을 강제로 새로고침하지는 않는다(풀던 답이 사라지지 않게). 다음에 열 때 서버의 최신 파일을 받는다.
+// 예전 서비스 워커가 남아 있는 기기를 위해 이 파일은 지우지 않는다. 새 코드는 서비스 워커를 등록하지 않는다.
+self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('shell-') && k !== SHELL_CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim()),
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+      await self.clients.claim();
+      await self.registration.unregister();
+    })(),
   );
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data === 'SKIP_WAITING') self.skipWaiting();
-});
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/pages/') && url.pathname.endsWith('.webp')) {
-    // 쪽 이미지: 캐시 우선, 없으면 받아서 저장
-    event.respondWith(
-      caches.open(PAGES_CACHE).then(async (cache) => {
-        const hit = await cache.match(req);
-        if (hit) return hit;
-        const res = await fetch(req);
-        if (res.ok) cache.put(req, res.clone());
-        return res;
-      }),
-    );
-    return;
-  }
-  if (req.mode === 'navigate') {
-    event.respondWith(caches.match('./index.html').then((hit) => hit || fetch(req)));
-    return;
-  }
-  event.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
 });

@@ -3,6 +3,7 @@
 //   subjects.json 의 "pageRange": 문서별 시험 범위 쪽 밖의 근거 금지
 //   subjects.json 의 "docs": 이 문서들만 근거로 허용(예: 위기대응은 시험 강조 모음만). 녹음·영상 시각 인용 금지(쪽으로 적는다)
 //   모든 과목: 문제 30개 이하. 그래서 "noteOnly": true 인 normal 포인트는 문제 없이 노트만 둘 수 있다
+//   data/scope.json: 원본 보기에 싣는 시험 범위 쪽과 쪽 설명. 모든 근거 쪽이 범위 안에 있어야 하고, 설명은 비어 있거나 너무 길면 안 된다
 //   subjects.json 에서 "filled": true 인 과목: 모든 포인트에 노트(summary)와 문제 1개 이상, 반드시 출제 포인트는 문제 3개 이상
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,6 +17,21 @@ const subjects = readJSON('data/subjects.json');
 const errors = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const MAX_QUESTIONS = 30;
+const MAX_NOTE = 100; // 쪽 설명은 폰 화면에서 두세 줄 안
+const scope = readJSON('data/scope.json');
+const inScope = (doc, page) => Boolean(scope[doc]?.[String(page)]);
+for (const doc of Object.keys(manifest.docs)) if (!scope[doc]) err('scope', `문서 ${doc} 의 시험 범위 쪽이 없음`);
+for (const [doc, notes] of Object.entries(scope)) {
+  if (doc.startsWith('_')) continue;
+  if (!manifest.docs[doc]) { err('scope', `모르는 문서 ${doc}`); continue; }
+  for (const [page, note] of Object.entries(notes)) {
+    const key = `${doc}:${page}`;
+    if (!manifest.pages[key]) err('scope', `쪽 이미지 없음 ${key}`);
+    else if (!existsSync(join(ROOT, manifest.pages[key]))) err('scope', `쪽 이미지 파일 없음 ${manifest.pages[key]}`);
+    if (typeof note !== 'string' || !note.trim()) err('scope', `${key} 설명이 비어 있음`);
+    else if (note.length > MAX_NOTE) err('scope', `${key} 설명 ${note.length}자(${MAX_NOTE}자 이하)`);
+  }
+}
 const OUTSIDE = /원격보강|\d{2}:\d{2}:\d{2}/;
 
 function checkSources(where, sources, { needPage, range, docs }) {
@@ -31,6 +47,7 @@ function checkSources(where, sources, { needPage, range, docs }) {
     if (!manifest.docs[s.doc]) err(where, `모르는 문서 ${s.doc}`);
     else if (!file) err(where, `쪽 이미지 없음 ${key}`);
     else if (!existsSync(join(ROOT, file))) err(where, `쪽 이미지 파일 없음 ${file}`);
+    else if (!inScope(s.doc, s.page)) err(where, `${key} 가 시험 범위 쪽(data/scope.json)에 없음`);
     else pages += 1;
   }
   if (needPage && !pages) err(where, '근거 쪽 이미지가 하나도 없음');

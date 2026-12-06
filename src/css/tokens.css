@@ -21,6 +21,8 @@
   --color-focus: oklch(50% 0.13 160);
   --color-error: oklch(52% 0.17 25); --color-success: oklch(45% 0.12 150); --color-unsure: oklch(50% 0.12 70);
   --color-scrim: oklch(20% 0.03 170 / 0.45);
+  /* 원본 쪽 설명 문구: 사용자가 정한 보라색(초록 강조와 겹치지 않는 두 번째 색, 이 문구에만 쓴다) */
+  --color-note: oklch(44% 0.17 300); --color-note-soft: oklch(96% 0.025 300);
   --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.06), 0 8px 20px -14px oklch(40% 0.08 165 / 0.25);
   --shadow-raised: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 20px 40px -24px oklch(40% 0.08 165 / 0.35);
 
@@ -48,6 +50,7 @@
     --color-focus: oklch(80% 0.13 158);
     --color-error: oklch(74% 0.14 25); --color-success: oklch(80% 0.13 150); --color-unsure: oklch(82% 0.12 80);
     --color-scrim: oklch(8% 0.01 120 / 0.6);
+    --color-note: oklch(82% 0.11 300); --color-note-soft: oklch(30% 0.04 300);
     --shadow-card: none;
     --shadow-raised: 0 20px 40px -24px oklch(5% 0.01 120 / 0.8);
   }
