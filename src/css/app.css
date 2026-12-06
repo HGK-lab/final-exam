@@ -54,11 +54,11 @@ main { max-width: var(--measure); margin-inline: auto; padding: var(--space-lg) 
 .pointlist__last[data-state="right"] { color: var(--color-success); }
 .pointlist__last[data-state="unsure"] { color: var(--color-unsure); }
 .pointlist__last[data-state="wrong"] { color: var(--color-error); }
-.leaf { display: grid; gap: var(--space-md); }
+.leaf { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 .leaf__back { justify-self: start; display: inline-flex; align-items: center; }
 .leaf__title { font-size: var(--text-2xl); max-width: none; line-height: 1.25; }
 .leaf__lead { font-size: var(--text-lg); line-height: 1.6; padding: var(--space-md); background: var(--color-card); border: var(--rule-hair) solid var(--color-rule-2); border-left: var(--rule-accent) solid var(--color-accent); border-radius: var(--radius-code); }
-.leaf__part { display: grid; gap: var(--space-sm); margin-top: var(--space-sm); }
+.leaf__part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); margin-top: var(--space-sm); }
 .leaf__part h2 { font-size: var(--text-lg); }
 .leaf__table th[scope="row"] { font-weight: 500; width: 38%; overflow-wrap: anywhere; }
 .leaf__table td[data-label]::before { content: attr(data-label); display: block; font-size: var(--text-sm); color: var(--color-muted); }
@@ -72,6 +72,8 @@ main { max-width: var(--measure); margin-inline: auto; padding: var(--space-lg) 
 .leaf__seq, .leaf__keep { margin: 0; padding: var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 1.4em); background: var(--color-card); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); display: grid; gap: var(--space-xs); }
 .leaf__seq li::marker { font-family: var(--font-outlier); color: var(--color-accent-strong); }
 .leaf__keep li::marker { color: var(--color-accent); }
+/* 노트 문장: 마지막 줄에 짧은 낱말 하나만 남지 않게 */
+.leaf__lead, .leaf__seq li, .leaf__keep li { text-wrap: pretty; }
 .leaf__actions { margin-top: var(--space-sm); }
 .code__l--hl { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); }
 .drillscope { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-md); margin-bottom: var(--space-sm); font-size: var(--text-sm); }

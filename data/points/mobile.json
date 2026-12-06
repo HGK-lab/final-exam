@@ -1,3 +1,725 @@
 [
- {"id": "M-pref-methods", "subject": "mobile", "title": "프레퍼런스 주요 메서드", "sources": [{"doc": "mobile04", "page": 6}, {"transcript": "모바일 프로그래밍 기초_261202.txt", "time": "10:30"}], "priority": "high", "status": "confirmed"}
+ {
+  "id": "M-pref-concept",
+  "chapter": "실습 6 프레퍼런스",
+  "title": "프레퍼런스의 개념과 특징",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 6
+   },
+   {
+    "doc": "mobile04",
+    "page": 7
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "10:21"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "10:30"
+   }
+  ],
+  "summary": "프레퍼런스(Preference)는 제일 단순한 저장 형태. 애플리케이션마다 고유한 설정값을 <키, 값> 조합으로 저장하고, 값에 이름(키)을 붙여 저장하므로 환경설정에 유용. 프레퍼런스는 전부 시험 범위(교수님 설명).",
+  "memorize": [
+   "제일 단순한 저장 형태",
+   "<키, 값> 조합으로 저장, 값에 이름을 부여",
+   "앱마다 고유한 설정값, 환경설정에 유용",
+   "실습 동작: 처음 실행 때는 기본값, setting 버튼으로 저장한 뒤 다시 실행하면 저장한 값 불러오기"
+  ],
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-pref-methods",
+  "chapter": "실습 6 프레퍼런스",
+  "title": "프레퍼런스 주요 메서드",
+  "priority": "must",
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 6
+   },
+   {
+    "doc": "mobile04",
+    "page": 12
+   },
+   {
+    "doc": "mobile04",
+    "page": 13
+   },
+   {
+    "doc": "mobile04",
+    "page": 14
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "10:30"
+   }
+  ],
+  "summary": "getSharedPreferences()가 돌려준 SharedPreferences 객체로 값을 읽고, edit()로 얻은 Editor로 값 수정. Editor로 수정한 뒤에는 commit() 또는 apply()로 한꺼번에(배치) 반영해야 저장.",
+  "keyLines": {
+   "code": "spref = getSharedPreferences(\"gpref\", MODE_PRIVATE);\neditor = spref.edit();\nString temp1 = spref.getString(\"editText01\", \"1\");\neditor.putString(\"editText01\", txt01);\neditor.apply();",
+   "hl": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  "table": {
+   "head": [
+    "코드",
+    "역할"
+   ],
+   "rows": [
+    [
+     "getSharedPreferences(이름, 모드)",
+     "프레퍼런스 객체 반환. 실습은 \"gpref\", MODE_PRIVATE"
+    ],
+    [
+     "spref.edit()",
+     "값을 수정할 SharedPreferences.Editor 반환"
+    ],
+    [
+     "getString(키, 기본값)",
+     "키로 저장된 값 읽기. 저장된 값이 없으면 기본값(디폴트값) 반환"
+    ],
+    [
+     "editor.putString(키, 값)",
+     "키에 값 넣기(아직 저장 전)"
+    ],
+    [
+     "commit() / apply()",
+     "수정한 내용을 한꺼번에 반영(저장)"
+    ]
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-file-io",
+  "chapter": "실습 7 파일 저장",
+  "title": "openFileInput()과 openFileOutput()",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 17
+   },
+   {
+    "doc": "mobile04",
+    "page": 31
+   },
+   {
+    "doc": "mobile04",
+    "page": 32
+   }
+  ],
+  "summary": "파일은 디바이스나 저장 매체에 직접 저장. 읽을 때는 Context.openFileInput()으로 FileInputStream을, 쓸 때는 Context.openFileOutput()으로 FileOutputStream을 얻어 처리. 두 메서드는 InputStream과 OutputStream의 인스턴스를 받아 오는 부분.",
+  "table": {
+   "head": [
+    "메서드",
+    "얻는 객체",
+    "쓰임"
+   ],
+   "rows": [
+    [
+     "openFileInput(파일명)",
+     "FileInputStream",
+     "저장된 파일 읽기. 파일이 없으면 FileNotFoundException"
+    ],
+    [
+     "openFileOutput(파일명, MODE_PRIVATE)",
+     "FileOutputStream",
+     "파일 쓰기. MODE_PRIVATE는 다른 앱에서 접근 불가"
+    ]
+   ]
+  },
+  "memorize": [
+   "실습 파일 이름: LOCAL_FILE = \"memo_data.txt\"",
+   "MODE_PRIVATE: 다른 어플에서 접근 불가"
+  ],
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-raw",
+  "chapter": "실습 7 파일 저장",
+  "title": "res/raw 원본 파일과 openRawResource()",
+  "priority": "normal",
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 18
+   },
+   {
+    "doc": "mobile04",
+    "page": 19
+   },
+   {
+    "doc": "mobile04",
+    "page": 23
+   },
+   {
+    "doc": "mobile04",
+    "page": 31
+   }
+  ],
+  "summary": "작성된 파일을 앱 패키지에 넣으려면 res/raw 폴더에 배치. 이 파일은 읽기 전용(수정 불가). Resources 클래스의 openRawResource()에 파일명 대신 리소스 ID(R.raw.파일명)를 넘겨 읽기. 실습은 저장된 메모 파일이 없으면 raw_data.txt를 대신 표시.",
+  "keyLines": {
+   "code": "try {\n    in = openFileInput(LOCAL_FILE);\n} catch (FileNotFoundException e) {\n    in = getResources().openRawResource(R.raw.raw_data);\n}",
+   "hl": [
+    2,
+    4
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-guideline",
+  "chapter": "실습 7 파일 저장",
+  "title": "ConstraintLayout의 Guideline",
+  "priority": "must",
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 24
+   },
+   {
+    "doc": "mobile04",
+    "page": 26
+   },
+   {
+    "doc": "mobile05",
+    "page": 24
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "10:30"
+   }
+  ],
+  "summary": "Guideline은 ConstraintLayout에서 기준 위치를 정하거나 비율을 지정할 때 쓰는 기준선. android:orientation이 horizontal이면 가로 기준선, vertical이면 세로 기준선 생성. 위치는 비율(percent), 시작점에서의 거리(begin), 끝점에서의 거리(end) 중 하나로 지정.",
+  "keyLines": {
+   "code": "<androidx.constraintlayout.widget.Guideline\n    android:id=\"@+id/h_gline\"\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    android:orientation=\"horizontal\"\n    app:layout_constraintGuide_percent=\"0.20\" />",
+   "hl": [
+    5,
+    6
+   ]
+  },
+  "table": {
+   "head": [
+    "속성",
+    "뜻"
+   ],
+   "rows": [
+    [
+     "orientation=\"horizontal\"",
+     "가로 기준선 생성"
+    ],
+    [
+     "orientation=\"vertical\"",
+     "세로 기준선 생성"
+    ],
+    [
+     "layout_constraintGuide_percent",
+     "비율로 위치 지정(0.20이면 20%)"
+    ],
+    [
+     "layout_constraintGuide_begin",
+     "시작점 기준 거리로 지정"
+    ],
+    [
+     "layout_constraintGuide_end",
+     "끝점 기준 거리로 지정"
+    ]
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-lifecycle",
+  "chapter": "실습 7 파일 저장",
+  "title": "액티비티 생명주기와 onPause() 오버라이딩",
+  "priority": "must",
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 16
+   },
+   {
+    "doc": "mobile04",
+    "page": 21
+   },
+   {
+    "doc": "mobile04",
+    "page": 32
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "10:41"
+   }
+  ],
+  "summary": "실습 7은 앱을 다시 시작하면 마지막에 작성한 내용을 보여 주려고 onPause()를 오버라이딩해 메모 저장. onPause()는 절전 상태가 되거나 새로운 액티비티가 시작될 때(초점 상실) 호출. 재개(resume) 전에 데이터 저장, 애니메이션 중지, 프로세서를 쓰는 작업 중단을 담당.",
+  "steps": [
+   "실행: onCreate() → onStart() → onResume() → 실행 중(Activity running)",
+   "다른 액티비티가 앞으로 오면 onPause(). 사용자가 돌아오면 onResume()",
+   "더 이상 보이지 않으면 onStop(). 다시 돌아오면 onRestart() → onStart()",
+   "종료되거나 시스템이 없애면 onDestroy()"
+  ],
+  "keyLines": {
+   "code": "@Override\nprotected void onPause() {\n    super.onPause();\n    String s = edit01.getText().toString();\n    if (s.length() == 0) {\n        deleteFile(LOCAL_FILE);\n        return;\n    }",
+   "hl": [
+    2,
+    3,
+    6
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-streams",
+  "chapter": "실습 7 파일 저장",
+  "title": "InputStream·BufferedReader·readLine()",
+  "priority": "normal",
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 30
+   },
+   {
+    "doc": "mobile04",
+    "page": 31
+   },
+   {
+    "doc": "mobile04",
+    "page": 32
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "11:03"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "11:22"
+   }
+  ],
+  "summary": "InputStream은 입력 스트림 클래스들의 최상위 클래스, OutputStream은 모든 출력 스트림 클래스들의 최상위 클래스. BufferedReader는 Reader 스트림에 버퍼링 기능을 더한 입력 스트림이며 readLine()으로 한 줄씩 읽기. 순수 자바 API라 일부 범위 제외 가능(교수님 설명).",
+  "keyLines": {
+   "code": "reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));\nString s;\nwhile ((s = reader.readLine()) != null) {\n    edit01.append(s);\n    edit01.append(\"\\n\");\n}",
+   "hl": [
+    1,
+    3
+   ]
+  },
+  "memorize": [
+   "readLine(): 한 줄씩 읽고, 더 읽을 줄이 없으면 null",
+   "PrintWriter: 문자 단위로 특정한 스트림에 작성"
+  ],
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-listeners",
+  "chapter": "실습 9 이벤트",
+  "title": "이벤트 리스너와 콜백 메서드",
+  "priority": "must",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 16
+   },
+   {
+    "doc": "mobile05",
+    "page": 28
+   },
+   {
+    "doc": "mobile05",
+    "page": 29
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "13:50"
+   }
+  ],
+  "summary": "기본 이벤트마다 리스너 인터페이스와 그 안의 콜백 메서드가 정해진 구조. 실습은 액티비티가 필요한 리스너를 모두 implements하고, 레이아웃과 연결한 뒤 각 뷰를 해당 리스너에 this로 등록(한 화면에 여러 이벤트가 있는 다중 이벤트 처리).",
+  "table": {
+   "head": [
+    "이벤트",
+    "리스너",
+    "콜백 메서드"
+   ],
+   "rows": [
+    [
+     "클릭",
+     "OnClickListener",
+     "void onClick(View v)"
+    ],
+    [
+     "롱클릭",
+     "OnLongClickListener",
+     "boolean onLongClick(View v)"
+    ],
+    [
+     "포커스 변경",
+     "OnFocusChangeListener",
+     "void onFocusChange(View v, boolean hasFocus)"
+    ],
+    [
+     "키",
+     "OnKeyListener",
+     "boolean onKey(View v, int keyCode, KeyEvent event)"
+    ],
+    [
+     "터치",
+     "OnTouchListener",
+     "boolean onTouch(View v, MotionEvent event)"
+    ]
+   ]
+  },
+  "keyLines": {
+   "code": "btn01.setOnClickListener(this);\nbtn02.setOnLongClickListener(this);\nedit01.setOnFocusChangeListener(this);\nedit02.setOnKeyListener(this);\ntext01.setOnTouchListener(this);",
+   "hl": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-toast",
+  "chapter": "실습 9 이벤트",
+  "title": "Toast 알림",
+  "priority": "normal",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 30
+   }
+  ],
+  "summary": "Toast.makeText(context, 메시지, 길이).show()로 짧은 알림 표시. 길이는 Toast.LENGTH_SHORT 또는 Toast.LENGTH_LONG. 실습은 클릭과 롱클릭이 일어났을 때 \"onClick\", \"onLongClick\"을 토스트로 표시.",
+  "keyLines": {
+   "code": "Toast.makeText(this, \"onClick\", Toast.LENGTH_LONG).show();",
+   "hl": [
+    1
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-focus",
+  "chapter": "실습 9 이벤트",
+  "title": "포커스 변경 이벤트와 requestFocus",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 19
+   },
+   {
+    "doc": "mobile05",
+    "page": 26
+   },
+   {
+    "doc": "mobile05",
+    "page": 31
+   }
+  ],
+  "summary": "onFocusChange(View v, boolean hasFocus)는 포커스가 바뀔 때 호출. hasFocus가 true면 포커스를 얻은 경우, false면 잃은 경우. 실습은 포커스를 얻으면 기존 글을 지우고, 잃으면 글 뒤에 \" + focus change\"를 덧붙이기. 레이아웃의 초기 포커스를 바꾸려면 포커스를 가질 구성요소 안에 <requestFocus /> 추가.",
+  "keyLines": {
+   "code": "public void onFocusChange(View v, boolean hasFocus) {\n    String s = \"\";\n    if (hasFocus) {\n        ((EditText) v).setText(\"\");\n    } else {\n        s = edit01.getText().toString();\n        edit01.setText(s + \" + focus change\");\n    }\n}",
+   "hl": [
+    3,
+    4,
+    7
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-key",
+  "chapter": "실습 9 이벤트",
+  "title": "키 이벤트: onKey()와 onKeyDown()",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 16
+   },
+   {
+    "doc": "mobile05",
+    "page": 17
+   },
+   {
+    "doc": "mobile05",
+    "page": 20
+   },
+   {
+    "doc": "mobile05",
+    "page": 31
+   }
+  ],
+  "summary": "특정 위치(뷰)에서 키를 처리하려면 OnKeyListener의 onKey(View v, int keyCode, KeyEvent event), 특정 위치 없이 처리하려면 onKeyDown(int keycode, KeyEvent event) 사용. keyCode를 KeyEvent.KEYCODE_ 상수와 비교해 어떤 키인지 구분. 숫자·알파벳 같은 키 입력은 안드로이드 버전이 올라가며 인식 제한.",
+  "table": {
+   "head": [
+    "키 코드",
+    "키"
+   ],
+   "rows": [
+    [
+     "KEYCODE_DPAD_LEFT / RIGHT / UP / DOWN",
+     "왼쪽·오른쪽·위쪽·아래쪽 화살표"
+    ],
+    [
+     "KEYCODE_DPAD_CENTER",
+     "중앙 버튼"
+    ],
+    [
+     "KEYCODE_CALL / KEYCODE_ENDCALL",
+     "통화 / 통화 종료 버튼"
+    ],
+    [
+     "KEYCODE_HOME / KEYCODE_BACK",
+     "홈 / 뒤로가기 버튼"
+    ],
+    [
+     "KEYCODE_VOLUME_UP / DOWN",
+     "볼륨 업 / 다운 버튼"
+    ]
+   ]
+  },
+  "keyLines": {
+   "code": "public boolean onKey(View v, int keyCode, KeyEvent event) {\n    if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {\n        text01.setText(\"Volume Up\");\n    }\n    if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {\n        text01.setText(\"Volume Down\");\n    }\n    return false;\n}",
+   "hl": [
+    2,
+    5
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-touch",
+  "chapter": "실습 9 이벤트",
+  "title": "터치 이벤트와 좌표",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 21
+   },
+   {
+    "doc": "mobile05",
+    "page": 22
+   },
+   {
+    "doc": "mobile05",
+    "page": 32
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "18:03"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "18:12"
+   }
+  ],
+  "summary": "onTouch(View v, MotionEvent event)에서 event.getAction()을 MotionEvent 상수와 비교해 동작 구분. 실습의 터치는 텍스트뷰 안에서만 발생. 터치한 위치는 event.getX()·getY()로 뷰 안의 좌표를, getRawX()·getRawY()로 화면 전체 기준 좌표를 얻기(수업 실습).",
+  "table": {
+   "head": [
+    "상수",
+    "언제"
+   ],
+   "rows": [
+    [
+     "MotionEvent.ACTION_DOWN",
+     "터치할 때(누를 때)"
+    ],
+    [
+     "MotionEvent.ACTION_MOVE",
+     "터치한 상태로 움직일 때"
+    ],
+    [
+     "MotionEvent.ACTION_UP",
+     "뗄 때"
+    ]
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-event-return",
+  "chapter": "실습 9 이벤트",
+  "title": "이벤트 리턴값과 리스너 중복 등록",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 30
+   },
+   {
+    "doc": "mobile05",
+    "page": 31
+   },
+   {
+    "doc": "mobile05",
+    "page": 32
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "18:03"
+   }
+  ],
+  "summary": "boolean을 돌려주는 콜백(onLongClick, onKey, onTouch)은 리턴값으로 이벤트 소비 여부를 알림. true면 이 리스너가 이벤트를 다 처리했다는 뜻이라 뒤따르는 기본 처리 없음, false면 이벤트가 계속 전달(수업 실습).",
+  "memorize": [
+   "한 버튼에 클릭과 롱클릭을 둘 다 등록하고 onLongClick이 false를 돌려주면, 길게 누른 뒤 손을 뗄 때 onClick도 호출. true면 onClick 미호출(수업 실습)",
+   "onTouch가 ACTION_DOWN에서 true를 돌려줘야 뒤이은 ACTION_MOVE, ACTION_UP도 같은 리스너로 전달. 실습의 텍스트뷰처럼 스스로 터치를 처리하지 않는 뷰에서 false를 돌려주면 뒤이은 동작 미전달(수업 실습)",
+   "onKey가 false를 돌려주면 키 이벤트가 소비되지 않아 기본 동작(예: 볼륨 조절)도 그대로 실행(수업 실습)",
+   "같은 뷰에 setOnClickListener()를 두 번 부르면 앞의 리스너는 교체되고 마지막에 등록한 리스너만 동작(수업 실습)"
+  ],
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-webview",
+  "chapter": "실습 10 WebView",
+  "title": "WebView의 개념",
+  "priority": "normal",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 34
+   },
+   {
+    "doc": "mobile05",
+    "page": 36
+   }
+  ],
+  "summary": "안드로이드는 네트워킹을 위해 java.net, WebKit 같은 기술 제공. 웹에서 가져온 자료를 화면에 보여 줄 때 WebView 위젯 사용. WebView는 WebKit 엔진으로 웹페이지를 화면에 표시하는 뷰이자, 사용자가 자기 웹 브라우저를 만드는 기반.",
+  "memorize": [
+   "WebKit 엔진 이용",
+   "액티비티 안에 온라인 콘텐츠 표시 가능",
+   "줌인·줌아웃, 텍스트 탐색 등 지원",
+   "실습 레이아웃: WebView 1개로 전체 화면 구성"
+  ],
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-web-manifest",
+  "chapter": "실습 10 WebView",
+  "title": "인터넷 권한과 cleartext 설정",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 38
+   }
+  ],
+  "summary": "WebView로 인터넷에 접근하려면 AndroidManifest.xml에 인터넷 접근 권한 추가. API 28(Pie) 이상을 대상으로 하면 http://로 시작하는 주소를 부를 때 ERR_CLEARTEXT_NOT_PERMITTED 오류 발생. application에 android:usesCleartextTraffic=\"true\"를 추가해 해결.",
+  "keyLines": {
+   "code": "<uses-permission android:name=\"android.permission.INTERNET\"/>\n<application\n    android:usesCleartextTraffic=\"true\"\n    ... >",
+   "hl": [
+    1,
+    3
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-web-settings",
+  "chapter": "실습 10 WebView",
+  "title": "WebViewClient와 WebView 설정",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 40
+   }
+  ],
+  "summary": "웹뷰의 기본 기능을 바꾸려면 setWebViewClient(new WebViewClient())로 WebViewClient 클래스 사용. getSettings()로 자바스크립트 허용, 확대 기능 사용 여부를 정하고, clearCache()와 clearHistory()로 캐시와 히스토리 제거. loadUrl()은 주어진 URL로 웹페이지 표시.",
+  "table": {
+   "head": [
+    "코드",
+    "역할"
+   ],
+   "rows": [
+    [
+     "setWebViewClient(new WebViewClient())",
+     "웹뷰의 기본 기능 변경"
+    ],
+    [
+     "getSettings().setJavaScriptEnabled(true)",
+     "자바스크립트 허용 여부"
+    ],
+    [
+     "getSettings().setBuiltInZoomControls(true)",
+     "확대 기능 사용 여부"
+    ],
+    [
+     "clearCache(true) / clearHistory()",
+     "캐시 / 히스토리 제거"
+    ],
+    [
+     "loadUrl(\"https://...\")",
+     "주어진 URL로 웹페이지 표시"
+    ]
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ },
+ {
+  "id": "M-web-back",
+  "chapter": "실습 10 WebView",
+  "title": "뒤로가기 처리: OnBackPressedCallback",
+  "priority": "high",
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 39
+   },
+   {
+    "doc": "mobile05",
+    "page": 41
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "17:13"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "17:23"
+   }
+  ],
+  "summary": "Back 키를 눌렀을 때 이전 페이지로 돌아갈 수 있으면 돌아가게 하려고 OnBackPressedCallback을 만들고 handleOnBackPressed()를 오버라이딩. canGoBack()이 true면 goBack()으로 이전 페이지로, 아니면 finish()로 액티비티 종료. 만든 콜백은 getOnBackPressedDispatcher()로 얻은 디스패처에 addCallback()으로 등록. 기존 뒤로가기 처리 방식이 막혀서 쓰는 방식(교수님 설명).",
+  "keyLines": {
+   "code": "callback = new OnBackPressedCallback(true) {\n    @Override\n    public void handleOnBackPressed() {\n        if (web01.canGoBack()) {\n            web01.goBack();\n        } else {\n            finish();\n        }\n    }\n};\ngetOnBackPressedDispatcher().addCallback(this, callback);",
+   "hl": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    10
+   ]
+  },
+  "subject": "mobile",
+  "status": "confirmed"
+ }
 ]
