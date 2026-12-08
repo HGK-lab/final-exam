@@ -38,7 +38,7 @@
    "M-pref-methods"
   ],
   "type": "code-blank",
-  "prompt": "실습 6의 onCreate() 일부입니다. \"gpref\" 프레퍼런스 객체를 얻고, 값을 수정할 Editor를 얻도록 빈칸을 채우세요.",
+  "prompt": "실습 6의 onCreate() 일부입니다. \"gpref\" 프레퍼런스 객체를 얻고, 그 값을 수정할 객체를 얻도록 빈칸을 채우세요.",
   "code": "spref = getSharedPreferences(\"gpref\", MODE_PRIVATE);\neditor = spref.edit();\nString temp1 = spref.getString(\"editText01\", \"1\");\nedit01.setText(temp1);",
   "blanks": [
    {
@@ -46,7 +46,9 @@
     "start": 8,
     "end": 28,
     "answer": "getSharedPreferences",
-    "accept": []
+    "accept": [
+     "getSharedPreferences()"
+    ]
    },
    {
     "line": 1,
@@ -65,10 +67,14 @@
    },
    {
     "doc": "mobile04",
+    "page": 12
+   },
+   {
+    "doc": "mobile04",
     "page": 6
    }
   ],
-  "evidence": "수업자료 4, 13쪽: spref = getSharedPreferences(\"gpref\", MODE_PRIVATE); editor = spref.edit(); String temp1 = spref.getString(\"editText01\", \"1\"); 6쪽: SharedPreferences.Editor editor = pref.edit() — 프레퍼런스 객체를 수정",
+  "evidence": "수업자료 4, 13쪽: spref = getSharedPreferences(\"gpref\", MODE_PRIVATE); editor = spref.edit(); String temp1 = spref.getString(\"editText01\", \"1\"); 12쪽: 객체의 값을 수정하는데 사용되는 인터페이스 SharedPreference.Editor editor = spref.edit(), 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 처리. 6쪽: getSharedPreferences()에 의해 반환된 프레퍼런스 객체를 접근/수정 제공",
   "generated": true,
   "reviewed": false
  },
@@ -76,7 +82,8 @@
   "id": "M-0103",
   "subject": "mobile",
   "pointIds": [
-   "M-pref-methods"
+   "M-pref-methods",
+   "M-pref-concept"
   ],
   "type": "method-result",
   "prompt": "실습 6에서 저장된 값이 하나도 없는 상태로 앱을 처음 실행했습니다. 아래 코드가 실행된 뒤 edit01에 보이는 글을 쓰세요.",
@@ -207,7 +214,7 @@
     "answer": false
    },
    {
-    "statement": "작성된 파일을 앱 패키지에 포함하려면 res/raw 폴더에 둔다.",
+    "statement": "실습 7은 앱 패키지에 포함할 원본 파일을 res/raw 폴더에 둔다.",
     "answer": true
    },
    {
@@ -311,7 +318,7 @@
    "M-guideline"
   ],
   "type": "enumerate",
-  "prompt": "Guideline의 위치를 정하는 속성 3가지를 쓰세요. layout_constraintGuide_ 뒤의 말만 써도 됩니다.",
+  "prompt": "Guideline의 위치를 정하는 속성 3가지를 쓰세요. 앞의 layout_constraint는 빼고 Guide_부터 써도 됩니다.",
   "k": 3,
   "n": 3,
   "answerSet": [
@@ -321,21 +328,24 @@
   ],
   "synonyms": {
    "layout_constraintGuide_percent": [
-    "Guide_percent",
-    "percent"
+    "Guide_percent"
    ],
    "layout_constraintGuide_begin": [
-    "Guide_begin",
-    "begin"
+    "Guide_begin"
    ],
    "layout_constraintGuide_end": [
-    "Guide_end",
-    "end"
+    "Guide_end"
    ]
   },
   "mustReject": [
    "orientation",
-   "horizontal"
+   "horizontal",
+   "layout_constraintEnd_toEndOf",
+   "layout_constraintEnd_toStartOf",
+   "layout_marginEnd",
+   "percent",
+   "begin",
+   "end"
   ],
   "sources": [
    {
@@ -448,14 +458,18 @@
     "start": 7,
     "end": 31,
     "answer": "setOnFocusChangeListener",
-    "accept": []
+    "accept": [
+     "setOnFocusChangeListener()"
+    ]
    },
    {
     "line": 4,
     "start": 7,
     "end": 25,
     "answer": "setOnTouchListener",
-    "accept": []
+    "accept": [
+     "setOnTouchListener()"
+    ]
    }
   ],
   "sources": [
@@ -467,7 +481,7 @@
     "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    }
   ],
-  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); edit01.setOnFocusChangeListener(this); edit02.setOnKeyListener(this); text01.setOnTouchListener(this); 수업자료 5, 29쪽: 레이아웃과 연결한 후에 각각의 해당되는 리스너에 등록",
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); edit01.setOnFocusChangeListener(this); edit02.setOnKeyListener(this); text01.setOnTouchListener(this); 수업자료 5, 29쪽: 레이아웃과 연결한 후에 각각의 해당되는 리스너에 등록. 29쪽 코드는 롱클릭 리스너를 btn02에 등록하고, 12/06 공지 코드는 btn01에 클릭과 롱클릭을 함께 등록한다",
   "generated": true,
   "reviewed": false
  },
@@ -507,7 +521,7 @@
    "M-toast"
   ],
   "type": "enumerate",
-  "prompt": "Toast.makeText(context, 메시지, 길이)에서 세 번째 인자(메시지 길이)에 쓸 수 있는 Toast 상수 2가지를 쓰세요.",
+  "prompt": "Toast.makeText(context, 메시지, 길이)에서 세 번째 인자(메시지 길이, 즉 토스트가 화면에 보이는 시간)에 쓸 수 있는 Toast 상수 2가지를 쓰세요.",
   "k": 2,
   "n": 2,
   "answerSet": [
@@ -516,21 +530,24 @@
   ],
   "synonyms": {
    "Toast.LENGTH_SHORT": [
-    "LENGTH_SHORT",
-    "SHORT"
+    "LENGTH_SHORT"
    ],
    "Toast.LENGTH_LONG": [
-    "LENGTH_LONG",
-    "LONG"
+    "LENGTH_LONG"
    ]
   },
+  "mustReject": [
+   "Toast.SHORT",
+   "Toast.LONG",
+   "onLongClick"
+  ],
   "sources": [
    {
     "doc": "mobile05",
     "page": 30
    }
   ],
-  "evidence": "수업자료 5, 30쪽: Toast.makeText(this, \"onClick\", Toast.LENGTH_LONG).show(); 토스트 알림 출력, 출력할 메시지 작성, 메시지 길이 - Toast.LENGTH_SHORT - Toast.LENGTH_LONG",
+  "evidence": "수업자료 5, 30쪽: Toast.makeText(this, \"onClick\", Toast.LENGTH_LONG).show(); 토스트 알림 출력, 출력할 메시지 작성, 메시지 길이 - Toast.LENGTH_SHORT - Toast.LENGTH_LONG. 메시지 길이는 토스트가 화면에 보이는 시간이다(안드로이드 API)",
   "generated": true,
   "reviewed": false
  },
@@ -541,7 +558,7 @@
    "M-focus"
   ],
   "type": "method-result",
-  "prompt": "실습 9의 포커스 변경 처리 코드입니다(edit01에만 등록). edit01에 hello를 입력한 뒤 edit02를 눌러 포커스가 옮겨 갔습니다. 그 뒤 edit01에 보이는 글을 쓰세요.",
+  "prompt": "실습 9의 포커스 변경 처리 코드입니다(edit01에만 등록). edit01을 눌러 hello를 입력한 뒤 edit02를 눌러 포커스를 옮겼습니다. 그 뒤 edit01에 보이는 글을 쓰세요.",
   "code": "public void onFocusChange(View v, boolean hasFocus) {\n    String s = \"\";\n    if (hasFocus) {\n        ((EditText) v).setText(\"\");\n    } else {\n        s = edit01.getText().toString();\n        edit01.setText(s + \" + focus change\");\n    }\n}",
   "answer": "hello + focus change",
   "accept": [
@@ -553,10 +570,18 @@
     "page": 31
    },
    {
+    "doc": "mobile05",
+    "page": 19
+   },
+   {
+    "doc": "mobile05",
+    "page": 26
+   },
+   {
     "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    }
   ],
-  "evidence": "수업자료 5, 31쪽: onFocusChange(View v, boolean hasFocus) — if(hasFocus) 포커스를 얻은 경우 ((EditText) v).setText(\"\"); else 포커스를 잃은 경우 edit01.setText(s + \" + focus change\"). 12/06 최종 공지 이벤트 실습 코드: edit01.setOnFocusChangeListener(this);",
+  "evidence": "수업자료 5, 31쪽: onFocusChange(View v, boolean hasFocus) — if(hasFocus) 포커스를 얻은 경우 ((EditText) v).setText(\"\"); else 포커스를 잃은 경우 edit01.setText(s + \" + focus change\"). 12/06 최종 공지 이벤트 실습 코드: edit01.setOnFocusChangeListener(this);. 26쪽: editText01의 처음 글은 \"editText01 - focus test\"이고, 처음 포커스를 줄 editText02 안에 <requestFocus /> 추가. 19쪽 실행 화면: edit01에 Edit를 입력하고 포커스를 옮기면 \"Edit + focus change\", 포커스를 다시 얻으면 기존 글 삭제",
   "generated": true,
   "reviewed": false
  },
@@ -662,7 +687,7 @@
    "M-touch"
   ],
   "type": "code-blank",
-  "prompt": "12/06 공지 실습 코드의 onTouch() 일부입니다. 텍스트뷰를 누른 채 움직일 때, 화면 전체 기준 X 좌표를 얻도록 빈칸을 채우세요.",
+  "prompt": "12/06 공지 실습 코드의 onTouch() 일부입니다. 텍스트뷰를 누른 채 움직일 때 좌표를 읽도록 빈칸의 상수를 채우세요.",
   "code": "if (event.getAction() == MotionEvent.ACTION_MOVE) {\n    int rawX = (int) event.getRawX();\n    int rawY = (int) event.getRawY();\n    int x = (int) event.getX();\n    int y = (int) event.getY();\n    return true;\n}",
   "blanks": [
    {
@@ -670,15 +695,8 @@
     "start": 37,
     "end": 48,
     "answer": "ACTION_MOVE",
-    "accept": []
-   },
-   {
-    "line": 1,
-    "start": 27,
-    "end": 36,
-    "answer": "getRawX()",
     "accept": [
-     "getRawX"
+     "MotionEvent.ACTION_MOVE"
     ]
    }
   ],
@@ -726,7 +744,7 @@
     "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
    }
   ],
-  "evidence": "수업자료 5, 32쪽: event.getAction() == MotionEvent.ACTION_DOWN 터치 할 때(누를 때), ACTION_MOVE 터치한 상태로 움직일 때, ACTION_UP 떼는 경우. 12/06 최종 공지 이벤트 실습 코드: ACTION_MOVE에서 getRawX/Y(화면 전체 기준 좌표)와 getX/Y(터치한 뷰 안 기준 좌표)를 텍스트뷰에 표시",
+  "evidence": "수업자료 5, 32쪽: event.getAction() == MotionEvent.ACTION_DOWN 터치 할 때(누를 때), ACTION_MOVE 터치한 상태로 움직일 때, ACTION_UP 떼는 경우. 12/06 최종 공지 이벤트 실습 코드: ACTION_MOVE에서 getRawX/Y와 getX/Y 값을 텍스트뷰에 표시. 좌표의 뜻(getRawX/Y는 화면 전체 기준, getX/Y는 터치한 뷰 안 기준)은 안드로이드 API를 따른다(노트 \"터치 이벤트와 좌표\")",
   "generated": true,
   "reviewed": false
  },
@@ -750,6 +768,14 @@
   "sources": [
    {
     "doc": "mobile05",
+    "page": 18
+   },
+   {
+    "doc": "mobile05",
+    "page": 29
+   },
+   {
+    "doc": "mobile05",
     "page": 30
    },
    {
@@ -760,7 +786,7 @@
     "time": "18:03"
    }
   ],
-  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); onLongClick() { Toast.makeText(this, \"onLongClick\", ...).show(); return true; } true는 이벤트를 소비했다는 뜻이라 손을 떼도 onClick() 미호출. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때",
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); onLongClick() { Toast.makeText(this, \"onLongClick\", ...).show(); return true; } true는 이벤트를 소비했다는 뜻이라 손을 떼도 onClick() 미호출. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때. 수업자료 5, 30쪽의 onLongClick()은 false를 돌려준다. 교안은 29쪽에서 롱클릭 리스너를 btn02에만 등록해서 18쪽 실행 화면처럼 길게 누르면 onLongClick 토스트만 뜬다. 공지 코드처럼 한 버튼(btn01)에 두 리스너를 함께 등록한 채 false를 돌려주면 손을 뗄 때 onClick()도 불려 두 토스트가 모두 뜬다(안드로이드 API). 이 문제는 true를 돌려주는 12/06 공지 코드 기준이다",
   "generated": true,
   "reviewed": false
  },
@@ -769,7 +795,8 @@
   "subject": "mobile",
   "pointIds": [
    "M-event-return",
-   "M-key"
+   "M-key",
+   "M-listeners"
   ],
   "type": "ox",
   "prompt": "이벤트 콜백의 리턴값에 관한 설명입니다. O 또는 X를 고르세요.",
@@ -779,7 +806,7 @@
     "answer": true
    },
    {
-    "statement": "실습 onKey()는 false를 돌려주므로 볼륨 키를 누르면 기기 볼륨 조절 같은 기본 동작도 그대로 실행된다.",
+    "statement": "실습 onKey()는 false를 돌려주므로 edit02에 포커스가 있을 때 볼륨 키를 누르면 기기 볼륨 조절 같은 기본 동작도 그대로 실행된다.",
     "answer": true
    },
    {
@@ -794,13 +821,21 @@
    },
    {
     "doc": "mobile05",
+    "page": 20
+   },
+   {
+    "doc": "mobile05",
     "page": 31
    },
    {
     "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "18:03"
    }
   ],
-  "evidence": "수업자료 5, 16쪽: void onClick(View v), boolean onLongClick(View v), Boolean onKey(View v, int keyCode, KeyEvent event), boolean onTouch(View v, MotionEvent event). 31쪽과 12/06 최종 공지 이벤트 실습 코드: onKey() — KEYCODE_VOLUME_UP / DOWN 처리 후 return false;",
+  "evidence": "수업자료 5, 16쪽: void onClick(View v), boolean onLongClick(View v), Boolean onKey(View v, int keyCode, KeyEvent event), boolean onTouch(View v, MotionEvent event). 31쪽과 12/06 최종 공지 이벤트 실습 코드: onKey() — KEYCODE_VOLUME_UP / DOWN 처리 후 return false;. 20쪽: 지정된 키가 눌리면 하단 TextView에 메시지가 나오고, 실행 화면에 기기 볼륨 패널도 함께 뜬다. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때. 1번 문장(true면 이벤트 소비)은 노트 \"이벤트 리턴값과 클릭·롱클릭 중복 등록\"과 안드로이드 API를 따른다",
   "generated": true,
   "reviewed": false
  },
@@ -843,7 +878,7 @@
    "M-webview"
   ],
   "type": "ox",
-  "prompt": "WebView에 관한 설명입니다. O 또는 X를 고르세요.",
+  "prompt": "WebView에 관한 설명입니다. 수업자료 5의 설명에 맞으면 O, 틀리면 X를 고르세요.",
   "items": [
    {
     "statement": "WebView는 액티비티 안에 온라인 콘텐츠를 표시할 수 없어서 별도의 브라우저 앱을 실행한다.",
@@ -875,7 +910,7 @@
    "M-web-manifest"
   ],
   "type": "code-blank",
-  "prompt": "실습 10의 AndroidManifest.xml 일부입니다. 인터넷 접근 권한을 주고, http:// 주소를 부를 때 나는 ERR_CLEARTEXT_NOT_PERMITTED 오류를 막도록 빈칸을 채우세요.",
+  "prompt": "실습 10의 AndroidManifest.xml 일부입니다. WebView가 웹페이지를 불러오는 데 필요한 권한을 주고, API 28(Pie) 이상을 대상으로 하는 앱에서도 http://로 시작하는 주소를 부를 수 있도록 빈칸을 채우세요.",
   "code": "<uses-permission android:name=\"android.permission.INTERNET\"/>\n<application\n    android:usesCleartextTraffic=\"true\"\n    ... >",
   "blanks": [
    {
@@ -883,7 +918,9 @@
     "start": 50,
     "end": 58,
     "answer": "INTERNET",
-    "accept": []
+    "accept": [
+     "android.permission.INTERNET"
+    ]
    },
    {
     "line": 2,
@@ -999,7 +1036,7 @@
     "time": "17:13"
    }
   ],
-  "evidence": "수업자료 5, 39쪽: OnBackPressedCallback callback; 41쪽: callback = new OnBackPressedCallback(true) { public void handleOnBackPressed() {...} }; getOnBackPressedDispatcher().addCallback(this, callback); 12/06 최종 공지 이벤트 실습 코드: handleOnBackPressed() { Toast.makeText(MainActivity.this, \"BackPressed\", ...).show(); // finish(); }, onBackPressed() 오버라이딩은 주석 처리. 12/02 수업 대본 17:13: 백프레스드 콜백이랑 백프레스드 디스패처 써서 기존 거 막힌 거 처리",
+  "evidence": "수업자료 5, 39쪽: OnBackPressedCallback callback; 41쪽: callback = new OnBackPressedCallback(true) { public void handleOnBackPressed() {...} }; getOnBackPressedDispatcher().addCallback(this, callback); 12/06 최종 공지 이벤트 실습 코드: handleOnBackPressed() { Toast.makeText(MainActivity.this, \"BackPressed\", ...).show(); // finish(); }, onBackPressed() 오버라이딩은 주석 처리. 12/02 수업 대본 17:13~17:23: 백프레스드 콜백이랑 백프레스드 이스페이처 써가지고 / 백프레스드 기존 거 막힌 거 처리하는 거에 대해서 해봤는데 (이스페이처는 디스패처의 받아쓰기 오류)",
   "generated": true,
   "reviewed": false
  }
