@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: custom, user named A4 morning note (dark: A7) by request · posture: restrained
- * nav: bottom dock (learn, exam, record) + subject segmented control inside each screen · footer: colophon link (probe) · hero: none, the head block names the subject
+ * nav: bottom dock (home, learn, exam, settings) + subject segmented control inside each screen · footer: none (probe sits in settings) · hero: none, the head block names the screen
  * signature: the exam-point register as a rounded card table · states: loading (skeleton), empty, error, full · axes: light+dark/serif-display/warm-neutral */
 /* Hallmark · dismissed 23 · .dim__fill is an 8px progress bar inside the main column, never near viewport scale; its width is solved/total */
 /* 기말 학습 앱 · 디자인: A4 아침 노트(명조 제목), 다크 모드는 A7. 기준 문서는 DESIGN.md, 값은 tokens.css */
@@ -15,16 +15,21 @@ body { font-size: 1.0625rem; line-height: 1.65; word-break: keep-all; overflow-w
 .num { font-family: var(--font-outlier); font-weight: 500; }
 .faint { color: var(--color-muted); }
 
-/* shell: 상단 바. 첫 화면은 앱 이름, 안쪽 화면은 뒤로 버튼과 화면 이름. 홈 버튼은 학습 목록을 뺀 모든 화면 오른쪽 */
+/* shell: 상단 바. 첫 화면(홈, 탭 첫 화면)은 앱 이름과 오른쪽 화면 모드 버튼, 안쪽 화면은 뒤로 버튼, 화면 이름, 오른쪽 홈 버튼 */
 .masthead { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
 .masthead__in { display: flex; align-items: center; gap: var(--space-xs); min-height: var(--bar-h); max-width: var(--measure); margin-inline: auto; padding-inline: var(--space-md); }
 .mark { flex: 1 1 auto; display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); color: var(--color-ink); white-space: nowrap; }
 .masthead__title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .masthead__icon { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
 .masthead__icon:first-child { margin-left: calc(-1 * var(--space-xs)); }
-.masthead__icon--home { margin-left: auto; margin-right: calc(-1 * var(--space-xs)); }
+.masthead__icon--end { margin-left: auto; margin-right: calc(-1 * var(--space-xs)); }
+/* 화면 모드 버튼: 밝을 때 달(누르면 어둡게), 어두울 때 해(누르면 밝게). aria-pressed 가 어두운 화면 여부 */
+.masthead__sun { display: none; }
+.masthead__icon[aria-pressed="true"] .masthead__moon { display: none; }
+.masthead__icon[aria-pressed="true"] .masthead__sun { display: block; }
 .masthead__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.masthead__icon:hover { background: var(--color-paper-2); }
+/* 터치 화면은 누른 뒤 :hover 가 남아 눌린 것처럼 보인다. 마우스가 있는 기기에서만 */
+@media (hover: hover) { .masthead__icon:hover { background: var(--color-paper-2); } }
 .masthead__icon:active { background: var(--color-paper-3); }
 .masthead__icon:focus-visible { outline-offset: -2px; }
 .subjtabs { display: flex; gap: var(--space-3xs); margin-bottom: var(--space-lg); padding: var(--space-2xs); background: var(--color-paper-3); border-radius: var(--radius-control); }
@@ -34,9 +39,9 @@ body { font-size: 1.0625rem; line-height: 1.65; word-break: keep-all; overflow-w
 .subjtab:focus-visible { outline-offset: -3px; }
 main { max-width: var(--measure); margin-inline: auto; padding: var(--space-lg) var(--space-md) calc(var(--space-3xl) + var(--dock-h) + env(safe-area-inset-bottom)); }
 
-/* bottom dock: learn, exam, record */
+/* bottom dock: home, learn, exam, settings */
 .dock { position: fixed; inset: auto 0 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule-2); padding-bottom: env(safe-area-inset-bottom); }
-.dock__in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: var(--measure); margin-inline: auto; padding: var(--space-2xs) var(--space-sm); }
+.dock__in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: var(--measure); margin-inline: auto; padding: var(--space-2xs) var(--space-sm); }
 .dock__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3xs); min-height: calc(var(--dock-h) - 2 * var(--space-2xs)); color: var(--color-muted); text-decoration: none; font-size: var(--text-sm); font-weight: 500; white-space: nowrap; border-radius: var(--radius-control); transition: color var(--dur-micro) var(--ease-out); }
 .dock__icon { width: 40px; height: 26px; padding: 2px 8px; border-radius: var(--radius-pill); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: background-color var(--dur-micro) var(--ease-out); }
 .dock__item:hover { color: var(--color-ink); }
@@ -90,6 +95,7 @@ main { max-width: var(--measure); margin-inline: auto; padding: var(--space-lg) 
 .pager { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); margin-top: var(--space-sm); }
 @media (min-width: 40.01rem) { .pager:not(.pager--single) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pager:not(.pager--single) .pager__link--next { grid-column: 2; } }
 .pager--single { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-lg); }
+.pager--flush { margin-top: 0; }
 .pager__link { display: grid; align-content: start; gap: var(--space-2xs); min-height: 72px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); color: var(--color-ink); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
 .pager__link:hover { background: var(--color-paper-2); }
 .pager__link:focus-visible { outline-offset: 2px; }
@@ -226,10 +232,9 @@ main { max-width: var(--measure); margin-inline: auto; padding: var(--space-lg) 
 .sheet__range { grid-column: 1 / -1; width: 100%; min-height: 44px; margin: 0; accent-color: var(--color-accent); cursor: pointer; }
 .sheet__body { padding: var(--space-md); display: grid; gap: var(--space-md); overflow-y: auto; min-height: 0; }
 .sheet[open] { display: flex; flex-direction: column; overflow: hidden; }
-.pagenote { position: absolute; inset: 0 0 auto; z-index: 1; margin: 0; padding: var(--space-sm) var(--space-md) var(--space-sm) calc(var(--space-md) - var(--rule-accent)); color: var(--color-note); background: var(--color-note-soft); box-shadow: 0 2px 6px -2px oklch(30% 0.05 300 / 0.25); border-left: var(--rule-accent) solid var(--color-note); border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-note) 30%, transparent); font-size: var(--text-md); font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+.pagenote { position: absolute; inset: 0 0 auto; z-index: 1; margin: 0; padding: var(--space-sm) var(--space-md) var(--space-sm) calc(var(--space-md) - var(--rule-accent)); color: var(--color-note); background: var(--color-note-soft); box-shadow: var(--shadow-note); border-left: var(--rule-accent) solid var(--color-note); border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-note) 30%, transparent); font-size: var(--text-md); font-weight: 600; line-height: 1.5; text-wrap: pretty; }
 .pagenote__toggle { position: absolute; right: var(--space-xs); bottom: var(--space-xs); z-index: 1; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid color-mix(in oklab, var(--color-note) 45%, transparent); border-radius: var(--radius-pill); background: var(--color-card); color: var(--color-note); font-size: var(--text-sm); font-weight: 500; cursor: pointer; box-shadow: var(--shadow-card); }
 .pagenote__toggle:hover { background: var(--color-note-soft); }
-@media (prefers-color-scheme: dark) { .pagenote { box-shadow: none; } }
 .page { position: relative; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-code); background: var(--color-card); min-height: 12rem; overflow: hidden; }
 .page img { width: 100%; height: auto; }
 .page__state { padding: var(--space-lg); color: var(--color-muted); }
@@ -257,8 +262,25 @@ main { max-width: var(--measure); margin-inline: auto; padding: var(--space-lg) 
 
 .section { margin-top: var(--space-xl); display: grid; gap: var(--space-sm); }
 .section h2 { font-size: var(--text-lg); }
-.colophon { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); font-size: var(--text-sm); color: var(--color-muted); display: flex; flex-wrap: wrap; gap: var(--space-md); }
-.colophon a { color: var(--color-ink); min-height: 44px; display: inline-flex; align-items: center; }
+
+/* home: 과목 카드. 이름(명조), 공부할 내용 수, 푼 문제 진행, 노트 보기와 문제 풀기 */
+.courses { display: grid; gap: var(--space-sm); }
+.course { display: grid; gap: var(--space-sm); padding: var(--space-md); background: var(--color-card); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.course__name { max-width: none; font-size: var(--text-lg); line-height: 1.3; }
+.course__facts { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+.course__facts .num { margin-left: 0.2em; color: var(--color-ink-2); }
+.course__prog { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.course__prog .num { font-size: var(--text-md); color: var(--color-ink); }
+.course__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-2xs); }
+.course__acts .cmd { padding-inline: var(--space-sm); white-space: nowrap; }
+
+/* settings: 화면 모드 세그먼트(기기 설정, 밝게, 어둡게). 라디오를 칸 전체에 투명하게 깔아 누르는 곳이 칸 전체다 */
+.themepick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3xs); min-width: 0; margin: 0; padding: var(--space-2xs); border: 0; border-radius: var(--radius-control); background: var(--color-paper-3); }
+.themepick__opt { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-xs); border-radius: calc(var(--radius-control) - var(--space-2xs)); color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.themepick__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.themepick__opt:hover { color: var(--color-ink); }
+.themepick__opt:has(input:checked) { background: var(--color-card); color: var(--color-ink); box-shadow: var(--shadow-card); }
+.themepick__opt:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: -3px; }
 
 @media (max-width: 40rem) {
   .masthead__in { padding-inline: var(--space-sm); gap: var(--space-xs); }

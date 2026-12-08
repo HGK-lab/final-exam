@@ -24,10 +24,15 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 //   긴 코드 이름은 메서드 호출 사이(getSettings(). 뒤)와 문자열 인자 앞(loadUrl( 뒤)에서만 접히게 <wbr>
 //   괄호가 붙은 짧은 코드 낱말(start()로, run()을), 출처 표기((강조 모음 13쪽), 교안 72쪽, (교수님 설명)), 예제 번호(예제 13-3)는 한 줄에 둔다
 //   끝 낱말이 짧으면(때문, 반환) 앞 낱말과 줄바꿈 없는 공백으로 이어 마지막 줄에 혼자 남지 않게 한다. 둘을 합쳐 22자가 넘으면 넘칠 수 있어 그대로 둔다
+//   코드 이름 끝 밑줄 뒤 조사(Guide_부터), 수와 세는 말(세 번째, 두 가지), 할 수 있다·쓸 수 없는 묶음, O 또는 X는 WORD JOINER나 줄바꿈 없는 공백으로 붙인다
 //   속성값에는 쓰지 않는다(HTML이 들어간다)
 const WJ = '\u2060';
 const prose = (s) => esc(s)
   .replace(/(\S+) (\S{1,6})$/, (m, a, b) => (a.length + b.length <= 22 ? `${a}\u00a0${b}` : m))
+  .replace(/_(?=[가-힣])/g, `_${WJ}`)
+  .replace(/(^|[^가-힣])(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열) (번째|가지|개|번|줄|칸|쪽|문장|단계)/g, '$1$2\u00a0$3')
+  .replace(/([가-힣]) 수 (있|없)/g, '$1\u00a0수\u00a0$2')
+  .replace(/(^|[^A-Za-z])O 또는 X(?![A-Za-z])/g, '$1O\u00a0또는\u00a0X')
   .replace(/([^\s(])(?=\()/g, `$1${WJ}`)
   .replace(/([);\]])(?=[가-힣])/g, `$1${WJ}`)
   .replace(/(\S)·(?=\S)/g, `$1${WJ}·${WJ}`)
@@ -87,7 +92,7 @@ function noteOrder(d, unit) {
     .map(({ p }) => p);
 }
 
-// 하단 탭: 학습 · 문제 · 기록
+// 하단 탭: 홈, 학습, 문제, 설정
 function setDock(section) {
   document.querySelectorAll('.dock__item').forEach((a) => {
     if (a.dataset.dock === section) a.setAttribute('aria-current', 'page');
@@ -95,10 +100,19 @@ function setDock(section) {
   });
 }
 
-// 포인트 하나의 최근 결과: 그 포인트 문제들 가운데 가장 최근에 푼 기록의 마지막 결과
+// 포인트 하나의 최근 기록: 그 포인트 문제들 가운데 가장 최근에 푼 문제의 기록(같은 시각이면 앞 문제)
+function lastRecord(qs, st) {
+  let best = null;
+  for (const q of qs) {
+    const r = st.q[q.id];
+    if (r && r.h.length && (!best || r.t > best.t)) best = r;
+  }
+  return best;
+}
+// 포인트 하나의 최근 결과: 최근 기록의 마지막 결과
 function lastResult(qs, st) {
-  const hs = qs.map((q) => st.q[q.id]).filter((r) => r && r.h.length).sort((a, b) => b.t - a.t);
-  return hs.length ? hs[0].h[hs[0].h.length - 1] : null;
+  const r = lastRecord(qs, st);
+  return r ? r.h[r.h.length - 1] : null;
 }
 const questionsOf = (d, pid) => forPoint(d.questions, pid);
 
@@ -122,7 +136,7 @@ function dimension(done, total, labelLeft, labelRight) {
 // ---------- navigation: 상단 바(뒤로, 홈), 기록 칸, 스크롤 ----------
 // 브라우저 기록 한 칸마다 {h: 주소, d: 앱 안 깊이, y: 스크롤} 을 남기고, 깊이별 주소(trail)를 sessionStorage 에 둔다.
 //   뒤로(상단 바): 앱 안에서 거쳐 온 칸이 있으면 브라우저 뒤로(그 화면의 스크롤까지 복원). 주소로 바로 열었으면 상위 화면으로 바꾼다.
-//   홈: 기록에 학습 목록 칸이 있으면 그 칸으로 돌아가고, 없으면 새로 연다.
+//   홈(상단 바 홈, 하단 탭 홈): 기록에 홈 칸이 있으면 그 칸으로 돌아가고, 없으면 새로 연다.
 //   문제 넘기기, 이웃 노트, 과목 탭, 단원 고르기는 칸을 새로 쌓지 않고 바꾼다(replace). 폰의 뒤로 키가 푼 문제를 하나씩 되짚지 않게.
 const TRAIL_KEY = 'final-exam:trail';
 const PENDING_KEY = 'final-exam:pending';
@@ -164,12 +178,14 @@ const sameHash = (a, b) => {
     return a === b;
   }
 };
-const isLearnList = (h) => h === HOME || /^#\/learn\/[^/?]+(\?.*)?$/.test(h);
+const isHome = (h) => h === HOME;
+const isLearnList = (h) => /^#\/learn\/[^/?]+(\?.*)?$/.test(h);
 const isHub = (h) => /^#\/[^/?]+$/.test(h) && !/^#\/(learn|data|probe|exam)$/.test(h);
 const depth = () => (Number.isInteger(history.state?.d) ? history.state.d : 0);
 // 하단 탭의 첫 화면: 같은 탭을 다시 누르면 이 화면으로 돌아간다
 const SECTION_ROOT = {
-  learn: { href: HOME, match: isLearnList },
+  home: { href: HOME, match: isHome },
+  learn: { href: '#/learn', match: isLearnList },
   exam: { href: '#/exam', match: isHub },
   data: { href: '#/data', match: (h) => h === '#/data' },
 };
@@ -263,7 +279,13 @@ document.addEventListener(
     saveScroll();
     const href = a.getAttribute('href');
     if (a.dataset.dock) {
-      if (a.getAttribute('aria-current') !== 'page') return; // 다른 탭은 새 칸으로 연다
+      if (a.getAttribute('aria-current') !== 'page') {
+        if (a.dataset.dock !== 'home') return; // 다른 탭은 새 칸으로 연다
+        // 홈 탭은 상단 바 홈과 같다: 지나온 기록에 홈 칸이 있으면 그 칸으로 돌아간다(뒤로 키가 홈 앞의 화면으로 간다)
+        e.preventDefault();
+        navTo(HOME, { push: true, match: isHome });
+        return;
+      }
       e.preventDefault();
       // 지금 탭의 첫 화면이면 맨 위로, 안쪽 화면이면 그 탭의 첫 화면으로
       if (!view.chrome.back) window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -282,10 +304,11 @@ document.addEventListener(
   true,
 );
 
-// 상단 바: 첫 화면은 앱 이름, 안쪽 화면은 뒤로 버튼과 화면 이름. 홈 버튼은 학습 목록을 뺀 모든 화면에
+// 상단 바: 첫 화면(홈, 각 탭 첫 화면)은 앱 이름과 오른쪽 화면 모드 버튼, 안쪽 화면은 뒤로 버튼, 화면 이름, 오른쪽 홈 버튼
 const bar = {
   back: document.querySelector('[data-back]'),
   home: document.querySelector('[data-home]'),
+  theme: document.querySelector('[data-theme-toggle]'),
   mark: document.querySelector('.mark'),
   title: document.querySelector('[data-title]'),
 };
@@ -295,7 +318,8 @@ function applyChrome(c) {
   bar.mark.hidden = deep;
   bar.title.hidden = !deep;
   bar.title.textContent = c.title || '';
-  bar.home.hidden = c.home === false;
+  bar.home.hidden = !deep;
+  bar.theme.hidden = deep;
   document.title = c.title ? `${c.title} - 기말 학습` : '기말 학습';
 }
 bar.back.addEventListener('click', () => {
@@ -304,8 +328,41 @@ bar.back.addEventListener('click', () => {
 });
 bar.home.addEventListener('click', () => {
   saveScroll();
-  navTo(HOME, { push: true, match: isLearnList });
+  navTo(HOME, { push: true, match: isHome });
 });
+
+// 화면 모드: 기기 설정(기본), 밝게, 어둡게. 고른 값은 localStorage 에 두고 <html data-theme> 로 붙인다.
+// 첫 그리기 전 적용은 index.html 머리 스크립트가 하고, 여기서는 바꾸기와 버튼·주소창 색 맞추기를 한다
+const THEME_KEY = 'final-exam:theme';
+const THEME_COLOR = { light: '#faf7ef', dark: '#1d1e15' };
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+let themeChoice = ['light', 'dark'].includes(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : '';
+const isDark = () => (themeChoice ? themeChoice === 'dark' : darkQuery.matches);
+function setTheme(t) {
+  themeChoice = t;
+  if (t) document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+  try {
+    if (t) localStorage.setItem(THEME_KEY, t);
+    else localStorage.removeItem(THEME_KEY);
+  } catch {
+    /* 저장이 막혀 있으면 이번에 연 동안만 적용된다 */
+  }
+  syncTheme();
+}
+function syncTheme() {
+  const dark = isDark();
+  // 버튼은 '어두운 화면' 켜고 끄기: 밝을 때 달, 어두울 때 해 모양
+  bar.theme.setAttribute('aria-pressed', String(dark));
+  // 휴대폰 주소창 색: 고른 모드가 있으면 두 meta 모두 그 색, 기기 설정이면 media 별 원래 색
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+    m.setAttribute('content', themeChoice ? THEME_COLOR[themeChoice] : (m.getAttribute('media') || '').includes('dark') ? THEME_COLOR.dark : THEME_COLOR.light);
+  });
+  app.querySelectorAll('[data-theme-pick]').forEach((i) => (i.checked = i.value === themeChoice));
+}
+bar.theme.addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark'));
+darkQuery.addEventListener('change', syncTheme);
+syncTheme();
 
 // 문제 풀기 기록(이 탭에서만): 과목 전체 풀기는 session, 내용별 풀기는 pass
 const sessionKey = (id) => `final-exam:session:${id}`;
@@ -355,13 +412,74 @@ async function subjectView(id, v = view) {
   <section class="section"><h2>내용별 문제 <span class="num">${d.points.length}</span></h2><ul class="pointlist">${items}</ul></section>`;
 }
 
-// 공부할 내용 한 줄: 제목, 중요도, (단원), 문제 수, 최근 결과. href 는 학습 화면이면 노트, 문제 화면이면 그 내용 문제
-function pointItem(id, p, qs, st, { chapter = true, href = noteHref(id, p.id) } = {}) {
+// 공부할 내용 한 줄: 제목, 중요도, (과목), (단원), 문제 수, 최근 결과. href 는 학습 화면이면 노트, 문제 화면이면 그 내용 문제.
+// subject 는 여러 과목을 섞어 보이는 홈의 '다시 볼 내용'에서만 넘긴다
+function pointItem(id, p, qs, st, { chapter = true, href = noteHref(id, p.id), subject = '' } = {}) {
   const last = lastResult(qs, st);
   return `<li><a class="pointlist__item" href="${esc(href)}">
     <span class="pointlist__title">${prose(p.title)}</span>
-    <span class="pointlist__meta"><span class="flag${p.priority === 'must' ? '' : ' flag--plain'}">${esc(PRIO[p.priority] || p.priority)}</span>${chapter && p.chapter ? `<span class="pointlist__fact">${esc(p.chapter)}</span>` : ''}<span class="pointlist__fact"><span class="num">${qs.length}</span>문제</span>${p.summary ? '' : '<span class="pointlist__fact">노트 준비 중</span>'}<span class="pointlist__last"${last ? ` data-state="${last}"` : ''}>${last ? `최근 ${RESULT[last]}` : '아직 안 풂'}</span></span>
+    <span class="pointlist__meta"><span class="flag${p.priority === 'must' ? '' : ' flag--plain'}">${esc(PRIO[p.priority] || p.priority)}</span>${subject ? `<span class="pointlist__fact">${esc(subject)}</span>` : ''}${chapter && p.chapter ? `<span class="pointlist__fact">${esc(p.chapter)}</span>` : ''}<span class="pointlist__fact"><span class="num">${qs.length}</span>문제</span>${p.summary ? '' : '<span class="pointlist__fact">노트 준비 중</span>'}<span class="pointlist__last"${last ? ` data-state="${last}"` : ''}>${last ? `최근 ${RESULT[last]}` : '아직 안 풂'}</span></span>
   </a></li>`;
+}
+
+// ---------- 홈: 이어서 보기, 과목, 다시 볼 내용 ----------
+const HOME_WEAK_MAX = 5;
+async function homeView(v = view) {
+  v.chrome = {};
+  const list = await subjects();
+  const data = await Promise.all(list.map((s) => subjectData(s.id)));
+  const states = list.map((s) => store.load(s.id));
+  const sums = data.map((d, k) => summary(d.questions, states[k]));
+  const total = sums.reduce((n, x) => n + x.total, 0);
+  const seen = sums.reduce((n, x) => n + x.seen, 0);
+  const nw = (n, unit) => `<span class="nowrap">${n}${unit}</span>`;
+  const lead = seen
+    ? `${nw(list.length, '과목')} ${nw(total, '문제')} 가운데 ${nw(seen, '문제')}를 풀었습니다.`
+    : `${nw(list.length, '과목')} ${nw(total, '문제')}가 있습니다. 노트를 읽고 <span class="nowrap">문제로 확인해 보세요.</span>`;
+
+  // 이어서 보기: 마지막에 연 노트가 지금 데이터에도 있을 때만
+  let resume = '';
+  const ln = lastNote();
+  const at = ln ? list.findIndex((s) => s.id === ln.s) : -1;
+  const lp = at >= 0 ? data[at].points.find((p) => p.id === ln.p) : null;
+  if (lp) {
+    const u = unitsOf(data[at]).includes(ln.u) ? ln.u : '';
+    resume = `<nav class="pager pager--single pager--flush" aria-label="이어서 보기">${pagerLink('next', `${list[at].short} 노트 이어서 보기`, lp.title, noteHref(list[at].id, lp.id, u))}</nav>`;
+  }
+
+  // 다시 볼 내용: 최근 결과가 틀림이나 헷갈림인 내용, 최근에 푼 것부터
+  const weak = [];
+  list.forEach((s, k) => {
+    for (const p of data[k].points) {
+      const qs = questionsOf(data[k], p.id);
+      const r = lastRecord(qs, states[k]);
+      const res = r?.h[r.h.length - 1];
+      if (res === 'wrong' || res === 'unsure') weak.push({ k, p, qs, t: r.t });
+    }
+  });
+  weak.sort((a, b) => b.t - a.t);
+  const weakBy = list.map((_, k) => weak.filter((w) => w.k === k).length);
+
+  const cards = list
+    .map((s, k) => {
+      const sum = sums[k];
+      const facts = [`<span class="nowrap">공부할 내용 <span class="num">${data[k].points.length}</span></span>`, weakBy[k] ? `<span class="nowrap">다시 볼 내용 <span class="num">${weakBy[k]}</span></span>` : ''].join('');
+      const prog = sum.total
+        ? `<div class="course__prog"><span>푼 문제</span><span class="num">${sum.seen} / ${sum.total}</span></div><div class="dim__line" role="img" aria-label="푼 문제 ${sum.seen}, 전체 문제 ${sum.total}"><span class="dim__fill" style="width:${((sum.seen / sum.total) * 100).toFixed(1)}%"></span></div>`
+        : '<p class="faint">문제 준비 중</p>';
+      return `<article class="course"><h3 class="course__name">${esc(s.name)}</h3><p class="course__facts">${facts}</p>${prog}<div class="course__acts"><a class="cmd cmd--quiet" href="${esc(listHref(s.id))}">노트 보기</a>${sum.total ? `<a class="cmd" href="#/${esc(s.id)}/drill">문제 풀기</a>` : ''}</div></article>`;
+    })
+    .join('');
+
+  const shown = weak.slice(0, HOME_WEAK_MAX);
+  const weakList = weak.length
+    ? `<section class="section"><h2>다시 볼 내용 <span class="num">${weak.length}</span></h2><p class="faint">최근 결과가 틀림이나 헷갈림인 내용입니다.${weak.length > shown.length ? ` <span class="nowrap">최근에 푼 ${shown.length}개만 보여 줍니다.</span>` : ''}</p><ul class="pointlist">${shown
+        .map(({ k, p, qs }) => pointItem(list[k].id, p, qs, states[k], { chapter: false, subject: list[k].short }))
+        .join('')}</ul></section>`
+    : '';
+
+  return `<div class="head"><h1>시험 준비</h1><p>${lead}</p></div>${resume}
+  <section class="section"><h2>과목</h2><div class="courses">${cards}</div></section>${weakList}`;
 }
 
 // ---------- 학습: 과목 → 단원 → 포인트 목록 → 포인트 노트 ----------
@@ -381,13 +499,30 @@ function lastSubject(list) {
   }
   return list.some((s) => s.id === id) ? id : list[0]?.id;
 }
+// 마지막에 연 노트: 홈의 '이어서 보기' 카드가 쓴다. {s: 과목, p: 내용, u: 단원}
+const LAST_NOTE_KEY = 'final-exam:last-note';
+function rememberNote(id, pid, unit) {
+  try {
+    localStorage.setItem(LAST_NOTE_KEY, JSON.stringify({ s: id, p: pid, u: unit }));
+  } catch {
+    /* 저장이 막혀 있으면 홈에 이어서 보기 카드가 없다 */
+  }
+}
+function lastNote() {
+  try {
+    const n = JSON.parse(localStorage.getItem(LAST_NOTE_KEY));
+    return n && typeof n.s === 'string' && typeof n.p === 'string' ? n : null;
+  } catch {
+    return null;
+  }
+}
 
 async function learnView(id, unit, v = view) {
   const list = await subjects();
   if (!id) id = lastSubject(list);
   const s = list.find((x) => x.id === id);
   if (!s) return errorState('없는 과목입니다', `주소의 과목 이름(${id})을 찾지 못했습니다.`, '#/');
-  v.chrome = { home: false };
+  v.chrome = {};
   rememberSubject(id);
   const d = await subjectData(id);
   const st = store.load(id);
@@ -424,6 +559,7 @@ async function noteView(id, pid, unit = '', v = view) {
   const p = d.points.find((x) => x.id === pid);
   if (!p) return errorState('이 내용을 찾지 못했습니다', '주소의 내용이 이 과목에 없습니다. 범위가 바뀌어 빠졌을 수 있습니다.', listHref(id, u));
   rememberSubject(id);
+  rememberNote(id, p.id, u);
   const qs = questionsOf(d, p.id);
   const last = lastResult(qs, store.load(id));
   const tags = [
@@ -936,13 +1072,15 @@ sheet.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') step(1);
 });
 
-// ---------- data, probe ----------
+// ---------- 설정(화면 모드, 기록 백업, 앱 정보), 진단 ----------
 function dataView(v = view) {
   v.chrome = {};
-  return `<div class="head"><h1>기록</h1><p>진행 기록을 다른 기기로 옮기거나 백업합니다.</p></div>
-  <section class="section"><h2>내보내기</h2><textarea class="area" readonly data-export aria-label="내보낸 기록">${esc(store.exportAll())}</textarea><div class="actions"><button class="cmd cmd--quiet" type="button" data-copy>복사</button><span class="faint" data-copy-status aria-live="polite"></span></div></section>
-  <section class="section"><h2>가져오기</h2><div class="field"><label for="imp">내보낸 기록을 붙여 넣으세요</label><textarea class="area" id="imp" data-import></textarea></div><div class="actions"><button class="cmd" type="button" data-do-import>가져오기</button><span data-import-status aria-live="polite"></span></div></section>
-  <footer class="colophon"><a href="#/probe">진단</a></footer>`;
+  const pick = (value, label) => `<label class="themepick__opt"><input type="radio" name="theme" value="${value}" data-theme-pick${value === themeChoice ? ' checked' : ''}><span>${label}</span></label>`;
+  return `<div class="head"><h1>설정</h1><p>화면 모드를 고르고, 진행 기록을 백업하거나 <span class="nowrap">다른 기기로 옮깁니다.</span></p></div>
+  <section class="section"><h2>화면</h2><fieldset class="themepick"><legend class="visually-hidden">화면 모드</legend>${pick('', '기기 설정')}${pick('light', '밝게')}${pick('dark', '어둡게')}</fieldset><p class="faint">기기 설정은 휴대폰의 <span class="nowrap">다크 모드를 따릅니다.</span> <span class="nowrap">위쪽 버튼으로도 바꿀 수 있습니다.</span></p></section>
+  <section class="section"><h2>기록 내보내기</h2><p class="faint">진행 기록은 이 브라우저에만 저장됩니다. <span class="nowrap">다른 기기로 옮기려면</span> 아래 글을 복사해 <span class="nowrap">그 기기의 기록 가져오기에</span> <span class="nowrap">붙여 넣으세요.</span></p><textarea class="area" readonly data-export aria-label="내보낸 기록">${esc(store.exportAll())}</textarea><div class="actions"><button class="cmd cmd--quiet" type="button" data-copy>복사</button><span class="faint" data-copy-status aria-live="polite"></span></div></section>
+  <section class="section"><h2>기록 가져오기</h2><div class="field"><label for="imp">내보낸 기록을 붙여 넣으세요</label><textarea class="area" id="imp" data-import></textarea></div><div class="actions"><button class="cmd" type="button" data-do-import>가져오기</button><span data-import-status aria-live="polite"></span></div></section>
+  <section class="section"><h2>앱 정보</h2><table class="register"><tbody><tr><th>빌드</th><td class="num">${esc(BUILD)}</td></tr></tbody></table><div class="actions"><a class="cmd cmd--quiet" href="#/probe">진단 열기</a></div></section>`;
 }
 
 function probeView(v = view) {
@@ -983,15 +1121,17 @@ function wireMisc() {
   });
   const persist = app.querySelector('[data-persist]');
   if (persist) store.requestPersist().then((ok) => (persist.textContent = ok ? '보존됨' : '거절 또는 미지원'));
+  app.querySelectorAll('[data-theme-pick]').forEach((i) => i.addEventListener('change', () => i.checked && setTheme(i.value)));
 }
 
 // ---------- router ----------
 // 주소 → 화면
-//   #/learn/과목[?u=단원]           학습 목록(홈). #/ 은 마지막 과목 목록으로 바꿔 적는다
+//   #/                              홈
+//   #/learn/과목[?u=단원]           학습 탭 첫 화면(공부할 내용 목록). #/learn 은 마지막 과목 목록으로 바꿔 적는다
 //   #/learn/과목/내용[?u=단원]      노트
 //   #/과목                          문제 탭 첫 화면(과목별). #/exam 은 마지막 과목으로 바꿔 적는다
 //   #/과목/drill[?t= | ?p=&i=&via=&u=]  문제 풀기,  #/과목/result[?p=…]  풀이 결과,  #/과목/q/문제id
-//   #/data 기록,  #/probe 진단
+//   #/data 설정(화면 모드, 기록 백업),  #/probe 진단
 let routeSeq = 0;
 async function route() {
   const seq = ++routeSeq;
@@ -1009,9 +1149,9 @@ async function route() {
   let html;
   let stamp = { y: 0 };
   try {
-    // 과목을 고르지 않은 첫 화면(#/, #/exam)은 마지막에 본 과목 주소로 바꿔 적는다. 기록 칸과 뒤로 가기가 같은 주소를 보게
+    // 과목을 고르지 않은 탭 첫 화면(#/learn, #/exam)은 마지막에 본 과목 주소로 바꿔 적는다. 기록 칸과 뒤로 가기가 같은 주소를 보게
     const raw = here();
-    if (raw === '#' || raw === HOME || raw === '#/learn' || raw === '#/exam') {
+    if (raw === '#/learn' || raw === '#/exam') {
       const list = await subjects();
       if (seq !== routeSeq) return;
       const id = lastSubject(list);
@@ -1021,8 +1161,9 @@ async function route() {
     const [path, query = ''] = here().replace(/^#\/?/, '').split('?');
     const params = new URLSearchParams(query);
     const [a, b, c] = path.split('/');
-    setDock(a === 'learn' ? 'learn' : a === 'data' || a === 'probe' ? 'data' : 'exam');
-    if (a === 'learn' && c) html = await noteView(b, decodeURIComponent(c), params.get('u') || '', v);
+    setDock(!a ? 'home' : a === 'learn' ? 'learn' : a === 'data' || a === 'probe' ? 'data' : 'exam');
+    if (!a) html = await homeView(v);
+    else if (a === 'learn' && c) html = await noteView(b, decodeURIComponent(c), params.get('u') || '', v);
     else if (a === 'learn') html = await learnView(b, params.get('u') || '', v);
     else if (a === 'probe') html = probeView(v);
     else if (a === 'data') html = dataView(v);

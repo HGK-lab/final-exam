@@ -15,14 +15,28 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preload" href="fonts/noto-serif-kr-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
-<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.replace('no-js', 'js');
+  // 화면 모드: 설정에서 고른 값이 있으면 첫 그리기 전에 붙인다(깜빡임 방지). 없으면 기기 설정을 따른다
+  try {
+    var t = localStorage.getItem('final-exam:theme');
+    if (t === 'light' || t === 'dark') {
+      root.setAttribute('data-theme', t);
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', t === 'dark' ? '#1d1e15' : '#faf7ef'); });
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <header class="masthead"><div class="masthead__in">
 <button class="masthead__icon" type="button" data-back aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <p class="mark">기말 학습</p>
 <p class="masthead__title" data-title hidden></p>
-<button class="masthead__icon masthead__icon--home" type="button" data-home aria-label="홈으로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9v10.5h4V14h3v5.5h4V9"/></svg></button>
+<button class="masthead__icon masthead__icon--end" type="button" data-theme-toggle aria-label="어두운 화면" aria-pressed="false" hidden><svg class="masthead__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 14.4A8 8 0 1 1 9.6 4.4a8 8 0 0 0 10 10z"/></svg><svg class="masthead__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v1.9M12 19.3v1.9M2.8 12h1.9M19.3 12h1.9M5.5 5.5l1.35 1.35M17.15 17.15l1.35 1.35M5.5 18.5l1.35-1.35M17.15 6.85l1.35-1.35"/></svg></button>
+<button class="masthead__icon masthead__icon--end" type="button" data-home aria-label="홈으로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9v10.5h4V14h3v5.5h4V9"/></svg></button>
 </div></header>
 <main>
 <div class="skeleton sk" aria-hidden="true"><div class="sk__bar sk__bar--title"></div><div class="sk__bar sk__bar--short"></div><div class="sk__table"><div class="sk__row"></div><div class="sk__row"></div><div class="sk__row"></div><div class="sk__row"></div></div></div>
@@ -30,9 +44,10 @@
 <div id="app" aria-live="polite"></div>
 </main>
 <nav class="dock" aria-label="메뉴"><div class="dock__in">
-<a class="dock__item" href="#/" data-dock="learn"><svg class="dock__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><span>학습</span></a>
+<a class="dock__item" href="#/" data-dock="home"><svg class="dock__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9v10.5h4V14h3v5.5h4V9"/></svg><span>홈</span></a>
+<a class="dock__item" href="#/learn" data-dock="learn"><svg class="dock__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><span>학습</span></a>
 <a class="dock__item" href="#/exam" data-dock="exam"><svg class="dock__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12c.8 0 1.5.7 1.5 1.5v14c0 .8-.7 1.5-1.5 1.5H6c-.8 0-1.5-.7-1.5-1.5V5c0-.8.7-1.5 1.5-1.5z"/><path d="M8.5 9.5l2 2 4-4.5M8.5 16h7"/></svg><span>문제</span></a>
-<a class="dock__item" href="#/data" data-dock="data"><svg class="dock__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>기록</span></a>
+<a class="dock__item" href="#/data" data-dock="data"><svg class="dock__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>설정</span></a>
 </div></nav>
 <dialog class="sheet" id="source" aria-label="원본 보기">
 <div class="sheet__bar"><p class="sheet__head"><span class="sheet__title">원본</span><span class="sheet__pos" data-pos></span></p><button class="cmd cmd--quiet" type="button" data-close>닫기</button></div>

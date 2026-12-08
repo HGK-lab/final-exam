@@ -23,6 +23,7 @@
   --color-scrim: oklch(20% 0.03 170 / 0.45);
   /* 원본 쪽 설명 문구: 사용자가 정한 보라색(초록 강조와 겹치지 않는 두 번째 색, 이 문구에만 쓴다) */
   --color-note: oklch(44% 0.17 300); --color-note-soft: oklch(96% 0.025 300);
+  --shadow-note: 0 2px 6px -2px oklch(30% 0.05 300 / 0.25);
   --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.06), 0 8px 20px -14px oklch(40% 0.08 165 / 0.25);
   --shadow-raised: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 20px 40px -24px oklch(40% 0.08 165 / 0.35);
 
@@ -35,9 +36,16 @@
   --tracking-display: -0.01em; --display-weight: 700;
 }
 
-/* A7 명조 제목 다크: 휴대폰이 다크 모드면 짙은 올리브 갈색 바탕에 밝은 초록 */
+/* 화면 모드: 기본은 기기 설정(prefers-color-scheme)을 따른다. 설정 화면이나 상단 바 버튼으로 고르면
+   <html data-theme="light|dark"> 가 붙는다(index.html 머리 스크립트가 저장값을 첫 그리기 전에 붙인다) */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* A7 명조 제목 다크: 짙은 올리브 갈색 바탕에 밝은 초록.
+   같은 값을 두 번 적는다(기기가 다크 모드이고 밝게를 고르지 않았을 때, 어둡게를 골랐을 때).
+   두 블록이 같은지는 tools/check-theme.mjs 가 확인한다 */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-paper: oklch(23% 0.016 115);
     --color-card: oklch(27% 0.018 115);
     --color-paper-2: oklch(31% 0.02 118);
@@ -51,7 +59,26 @@
     --color-error: oklch(74% 0.14 25); --color-success: oklch(80% 0.13 150); --color-unsure: oklch(82% 0.12 80);
     --color-scrim: oklch(8% 0.01 120 / 0.6);
     --color-note: oklch(82% 0.11 300); --color-note-soft: oklch(30% 0.04 300);
+    --shadow-note: none;
     --shadow-card: none;
     --shadow-raised: 0 20px 40px -24px oklch(5% 0.01 120 / 0.8);
   }
+}
+:root[data-theme="dark"] {
+  --color-paper: oklch(23% 0.016 115);
+  --color-card: oklch(27% 0.018 115);
+  --color-paper-2: oklch(31% 0.02 118);
+  --color-paper-3: oklch(34% 0.02 125);
+  --color-code: oklch(19% 0.014 120);
+  --color-ink: oklch(94% 0.014 90); --color-ink-2: oklch(84% 0.016 95); --color-muted: oklch(74% 0.02 100);
+  --color-rule: oklch(38% 0.02 120); --color-rule-2: oklch(33% 0.02 120);
+  --color-accent: oklch(76% 0.14 158); --color-accent-strong: oklch(82% 0.12 158); --color-accent-ink: oklch(20% 0.04 160);
+  --color-accent-soft: oklch(36% 0.07 158); --color-accent-soft-ink: oklch(90% 0.08 158);
+  --color-focus: oklch(80% 0.13 158);
+  --color-error: oklch(74% 0.14 25); --color-success: oklch(80% 0.13 150); --color-unsure: oklch(82% 0.12 80);
+  --color-scrim: oklch(8% 0.01 120 / 0.6);
+  --color-note: oklch(82% 0.11 300); --color-note-soft: oklch(30% 0.04 300);
+  --shadow-note: none;
+  --shadow-card: none;
+  --shadow-raised: 0 20px 40px -24px oklch(5% 0.01 120 / 0.8);
 }
