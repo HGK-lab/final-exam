@@ -1,39 +1,25 @@
 [
  {
-  "id": "M-0001",
-  "subject": "mobile",
-  "pointIds": [
-   "M-pref-methods"
-  ],
-  "type": "method-role",
-  "method": "pref.edit()",
-  "prompt": "SharedPreferences.Editor editor = pref.edit(); 에서 edit() 메서드의 역할과, 수정한 내용을 반영하는 메서드를 서술하세요.",
-  "rubric": [
-   "edit()는 프레퍼런스 객체를 수정할 Editor 반환",
-   "수정 후 commit() 또는 apply()로 반영(배치 처리)"
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 6
-   }
-  ],
-  "evidence": "수업자료 4, 6쪽: SharedPreferences.Editor editor = pref.edit() — 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 배치 처리",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0002",
+  "id": "M-0101",
   "subject": "mobile",
   "pointIds": [
    "M-pref-concept"
   ],
-  "type": "method-role",
-  "prompt": "프레퍼런스(Preference)가 데이터를 저장하는 방식과 주로 쓰이는 곳을 서술하세요.",
-  "rubric": [
-   "제일 단순한 저장 형태",
-   "<키, 값> 조합으로 저장(값에 이름을 붙여 저장)",
-   "애플리케이션마다 고유한 설정값을 저장해 환경설정에 유용"
+  "type": "ox",
+  "prompt": "프레퍼런스(Preference)에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "프레퍼런스는 <키, 값> 조합으로 데이터를 저장한다.",
+    "answer": true
+   },
+   {
+    "statement": "프레퍼런스는 제일 단순한 저장 형태로, 환경설정에 유용하다.",
+    "answer": true
+   },
+   {
+    "statement": "프레퍼런스는 여러 애플리케이션이 함께 쓰는 공용 설정값을 저장한다.",
+    "answer": false
+   }
   ],
   "sources": [
    {
@@ -43,908 +29,191 @@
   ],
   "evidence": "수업자료 4, 6쪽: 제일 단순한 저장 형태, 각 애플리케이션에 고유한 설정값을 지정, <키, 값>의 조합으로 데이터 저장, 값에 이름을 부여하여 저장, 환경설정에 유용",
   "generated": true,
-  "reviewed": true
+  "reviewed": false
  },
  {
-  "id": "M-0003",
+  "id": "M-0102",
   "subject": "mobile",
   "pointIds": [
    "M-pref-methods"
   ],
-  "type": "code-explain",
-  "prompt": "실습 6의 onCreate() 일부입니다. 물음에 답하세요.",
+  "type": "code-blank",
+  "prompt": "실습 6의 onCreate() 일부입니다. \"gpref\" 프레퍼런스 객체를 얻고, 값을 수정할 Editor를 얻도록 빈칸을 채우세요.",
   "code": "spref = getSharedPreferences(\"gpref\", MODE_PRIVATE);\neditor = spref.edit();\nString temp1 = spref.getString(\"editText01\", \"1\");\nedit01.setText(temp1);",
-  "parts": [
+  "blanks": [
    {
-    "prompt": "1번 줄이 하는 일을 서술하세요.",
-    "rubric": [
-     "\"gpref\"라는 이름의 프레퍼런스 객체 얻기(getSharedPreferences)",
-     "MODE_PRIVATE로 열기"
-    ]
+    "line": 0,
+    "start": 8,
+    "end": 28,
+    "answer": "getSharedPreferences",
+    "accept": []
    },
    {
-    "prompt": "앱을 처음 실행해 저장된 값이 없을 때 edit01에 표시되는 글과 그 이유를 서술하세요.",
-    "rubric": [
-     "\"1\" 표시",
-     "getString()의 두 번째 인자가 기본값(디폴트값)이라 키에 저장된 값이 없으면 그 값을 반환"
+    "line": 1,
+    "start": 15,
+    "end": 21,
+    "answer": "edit()",
+    "accept": [
+     "edit"
     ]
    }
   ],
   "sources": [
    {
     "doc": "mobile04",
+    "page": 13
+   },
+   {
+    "doc": "mobile04",
+    "page": 6
+   }
+  ],
+  "evidence": "수업자료 4, 13쪽: spref = getSharedPreferences(\"gpref\", MODE_PRIVATE); editor = spref.edit(); String temp1 = spref.getString(\"editText01\", \"1\"); 6쪽: SharedPreferences.Editor editor = pref.edit() — 프레퍼런스 객체를 수정",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0103",
+  "subject": "mobile",
+  "pointIds": [
+   "M-pref-methods"
+  ],
+  "type": "method-result",
+  "prompt": "실습 6에서 저장된 값이 하나도 없는 상태로 앱을 처음 실행했습니다. 아래 코드가 실행된 뒤 edit01에 보이는 글을 쓰세요.",
+  "code": "String temp1 = spref.getString(\"editText01\", \"1\");\nedit01.setText(temp1);",
+  "answer": "1",
+  "accept": [
+   "\"1\""
+  ],
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 13
+   },
+   {
+    "doc": "mobile04",
     "page": 7
+   }
+  ],
+  "evidence": "수업자료 4, 13쪽: String temp1 = spref.getString(\"editText01\", \"1\") — 디폴트값. 7쪽: 처음 실행 시 기본 설정된 값으로 동작",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0104",
+  "subject": "mobile",
+  "pointIds": [
+   "M-pref-methods"
+  ],
+  "type": "mcq-not",
+  "prompt": "실습 6 프레퍼런스 코드의 설명으로 옳지 않은 것을 고르세요.",
+  "choices": [
+   "getSharedPreferences(\"gpref\", MODE_PRIVATE): \"gpref\"라는 이름의 프레퍼런스 객체를 얻는다.",
+   "spref.edit(): 값을 수정할 SharedPreferences.Editor를 돌려준다.",
+   "editor.putString(\"editText01\", txt01): 호출하는 즉시 저장되므로 apply()나 commit()은 필요 없다.",
+   "spref.getString(키, 기본값): 키에 저장된 값이 없으면 기본값을 돌려준다."
+  ],
+  "answerIndex": 2,
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 6
    },
    {
     "doc": "mobile04",
     "page": 13
-   }
-  ],
-  "evidence": "수업자료 4, 13쪽: spref = getSharedPreferences(\"gpref\", MODE_PRIVATE); editor = spref.edit(); String temp1 = spref.getString(\"editText01\", \"1\") — 디폴트값. 7쪽: 처음 실행 시 기본 설정된 값으로 동작",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0004",
-  "subject": "mobile",
-  "pointIds": [
-   "M-pref-methods",
-   "M-pref-concept"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 6에서 setting 버튼(button01)을 눌렀을 때 실행되는 코드입니다. 물음에 답하세요.",
-  "code": "if (v.getId() == R.id.button01) {\n    editor.putString(\"editText01\", txt01);\n    editor.putString(\"editText02\", txt02);\n    editor.apply();\n}",
-  "parts": [
-   {
-    "prompt": "2~3번 줄이 하는 일을 서술하세요.",
-    "rubric": [
-     "입력한 글(txt01, txt02)을 \"editText01\", \"editText02\" 키에 넣기"
-    ]
-   },
-   {
-    "prompt": "4번 줄을 빼면 어떻게 되는지 서술하세요.",
-    "rubric": [
-     "apply()(또는 commit())로 반영하지 않으면 수정 내용 미저장",
-     "그래서 다시 실행해도 입력한 값 불러오기 불가"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 7
    },
    {
     "doc": "mobile04",
     "page": 14
    }
   ],
-  "evidence": "수업자료 4, 14쪽: editor.putString(\"editText01\", txt01); editor.putString(\"editText02\", txt02); editor.apply(); 6쪽: 수정 후 commit() 또는 apply() 연산으로 배치 처리. 7쪽: setting 버튼을 누르면 정보를 저장, 다시 실행 시 불러와 사용",
+  "evidence": "수업자료 4, 6쪽: 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 배치 처리. 13쪽: getSharedPreferences(\"gpref\", MODE_PRIVATE), spref.edit(), getString(\"editText01\", \"1\") — 디폴트값. 14쪽: editor.putString(\"editText01\", txt01); editor.apply();",
   "generated": true,
-  "reviewed": true
+  "reviewed": false
  },
  {
-  "id": "M-0005",
+  "id": "M-0105",
+  "subject": "mobile",
+  "pointIds": [
+   "M-pref-methods"
+  ],
+  "type": "code-blank",
+  "prompt": "실습 6에서 setting 버튼(button01)을 누르면 입력한 글을 저장하는 코드입니다. 수정한 내용을 한꺼번에 반영하는 빈칸을 채우세요.",
+  "code": "if (v.getId() == R.id.button01) {\n    editor.putString(\"editText01\", txt01);\n    editor.putString(\"editText02\", txt02);\n    editor.apply();\n}",
+  "blanks": [
+   {
+    "line": 3,
+    "start": 11,
+    "end": 18,
+    "answer": "apply()",
+    "accept": [
+     "apply",
+     "commit()",
+     "commit"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 14
+   },
+   {
+    "doc": "mobile04",
+    "page": 6
+   }
+  ],
+  "evidence": "수업자료 4, 14쪽: editor.putString(\"editText01\", txt01); editor.putString(\"editText02\", txt02); editor.apply(); 6쪽: 수정 후 commit() 또는 apply() 연산으로 배치 처리",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0106",
   "subject": "mobile",
   "pointIds": [
    "M-file-io"
   ],
-  "type": "method-role",
-  "method": "openFileInput / openFileOutput",
-  "prompt": "Context.openFileInput()과 Context.openFileOutput() 메서드의 역할을 각각 서술하세요.",
-  "rubric": [
-   "openFileInput(): 데이터 읽기, FileInputStream(InputStream 인스턴스) 얻기",
-   "openFileOutput(): 데이터 쓰기, FileOutputStream(OutputStream 인스턴스) 얻기",
-   "디바이스나 저장 매체에 직접 파일 저장·읽기"
+  "type": "mcq",
+  "prompt": "파일에 데이터를 쓸 때 호출하는 메서드와 그 메서드로 얻는 객체를 바르게 짝지은 것을 고르세요.",
+  "choices": [
+   "openFileInput(), FileInputStream",
+   "openFileOutput(), FileOutputStream",
+   "openFileOutput(), FileInputStream",
+   "getSharedPreferences(), SharedPreferences.Editor"
   ],
+  "answerIndex": 1,
   "sources": [
    {
     "doc": "mobile04",
     "page": 17
-   },
-   {
-    "doc": "mobile04",
-    "page": 31
    }
   ],
-  "evidence": "수업자료 4, 17쪽: 데이터 읽기 Context.openFileInput() 메소드 호출, FileInputStream 오브젝트를 얻어서 처리 / 데이터 쓰기 Context.openFileOutput() 메소드 호출, FileOutputStream. 31쪽: InputStream과 OutputStream의 인스턴스를 받아오는 부분",
+  "evidence": "수업자료 4, 17쪽: 데이터 읽기 Context.openFileInput() 메소드 호출, FileInputStream 오브젝트를 얻어서 처리 / 데이터 쓰기 Context.openFileOutput() 메소드 호출, FileOutputStream 오브젝트를 얻어서 처리",
   "generated": true,
-  "reviewed": true
+  "reviewed": false
  },
  {
-  "id": "M-0007",
-  "subject": "mobile",
-  "pointIds": [
-   "M-guideline"
-  ],
-  "type": "method-role",
-  "method": "Guideline",
-  "prompt": "ConstraintLayout에서 Guideline을 쓰는 목적과, android:orientation 값에 따른 차이를 서술하세요.",
-  "rubric": [
-   "기준 위치 설정, 비율 지정 등이 필요할 때 쓰는 기준선",
-   "orientation=\"horizontal\"이면 가로 기준선 생성",
-   "orientation=\"vertical\"이면 세로 기준선 생성"
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 26
-   }
-  ],
-  "evidence": "수업자료 4, 26쪽: 기준 위치 설정, 비율 지정 등이 필요할 때 Guideline 사용. android:orientation = \"horizontal\" → 가로 기준선을 생성, \"vertical\" → 세로 기준선을 생성",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0008",
-  "subject": "mobile",
-  "pointIds": [
-   "M-guideline"
-  ],
-  "type": "method-role",
-  "prompt": "Guideline의 위치를 정하는 세 속성 layout_constraintGuide_percent, layout_constraintGuide_begin, layout_constraintGuide_end를 각각 서술하세요.",
-  "rubric": [
-   "percent: 비율로 위치 지정",
-   "begin: 시작점 기준 거리로 지정",
-   "end: 끝점 기준 거리로 지정"
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 26
-   }
-  ],
-  "evidence": "수업자료 4, 26쪽: 비율로 지정하는 경우 layout_constraintGuide_percent, 시작점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_begin, 끝점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_end",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0009",
-  "subject": "mobile",
-  "pointIds": [
-   "M-guideline"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 7 레이아웃의 Guideline입니다. 물음에 답하세요.",
-  "code": "<androidx.constraintlayout.widget.Guideline\n    android:id=\"@+id/h_gline\"\n    android:orientation=\"horizontal\"\n    app:layout_constraintGuide_percent=\"0.20\" />",
-  "parts": [
-   {
-    "prompt": "이 Guideline이 화면 어디에 어떤 기준선을 만드는지 서술하세요.",
-    "rubric": [
-     "가로(horizontal) 기준선",
-     "비율(percent) 0.20, 즉 레이아웃의 20% 위치에 생성"
-    ]
-   },
-   {
-    "prompt": "화면 크기가 달라져도 이 기준선의 위치가 같은 비율을 유지하는 이유를 서술하세요.",
-    "rubric": [
-     "위치를 거리(begin/end)가 아니라 비율(percent)로 지정했기 때문"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 24
-   },
-   {
-    "doc": "mobile04",
-    "page": 26
-   }
-  ],
-  "evidence": "수업자료 4, 26쪽: android:orientation=\"horizontal\", app:layout_constraintGuide_percent=\"0.20\", 가로 기준선을 생성, 비율로 지정하는 경우 layout_constraintGuide_percent. 24쪽: Guideline (20%)",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0010",
-  "subject": "mobile",
-  "pointIds": [
-   "M-lifecycle"
-  ],
-  "type": "method-role",
-  "method": "onPause()",
-  "prompt": "onPause()가 호출되는 상황과, 이 메서드에서 주로 하는 작업을 서술하세요.",
-  "rubric": [
-   "절전 상태가 되거나 새로운 액티비티가 시작될 때(초점 상실) 호출",
-   "재개(resume)되기 전 데이터 저장, 애니메이션 중지, 프로세서를 소비하는 작업 중단"
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 21
-   },
-   {
-    "doc": "mobile04",
-    "page": 32
-   }
-  ],
-  "evidence": "수업자료 4, 32쪽: onPause() — 절전 상태 혹은 새로운 액티비티가 시작될 경우(액티비티 생명주기 참조), 초점 상실, 재개(resume)되기 전 데이터 저장, 애니메이션 중지, 프로세서를 소비하는 작업 중단",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0011",
-  "subject": "mobile",
-  "pointIds": [
-   "M-lifecycle"
-  ],
-  "type": "method-role",
-  "method": "생명주기",
-  "prompt": "액티비티가 실행되어 화면에 보이기까지 호출되는 생명주기 메서드를 순서대로 쓰세요. 또 실행 중에 다른 액티비티가 앞으로 오면 호출되는 메서드와, 화면이 아직 보이는 그 상태에서 사용자가 바로 돌아오면 호출되는 메서드를 쓰세요.",
-  "rubric": [
-   "실행: onCreate() → onStart() → onResume() 순서",
-   "다른 액티비티가 앞으로 오면 onPause() 호출",
-   "사용자가 돌아오면 onResume() 호출, 다시 실행 중"
-  ],
-  "sources": [
-   {
-    "doc": "mobile04",
-    "page": 21
-   }
-  ],
-  "evidence": "수업자료 4, 21쪽 액티비티 생명주기 그림: Activity launched → onCreate() → onStart() → onResume() → Activity running, Another activity comes into the foreground → onPause(), User returns to the activity → onResume(), The activity is no longer visible → onStop(), User navigates to the activity → onRestart() → onStart()",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0014",
-  "subject": "mobile",
-  "pointIds": [
-   "M-listeners"
-  ],
-  "type": "method-role",
-  "method": "리스너",
-  "prompt": "다음 리스너가 처리하는 이벤트와 구현해야 하는 콜백 메서드를 각각 쓰세요: OnClickListener, OnLongClickListener, OnFocusChangeListener, OnTouchListener",
-  "rubric": [
-   "OnClickListener: 클릭, void onClick(View v)",
-   "OnLongClickListener: 롱클릭, boolean onLongClick(View v)",
-   "OnFocusChangeListener: 포커스 변경, void onFocusChange(View v, boolean hasFocus)",
-   "OnTouchListener: 터치, boolean onTouch(View v, MotionEvent event)"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 16
-   }
-  ],
-  "evidence": "수업자료 5, 16쪽: 클릭 OnClickListener void onClick(View v), 포커스 변경 OnFocusChangeListener void onFocusChange(View v, boolean hasFocus), 롱클릭 OnLongClickListener boolean onLongClick(View v), 터치 OnTouchListener boolean onTouch(View v, MotionEvent event)",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0015",
-  "subject": "mobile",
-  "pointIds": [
-   "M-listeners"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 9의 onCreate() 일부입니다. 물음에 답하세요.",
-  "code": "btn01.setOnClickListener(this);\nbtn02.setOnLongClickListener(this);\nedit01.setOnFocusChangeListener(this);\nedit02.setOnKeyListener(this);\ntext01.setOnTouchListener(this);",
-  "parts": [
-   {
-    "prompt": "각 줄의 인자로 this를 넘기는 이유를 서술하세요.",
-    "rubric": [
-     "MainActivity가 필요한 리스너 인터페이스를 모두 구현(implements)했기 때문",
-     "그래서 액티비티 자신이 리스너 역할, onClick() 같은 콜백이 액티비티에서 호출"
-    ]
-   },
-   {
-    "prompt": "이 코드가 한 화면에서 하는 일을 서술하세요.",
-    "rubric": [
-     "레이아웃과 연결한 뷰를 각각 해당 리스너에 등록",
-     "버튼 클릭·롱클릭, 에디트텍스트 포커스·키, 텍스트뷰 터치를 한 화면에서 처리(다중 이벤트 처리)"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 16
-   },
-   {
-    "doc": "mobile05",
-    "page": 28
-   },
-   {
-    "doc": "mobile05",
-    "page": 29
-   }
-  ],
-  "evidence": "수업자료 5, 28쪽: implements View.OnClickListener, View.OnLongClickListener, View.OnFocusChangeListener, View.OnKeyListener, View.OnTouchListener — 필요한 리스너를 모두 기술. 29쪽: 레이아웃과 연결한 후에 각각의 해당되는 리스너에 등록. 16쪽: 한 화면에 여러 이벤트가 존재하는 다중 이벤트 처리",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0016",
-  "subject": "mobile",
-  "pointIds": [
-   "M-toast"
-  ],
-  "type": "method-role",
-  "method": "Toast.makeText()",
-  "prompt": "Toast.makeText(this, \"onClick\", Toast.LENGTH_LONG).show(); 코드가 하는 일과 세 번째 인자에 쓸 수 있는 값을 서술하세요.",
-  "rubric": [
-   "\"onClick\" 메시지를 토스트 알림으로 출력",
-   "세 번째 인자는 메시지 길이(표시 시간)",
-   "Toast.LENGTH_SHORT 또는 Toast.LENGTH_LONG 사용"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 30
-   }
-  ],
-  "evidence": "수업자료 5, 30쪽: Toast.makeText(this, \"onClick\", Toast.LENGTH_LONG).show(); 토스트 알림 출력, 출력할 메시지 작성, 메시지 길이 - Toast.LENGTH_SHORT - Toast.LENGTH_LONG",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0017",
-  "subject": "mobile",
-  "pointIds": [
-   "M-focus"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 9의 포커스 변경 처리 코드입니다. 물음에 답하세요.",
-  "code": "public void onFocusChange(View v, boolean hasFocus) {\n    if (hasFocus) {\n        ((EditText) v).setText(\"\");\n    } else {\n        edit01.setText(edit01.getText().toString() + \" + focus change\");\n    }\n}",
-  "parts": [
-   {
-    "prompt": "hasFocus 값에 따라 각각 어떤 일이 일어나는지 서술하세요.",
-    "rubric": [
-     "true(포커스를 얻은 경우): 에디트텍스트의 기존 글 지우기",
-     "false(포커스를 잃은 경우): 글 뒤에 \" + focus change\" 덧붙이기"
-    ]
-   },
-   {
-    "prompt": "앱을 실행했을 때 처음 포커스를 받을 구성요소를 레이아웃에서 바꾸는 방법을 서술하세요.",
-    "rubric": [
-     "포커스를 가질 구성요소(태그) 안에 <requestFocus /> 추가"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 19
-   },
-   {
-    "doc": "mobile05",
-    "page": 26
-   },
-   {
-    "doc": "mobile05",
-    "page": 31
-   }
-  ],
-  "evidence": "수업자료 5, 31쪽: onFocusChange(View v, boolean hasFocus) — if(hasFocus) 포커스를 얻은 경우 ((EditText) v).setText(\"\"); else 포커스를 잃은 경우 edit01.setText(s + \" + focus change\"). 26쪽: 레이아웃 상의 초기 포커스 변경이 필요한 경우, 포커스를 가지는 구성요소 안에 <requestFocus /> 추가",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0018",
-  "subject": "mobile",
-  "pointIds": [
-   "M-key"
-  ],
-  "type": "method-role",
-  "method": "onKey / onKeyDown",
-  "prompt": "키 이벤트를 처리하는 onKey(View v, int keyCode, KeyEvent event)와 onKeyDown(int keycode, KeyEvent event)의 차이를 서술하세요.",
-  "rubric": [
-   "onKey()는 OnKeyListener의 메서드로, 특정 위치(리스너를 등록한 뷰)에서 키 이벤트를 처리할 때 사용",
-   "onKeyDown()은 특정 위치 없이 키 이벤트를 처리할 때 사용",
-   "둘 다 keyCode로 어떤 키인지 구분"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 16
-   },
-   {
-    "doc": "mobile05",
-    "page": 20
-   }
-  ],
-  "evidence": "수업자료 5, 16쪽: 키(특정 위치를 사용하는 경우) OnKeyListener Boolean onKey(View v, int keyCode, KeyEvent event), (특정 위치를 사용하지 않는 경우) onKeyDown(int keycode, KeyEvent event). 20쪽: 특정 위치에서 키 이벤트 처리",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0019",
-  "subject": "mobile",
-  "pointIds": [
-   "M-key"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 9에서 edit02에 등록한 키 이벤트 처리 코드입니다. 물음에 답하세요.",
-  "code": "if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {\n    text01.setText(\"Volume Up\");\n}\nif (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {\n    text01.setText(\"Volume Down\");\n}",
-  "parts": [
-   {
-    "prompt": "edit02에 포커스가 있을 때 볼륨 업 버튼을 누르면 어떻게 되는지 서술하세요.",
-    "rubric": [
-     "keyCode가 KEYCODE_VOLUME_UP과 같은 경우",
-     "하단 텍스트뷰(text01)에 \"Volume Up\" 출력"
-    ]
-   },
-   {
-    "prompt": "keyCode를 KeyEvent 상수와 비교하는 이유를 서술하세요.",
-    "rubric": [
-     "keyCode는 눌린 키의 코드",
-     "KEYCODE_ 상수와 비교해 어떤 키가 눌렸는지 구분(지정된 키가 눌릴 때만 처리)"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 17
-   },
-   {
-    "doc": "mobile05",
-    "page": 20
-   },
-   {
-    "doc": "mobile05",
-    "page": 31
-   }
-  ],
-  "evidence": "수업자료 5, 31쪽: if(keyCode == KeyEvent.KEYCODE_VOLUME_UP) text01.setText(\"Volume Up\"); if(keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) text01.setText(\"Volume Down\"); 볼륨 키 등록 테스트. 20쪽: 지정된 키가 눌리는 경우 하단 TextView에 메시지 출력. 17쪽: KEY 코드 표",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0020",
-  "subject": "mobile",
-  "pointIds": [
-   "M-touch"
-  ],
-  "type": "code-explain",
-  "prompt": "수업자료 5, 32쪽에 실린 터치 이벤트 코드 일부입니다(12/06 공지의 실습 코드는 ACTION_MOVE에서 좌표를 표시). 물음에 답하세요.",
-  "code": "if (event.getAction() == MotionEvent.ACTION_DOWN) {\n    text01.setText(\"ACTION_DOWN\");\n    return true;\n}\nif (event.getAction() == MotionEvent.ACTION_MOVE) {\n    text01.setText(\"ACTION_MOVE\");\n    return true;\n}",
-  "parts": [
-   {
-    "prompt": "ACTION_DOWN과 ACTION_MOVE가 각각 언제 발생하는지 서술하세요.",
-    "rubric": [
-     "ACTION_DOWN: 터치할 때(누를 때)",
-     "ACTION_MOVE: 터치한 상태로 움직일 때"
-    ]
-   },
-   {
-    "prompt": "텍스트뷰를 누른 채 손가락을 움직이면 text01에 무엇이 보이는지 서술하세요.",
-    "rubric": [
-     "누르는 순간 \"ACTION_DOWN\" 표시",
-     "움직이는 동안 \"ACTION_MOVE\"로 변경"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 21
-   },
-   {
-    "doc": "mobile05",
-    "page": 32
-   }
-  ],
-  "evidence": "수업자료 5, 32쪽: onTouch(View v, MotionEvent event) — event.getAction() == MotionEvent.ACTION_DOWN 터치 할 때(누를 때), ACTION_MOVE 터치한 상태로 움직일 때, ACTION_UP 떼는 경우, text01.setText(...)",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0021",
-  "subject": "mobile",
-  "pointIds": [
-   "M-touch"
-  ],
-  "type": "code-explain",
-  "prompt": "12/06 공지에 실린 이벤트 실습 코드의 onTouch() 일부입니다. 물음에 답하세요.",
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 32
-   },
-   {
-    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
-   }
-  ],
-  "evidence": "12/06 최종 공지 이벤트 실습 코드: ACTION_MOVE에서 int rawX = (int)event.getRawX(); int rawY = (int)event.getRawY(); int x = (int)event.getX(); int y = (int)event.getY(); text01.setText(\"getRawX/Y ... getX/Y ...\"). 수업자료 5, 32쪽: ACTION_MOVE 터치한 상태로 움직일 때",
-  "generated": true,
-  "reviewed": true,
-  "code": "if (event.getAction() == MotionEvent.ACTION_MOVE) {\n    int rawX = (int) event.getRawX();\n    int rawY = (int) event.getRawY();\n    int x = (int) event.getX();\n    int y = (int) event.getY();",
-  "parts": [
-   {
-    "prompt": "2~3번 줄과 4~5번 줄이 얻는 좌표의 차이를 서술하세요.",
-    "rubric": [
-     "getRawX()·getRawY(): 화면 전체 기준 좌표",
-     "getX()·getY(): 터치한 뷰(텍스트뷰) 안 기준 좌표"
-    ]
-   },
-   {
-    "prompt": "이 코드가 언제 실행되는지 서술하세요.",
-    "rubric": [
-     "텍스트뷰를 터치한 상태로 움직일 때(ACTION_MOVE)"
-    ]
-   }
-  ]
- },
- {
-  "id": "M-0022",
-  "subject": "mobile",
-  "pointIds": [
-   "M-event-return",
-   "M-listeners"
-  ],
-  "type": "code-explain",
-  "prompt": "12/06 공지에 실린 이벤트 실습 코드 일부입니다. btn01에 두 리스너를 함께 등록했습니다. 물음에 답하세요.",
-  "code": "btn01.setOnClickListener(this);\nbtn01.setOnLongClickListener(this);\n\npublic boolean onLongClick(View v) {\n    Toast.makeText(this, \"onLongClick\", Toast.LENGTH_LONG).show();\n    return true;\n}",
-  "parts": [
-   {
-    "prompt": "btn01을 길게 눌렀다 떼면 어떤 토스트가 나오는지 서술하세요. onClick()은 \"onClick\" 토스트를 띄웁니다.",
-    "rubric": [
-     "\"onLongClick\" 토스트만 표시",
-     "onLongClick()이 true를 돌려줘 이벤트를 소비했으므로 손을 떼도 onClick() 미호출"
-    ]
-   },
-   {
-    "prompt": "6번 줄을 return false;로 바꾸면 결과가 어떻게 달라지는지 서술하세요.",
-    "rubric": [
-     "false는 이벤트를 소비하지 않은 것이라 손을 뗄 때 onClick()도 호출, \"onLongClick\"에 이어 \"onClick\" 토스트도 표시"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 30
-   },
-   {
-    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "18:03"
-   }
-  ],
-  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); onLongClick() { Toast.makeText(this, \"onLongClick\", ...).show(); return true; }. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0023",
-  "subject": "mobile",
-  "pointIds": [
-   "M-event-return"
-  ],
-  "type": "method-role",
-  "method": "onTouch() 리턴값",
-  "prompt": "실습 텍스트뷰(text01)에 등록한 onTouch()가 ACTION_DOWN에서 true를 돌려줄 때와 false를 돌려줄 때, 그 뒤의 ACTION_MOVE, ACTION_UP 처리가 어떻게 다른지 서술하세요.",
-  "rubric": [
-   "true는 이벤트를 소비했다는 뜻이라 뒤이은 ACTION_MOVE, ACTION_UP도 같은 리스너로 전달",
-   "false면 이벤트를 소비하지 않은 것이라, 스스로 터치를 처리하지 않는 텍스트뷰에는 뒤이은 MOVE, UP 미전달"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 32
-   },
-   {
-    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
-   }
-  ],
-  "evidence": "수업자료 5, 32쪽과 12/06 최종 공지 이벤트 실습 코드: ACTION_DOWN, ACTION_MOVE, ACTION_UP 처리 뒤 각각 return true; 마지막 return false;",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0024",
-  "subject": "mobile",
-  "pointIds": [
-   "M-webview"
-  ],
-  "type": "method-role",
-  "method": "WebView",
-  "prompt": "WebView가 무엇인지, 어떤 엔진을 쓰며 어떤 기능을 지원하는지 서술하세요.",
-  "rubric": [
-   "웹에서 가져온 자료(웹페이지)를 화면에 보여 주는 뷰(위젯)",
-   "WebKit 엔진 사용",
-   "사용자가 자기 웹 브라우저를 만드는 기반, 액티비티 안에 온라인 콘텐츠 표시",
-   "줌인·줌아웃, 텍스트 탐색 등 지원"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 34
-   }
-  ],
-  "evidence": "수업자료 5, 34쪽: 웹에서 가져온 자료를 화면에 보여주기 위해서 WebView라는 위젯을 이용, WebKit 엔진 이용, 웹페이지를 화면에 디스플레이하는 뷰, 사용자가 자신의 웹브라우저를 만드는 기반, 액티비티 안의 온라인 콘텐츠 표시 가능, 줌인, 줌아웃, 텍스트 탐색 등의 기능 지원",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0025",
-  "subject": "mobile",
-  "pointIds": [
-   "M-web-manifest"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 10의 AndroidManifest.xml 일부입니다. 물음에 답하세요.",
-  "code": "<uses-permission android:name=\"android.permission.INTERNET\"/>\n<application\n    android:usesCleartextTraffic=\"true\"\n    ... >",
-  "parts": [
-   {
-    "prompt": "1번 줄을 넣는 이유를 서술하세요.",
-    "rubric": [
-     "앱에 인터넷 접근 권한 허용",
-     "WebView가 웹페이지를 불러오려면 필요"
-    ]
-   },
-   {
-    "prompt": "3번 줄이 해결하는 문제를 서술하세요.",
-    "rubric": [
-     "API 28(Pie) 이상을 대상으로 하면 http://로 시작하는 주소를 부를 때 ERR_CLEARTEXT_NOT_PERMITTED 오류 발생",
-     "usesCleartextTraffic=\"true\"로 http 주소 호출을 허용해 이 오류 해결"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 38
-   }
-  ],
-  "evidence": "수업자료 5, 38쪽: <uses-permission android:name=\"android.permission.INTERNET\"/> 인터넷 접근 권한 허용 추가. android:usesCleartextTraffic=\"true\" ERR_CLEARTEXT_NOT_PERMITTED 해결 관련 추가 코드 → API28 (Pie) 이상을 대상으로 하는 경우, http://로 시작되는 주소를 호출 시 에러가 발생",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0026",
-  "subject": "mobile",
-  "pointIds": [
-   "M-web-settings"
-  ],
-  "type": "method-role",
-  "method": "setWebViewClient()",
-  "prompt": "web01.setWebViewClient(new WebViewClient()); 코드의 역할을 서술하세요.",
-  "rubric": [
-   "웹뷰의 기본 기능을 변경하기 위해 WebViewClient 클래스 사용",
-   "WebViewClient 객체를 웹뷰에 설정(등록)"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 40
-   }
-  ],
-  "evidence": "수업자료 5, 40쪽: web01.setWebViewClient(new WebViewClient()); 웹뷰의 기본 기능을 변경하기 위해 WebViewClient 클래스 사용",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0027",
-  "subject": "mobile",
-  "pointIds": [
-   "M-web-settings"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 10의 onCreate() 일부입니다. 물음에 답하세요.",
-  "code": "web01.getSettings().setJavaScriptEnabled(true);\nweb01.getSettings().setBuiltInZoomControls(true);\nweb01.clearCache(true);\nweb01.clearHistory();\nweb01.loadUrl(\"https://www.seoil.ac.kr/\");",
-  "parts": [
-   {
-    "prompt": "1~2번 줄이 설정하는 것을 서술하세요.",
-    "rubric": [
-     "1번: 자바스크립트 허용 여부 설정(허용)",
-     "2번: 확대 기능 사용 여부 설정(사용)",
-     "getSettings()로 웹뷰 설정을 가져와 변경"
-    ]
-   },
-   {
-    "prompt": "3~5번 줄이 하는 일을 서술하세요.",
-    "rubric": [
-     "3~4번: 캐시와 히스토리 제거",
-     "5번: 주어진 URL로 웹페이지 표시"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 40
-   }
-  ],
-  "evidence": "수업자료 5, 40쪽: web01.getSettings().setJavaScriptEnabled(true) 자바스크립트 허용 여부, setBuiltInZoomControls(true) 확대 기능 사용 여부, clearCache(true), clearHistory() 캐시 및 히스토리 제거, loadUrl(\"https://www.seoil.ac.kr/\") 주어진 해당 URL을 이용하여 웹페이지 표시",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0028",
-  "subject": "mobile",
-  "pointIds": [
-   "M-web-back"
-  ],
-  "type": "code-explain",
-  "prompt": "실습 10에서 Back 키를 처리하는 코드입니다. 물음에 답하세요.",
-  "code": "public void handleOnBackPressed() {\n    if (web01.canGoBack()) {\n        web01.goBack();\n    } else {\n        finish();\n    }\n}",
-  "parts": [
-   {
-    "prompt": "웹페이지를 몇 번 이동한 뒤 Back 키를 누르면 어떻게 되는지 서술하세요.",
-    "rubric": [
-     "canGoBack()이 true(돌아갈 이전 페이지 존재)",
-     "goBack()으로 이전 페이지로 이동"
-    ]
-   },
-   {
-    "prompt": "첫 페이지에서 Back 키를 누르면 어떻게 되는지 서술하세요.",
-    "rubric": [
-     "돌아갈 페이지가 없어 canGoBack()이 false",
-     "finish()로 액티비티(앱) 종료"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 41
-   }
-  ],
-  "evidence": "수업자료 5, 41쪽: handleOnBackPressed() { if(web01.canGoBack()) { web01.goBack(); } else { finish(); } } Back키를 눌렀을 때 이전 페이지로 돌아갈 수 있으면 이전 페이지로 돌아감",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0029",
-  "subject": "mobile",
-  "pointIds": [
-   "M-web-back"
-  ],
-  "type": "method-role",
-  "method": "addCallback()",
-  "prompt": "getOnBackPressedDispatcher().addCallback(this, callback); 코드의 역할과, callback이 어떤 객체인지 서술하세요.",
-  "rubric": [
-   "callback은 OnBackPressedCallback 객체. handleOnBackPressed()에 Back 키를 눌렀을 때 할 일을 담는 역할",
-   "OnBackPressedDispatcher에 이 콜백 등록",
-   "그래야 Back 키를 누를 때 handleOnBackPressed() 호출"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 39
-   },
-   {
-    "doc": "mobile05",
-    "page": 41
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "17:13"
-   }
-  ],
-  "evidence": "수업자료 5, 39쪽: OnBackPressedCallback callback; 41쪽: callback = new OnBackPressedCallback(true) { public void handleOnBackPressed() {...} }; getOnBackPressedDispatcher().addCallback(this, callback); 12/02 수업 대본 17:13: 백프레스드 콜백이랑 백프레스드 디스패처 써서 기존 거 막힌 거 처리",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0030",
-  "subject": "mobile",
-  "pointIds": [
-   "M-event-return",
-   "M-key"
-  ],
-  "type": "method-role",
-  "method": "onKey() 리턴값",
-  "prompt": "실습 9의 onKey()는 볼륨 키를 처리한 뒤에도 false를 돌려줍니다. 이때 볼륨 키를 누르면 기기 볼륨은 어떻게 되는지, true를 돌려주면 어떻게 달라지는지 서술하세요.",
-  "rubric": [
-   "false는 이벤트를 소비하지 않았다는 뜻이라 기본 동작도 실행, 기기 볼륨 변경(텍스트뷰 메시지도 출력)",
-   "true를 돌려주면 이벤트를 소비해 기본 동작(볼륨 조절) 미실행"
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 31
-   },
-   {
-    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
-   }
-  ],
-  "evidence": "수업자료 5, 31쪽과 12/06 최종 공지 이벤트 실습 코드: onKey() — KEYCODE_VOLUME_UP / DOWN 처리 후 return false;",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0031",
-  "subject": "mobile",
-  "pointIds": [
-   "M-home-key"
-  ],
-  "type": "code-explain",
-  "prompt": "12/06 공지에 실린 이벤트 실습 코드 일부입니다. 물음에 답하세요.",
-  "code": "@Override\nprotected void onUserLeaveHint() {\n    super.onUserLeaveHint();\n    Toast.makeText(this, \"홈키\", Toast.LENGTH_LONG).show();\n}",
-  "parts": [
-   {
-    "prompt": "onUserLeaveHint()가 언제 호출되는지 서술하세요.",
-    "rubric": [
-     "사용자가 홈 키 등으로 직접 앱을 떠나 액티비티가 백그라운드로 가기 직전에 호출"
-    ]
-   },
-   {
-    "prompt": "앱 실행 중 홈 키를 누르면 어떻게 되는지 서술하세요.",
-    "rubric": [
-     "onUserLeaveHint()가 호출되어 \"홈키\" 토스트 표시"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 17
-   },
-   {
-    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "17:13"
-   }
-  ],
-  "evidence": "12/06 최종 공지 이벤트 실습 코드: protected void onUserLeaveHint() { super.onUserLeaveHint(); Toast.makeText(this, \"홈키\", Toast.LENGTH_LONG).show(); }. 수업자료 5, 17쪽 키 코드 표: KEYCODE_HOME 홈 버튼(보조 근거). 12/02 수업 대본 17:13: \"그렇다고 홈버튼하고 백버튼을 여기서 다 했죠?\"",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0032",
-  "subject": "mobile",
-  "pointIds": [
-   "M-web-back"
-  ],
-  "type": "code-explain",
-  "prompt": "12/06 공지에 실린 이벤트 실습 코드 일부입니다. 물음에 답하세요.",
-  "code": "callback = new OnBackPressedCallback(true) {\n    @Override\n    public void handleOnBackPressed() {\n        Toast.makeText(MainActivity.this, \"BackPressed\", Toast.LENGTH_LONG).show();\n        // finish();\n    }\n};\ngetOnBackPressedDispatcher().addCallback(this, callback);",
-  "parts": [
-   {
-    "prompt": "이 앱에서 Back 키를 누르면 어떻게 되는지 서술하세요.",
-    "rubric": [
-     "handleOnBackPressed()가 호출되어 \"BackPressed\" 토스트 표시",
-     "finish()가 주석 처리되어 앱(액티비티)은 계속 실행"
-    ]
-   },
-   {
-    "prompt": "8번 줄이 하는 일과, onBackPressed()를 오버라이딩하지 않고 이 방식을 쓰는 이유를 서술하세요.",
-    "rubric": [
-     "getOnBackPressedDispatcher()로 얻은 디스패처에 콜백 등록",
-     "등록해야 Back 키를 누를 때 handleOnBackPressed() 호출",
-     "기존 onBackPressed() 오버라이딩 방식이 막혀서(사용 중단) 콜백 방식 사용"
-    ]
-   }
-  ],
-  "sources": [
-   {
-    "doc": "mobile05",
-    "page": 41
-   },
-   {
-    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
-   },
-   {
-    "transcript": "모바일 프로그래밍 기초_261202.txt",
-    "time": "17:13"
-   }
-  ],
-  "evidence": "12/06 최종 공지 이벤트 실습 코드: callback = new OnBackPressedCallback(true) { handleOnBackPressed() { Toast.makeText(MainActivity.this, \"BackPressed\", ...).show(); // finish(); } }; getOnBackPressedDispatcher().addCallback(this, callback); onBackPressed() 오버라이딩은 주석 처리. 12/02 수업 대본 17:13~17:23: \"백프레스드 콜백이랑 백프레스드 이스페이처 써가지고 백프레스드 기존 거 막힌 거 처리하는 거\"(이스페이처는 디스패처의 받아쓰기 오류)",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "M-0033",
+  "id": "M-0107",
   "subject": "mobile",
   "pointIds": [
    "M-raw"
   ],
-  "type": "method-role",
-  "method": "res/raw",
-  "prompt": "실습 7에서 처음 실행할 때 보여 줄 원본 파일을 두는 폴더와, 그 폴더에 둔 파일의 특징을 서술하세요.",
-  "rubric": [
-   "res/raw 폴더(res/raw/파일명)",
-   "앱 패키지에 포함되는 파일",
-   "읽기 전용(수정 불가)"
+  "type": "ox",
+  "prompt": "실습 7의 원본 파일(res/raw)에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "res/raw 폴더에 둔 파일은 앱 실행 중에 내용을 고쳐 쓸 수 있다.",
+    "answer": false
+   },
+   {
+    "statement": "작성된 파일을 앱 패키지에 포함하려면 res/raw 폴더에 둔다.",
+    "answer": true
+   },
+   {
+    "statement": "실습 7은 사용자가 작성한 내용이 없으면 원본 파일(raw/raw_data.txt)을 보여 준다.",
+    "answer": true
+   }
   ],
   "sources": [
    {
@@ -960,8 +229,778 @@
     "page": 23
    }
   ],
-  "evidence": "수업자료 4, 18쪽: 작성된 파일을 패키지에 포함시키는 방법, 파일 위치 res/raw, 특징 읽을 수만 있음. 19쪽: 작성한 내용이 없는 경우 원본 파일(raw/raw_data.txt)을 보여줌. 23쪽: 관련 리소스 디렉터리 및 파일 추가 res/raw/파일명, 수정 불가, 읽기 전용",
+  "evidence": "수업자료 4, 18쪽: 작성된 파일을 패키지에 포함시키는 방법, 파일 위치 res/raw, 특징 읽을 수만 있음. 19쪽: 작성한 내용이 없는 경우 원본 파일(raw/raw_data.txt)을 보여줌. 23쪽: res/raw/파일명, 수정 불가, 읽기 전용",
   "generated": true,
-  "reviewed": true
+  "reviewed": false
+ },
+ {
+  "id": "M-0108",
+  "subject": "mobile",
+  "pointIds": [
+   "M-guideline"
+  ],
+  "type": "ox",
+  "prompt": "ConstraintLayout의 Guideline에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "Guideline은 기준 위치를 정하거나 비율을 지정할 때 쓰는 기준선이다.",
+    "answer": true
+   },
+   {
+    "statement": "android:orientation=\"horizontal\"이면 세로 기준선이 생긴다.",
+    "answer": false
+   },
+   {
+    "statement": "layout_constraintGuide_begin은 시작점을 기준으로 한 거리로 위치를 정한다.",
+    "answer": true
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 26
+   }
+  ],
+  "evidence": "수업자료 4, 26쪽: 기준 위치 설정, 비율 지정 등이 필요할 때 Guideline 사용. android:orientation = \"horizontal\" → 가로 기준선을 생성, \"vertical\" → 세로 기준선을 생성. 시작점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_begin",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0109",
+  "subject": "mobile",
+  "pointIds": [
+   "M-guideline"
+  ],
+  "type": "code-blank",
+  "prompt": "실습 7 레이아웃에서 레이아웃의 20% 위치에 가로 기준선을 만드는 Guideline입니다. 빈칸을 채우세요.",
+  "code": "<androidx.constraintlayout.widget.Guideline\n    android:id=\"@+id/h_gline\"\n    android:orientation=\"horizontal\"\n    app:layout_constraintGuide_percent=\"0.20\" />",
+  "blanks": [
+   {
+    "line": 2,
+    "start": 25,
+    "end": 35,
+    "answer": "horizontal",
+    "accept": []
+   },
+   {
+    "line": 3,
+    "start": 8,
+    "end": 38,
+    "answer": "layout_constraintGuide_percent",
+    "accept": []
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 24
+   },
+   {
+    "doc": "mobile04",
+    "page": 26
+   }
+  ],
+  "evidence": "수업자료 4, 26쪽: android:orientation=\"horizontal\", app:layout_constraintGuide_percent=\"0.20\", 가로 기준선을 생성, 비율로 지정하는 경우 layout_constraintGuide_percent. 24쪽: Guideline (20%)",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0110",
+  "subject": "mobile",
+  "pointIds": [
+   "M-guideline"
+  ],
+  "type": "enumerate",
+  "prompt": "Guideline의 위치를 정하는 속성 3가지를 쓰세요. layout_constraintGuide_ 뒤의 말만 써도 됩니다.",
+  "k": 3,
+  "n": 3,
+  "answerSet": [
+   "layout_constraintGuide_percent",
+   "layout_constraintGuide_begin",
+   "layout_constraintGuide_end"
+  ],
+  "synonyms": {
+   "layout_constraintGuide_percent": [
+    "Guide_percent",
+    "percent"
+   ],
+   "layout_constraintGuide_begin": [
+    "Guide_begin",
+    "begin"
+   ],
+   "layout_constraintGuide_end": [
+    "Guide_end",
+    "end"
+   ]
+  },
+  "mustReject": [
+   "orientation",
+   "horizontal"
+  ],
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 26
+   }
+  ],
+  "evidence": "수업자료 4, 26쪽: 비율로 지정하는 경우 layout_constraintGuide_percent, 시작점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_begin, 끝점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_end",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0111",
+  "subject": "mobile",
+  "pointIds": [
+   "M-lifecycle"
+  ],
+  "type": "mcq",
+  "prompt": "액티비티가 실행되어 화면에 보이기까지(Activity running) 생명주기 메서드가 호출되는 순서로 옳은 것을 고르세요.",
+  "choices": [
+   "onCreate() → onResume() → onStart()",
+   "onStart() → onCreate() → onResume()",
+   "onCreate() → onStart() → onResume()",
+   "onCreate() → onStart() → onRestart()"
+  ],
+  "answerIndex": 2,
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 21
+   }
+  ],
+  "evidence": "수업자료 4, 21쪽 액티비티 생명주기 그림: Activity launched → onCreate() → onStart() → onResume() → Activity running",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0112",
+  "subject": "mobile",
+  "pointIds": [
+   "M-lifecycle"
+  ],
+  "type": "ox",
+  "prompt": "onPause()에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "절전 상태가 되거나 새로운 액티비티가 시작될 때(초점 상실) 호출된다.",
+    "answer": true
+   },
+   {
+    "statement": "재개(resume)되기 전에 데이터 저장, 애니메이션 중지 같은 작업을 한다.",
+    "answer": true
+   },
+   {
+    "statement": "액티비티가 종료되어 없어질 때 마지막으로 호출되는 메서드다.",
+    "answer": false
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile04",
+    "page": 32
+   },
+   {
+    "doc": "mobile04",
+    "page": 21
+   }
+  ],
+  "evidence": "수업자료 4, 32쪽: onPause() — 절전 상태 혹은 새로운 액티비티가 시작될 경우(액티비티 생명주기 참조), 초점 상실, 재개(resume)되기 전 데이터 저장, 애니메이션 중지, 프로세서를 소비하는 작업 중단. 21쪽 생명주기 그림: 종료 전에는 onDestroy() → Activity shut down",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0113",
+  "subject": "mobile",
+  "pointIds": [
+   "M-listeners"
+  ],
+  "type": "mcq-not",
+  "prompt": "이벤트, 리스너, 콜백 메서드의 짝으로 옳지 않은 것을 고르세요.",
+  "choices": [
+   "클릭: OnClickListener, void onClick(View v)",
+   "포커스 변경: OnFocusChangeListener, boolean onFocusChange(View v)",
+   "롱클릭: OnLongClickListener, boolean onLongClick(View v)",
+   "터치: OnTouchListener, boolean onTouch(View v, MotionEvent event)"
+  ],
+  "answerIndex": 1,
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 16
+   }
+  ],
+  "evidence": "수업자료 5, 16쪽: 클릭 OnClickListener void onClick(View v), 롱클릭 OnLongClickListener boolean onLongClick(View v), 포커스 변경 OnFocusChangeListener void onFocusChange(View v, boolean hasFocus), 터치 OnTouchListener boolean onTouch(View v, MotionEvent event)",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0114",
+  "subject": "mobile",
+  "pointIds": [
+   "M-listeners"
+  ],
+  "type": "code-blank",
+  "prompt": "12/06 공지 이벤트 실습 코드의 onCreate() 일부입니다. edit01에 포커스 변경 리스너를, text01에 터치 리스너를 등록하도록 빈칸을 채우세요.",
+  "code": "btn01.setOnClickListener(this);\nbtn01.setOnLongClickListener(this);\nedit01.setOnFocusChangeListener(this);\nedit02.setOnKeyListener(this);\ntext01.setOnTouchListener(this);",
+  "blanks": [
+   {
+    "line": 2,
+    "start": 7,
+    "end": 31,
+    "answer": "setOnFocusChangeListener",
+    "accept": []
+   },
+   {
+    "line": 4,
+    "start": 7,
+    "end": 25,
+    "answer": "setOnTouchListener",
+    "accept": []
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 29
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   }
+  ],
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); edit01.setOnFocusChangeListener(this); edit02.setOnKeyListener(this); text01.setOnTouchListener(this); 수업자료 5, 29쪽: 레이아웃과 연결한 후에 각각의 해당되는 리스너에 등록",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0115",
+  "subject": "mobile",
+  "pointIds": [
+   "M-listeners"
+  ],
+  "type": "mcq",
+  "prompt": "실습 9에서 btn01.setOnClickListener(this);처럼 리스너 자리에 this를 넘길 수 있는 이유로 옳은 것을 고르세요.",
+  "choices": [
+   "this가 레이아웃 XML 파일(activity_main.xml)을 가리키기 때문",
+   "버튼(btn01) 객체가 리스너 인터페이스를 이미 구현하고 있기 때문",
+   "this를 넘기면 리스너 없이 뷰의 기본 동작만 실행되기 때문",
+   "MainActivity가 필요한 리스너 인터페이스를 모두 implements해서 액티비티 자신이 리스너 역할을 하기 때문"
+  ],
+  "answerIndex": 3,
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 28
+   },
+   {
+    "doc": "mobile05",
+    "page": 29
+   }
+  ],
+  "evidence": "수업자료 5, 28쪽: implements View.OnClickListener, View.OnLongClickListener, View.OnFocusChangeListener, View.OnKeyListener, View.OnTouchListener — 필요한 리스너를 모두 기술. 29쪽: 레이아웃과 연결한 후에 각각의 해당되는 리스너에 등록",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0116",
+  "subject": "mobile",
+  "pointIds": [
+   "M-toast"
+  ],
+  "type": "enumerate",
+  "prompt": "Toast.makeText(context, 메시지, 길이)에서 세 번째 인자(메시지 길이)에 쓸 수 있는 Toast 상수 2가지를 쓰세요.",
+  "k": 2,
+  "n": 2,
+  "answerSet": [
+   "Toast.LENGTH_SHORT",
+   "Toast.LENGTH_LONG"
+  ],
+  "synonyms": {
+   "Toast.LENGTH_SHORT": [
+    "LENGTH_SHORT",
+    "SHORT"
+   ],
+   "Toast.LENGTH_LONG": [
+    "LENGTH_LONG",
+    "LONG"
+   ]
+  },
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 30
+   }
+  ],
+  "evidence": "수업자료 5, 30쪽: Toast.makeText(this, \"onClick\", Toast.LENGTH_LONG).show(); 토스트 알림 출력, 출력할 메시지 작성, 메시지 길이 - Toast.LENGTH_SHORT - Toast.LENGTH_LONG",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0117",
+  "subject": "mobile",
+  "pointIds": [
+   "M-focus"
+  ],
+  "type": "method-result",
+  "prompt": "실습 9의 포커스 변경 처리 코드입니다(edit01에만 등록). edit01에 hello를 입력한 뒤 edit02를 눌러 포커스가 옮겨 갔습니다. 그 뒤 edit01에 보이는 글을 쓰세요.",
+  "code": "public void onFocusChange(View v, boolean hasFocus) {\n    String s = \"\";\n    if (hasFocus) {\n        ((EditText) v).setText(\"\");\n    } else {\n        s = edit01.getText().toString();\n        edit01.setText(s + \" + focus change\");\n    }\n}",
+  "answer": "hello + focus change",
+  "accept": [
+   "\"hello + focus change\""
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 31
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   }
+  ],
+  "evidence": "수업자료 5, 31쪽: onFocusChange(View v, boolean hasFocus) — if(hasFocus) 포커스를 얻은 경우 ((EditText) v).setText(\"\"); else 포커스를 잃은 경우 edit01.setText(s + \" + focus change\"). 12/06 최종 공지 이벤트 실습 코드: edit01.setOnFocusChangeListener(this);",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0118",
+  "subject": "mobile",
+  "pointIds": [
+   "M-focus"
+  ],
+  "type": "ox",
+  "prompt": "포커스 변경 이벤트에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "실습 코드는 edit01이 포커스를 얻으면 기존 글 뒤에 \" + focus change\"를 덧붙인다.",
+    "answer": false
+   },
+   {
+    "statement": "onFocusChange()의 hasFocus가 true면 포커스를 얻은 경우다.",
+    "answer": true
+   },
+   {
+    "statement": "레이아웃의 초기 포커스를 바꾸려면 포커스를 가질 구성요소 안에 <requestFocus />를 넣는다.",
+    "answer": true
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 31
+   },
+   {
+    "doc": "mobile05",
+    "page": 26
+   }
+  ],
+  "evidence": "수업자료 5, 31쪽: if(hasFocus) 포커스를 얻은 경우 ((EditText) v).setText(\"\"); else 포커스를 잃은 경우 edit01.setText(s + \" + focus change\"). 26쪽: 레이아웃 상의 초기 포커스 변경이 필요한 경우, 포커스를 가지는 구성요소 안에 <requestFocus /> 추가",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0119",
+  "subject": "mobile",
+  "pointIds": [
+   "M-key"
+  ],
+  "type": "mcq-not",
+  "prompt": "키 이벤트 설명으로 옳지 않은 것을 고르세요.",
+  "choices": [
+   "특정 위치(뷰)에서 키를 처리하려면 OnKeyListener의 onKey(View v, int keyCode, KeyEvent event)를 쓴다.",
+   "특정 위치 없이 키를 처리하려면 onKeyDown(int keycode, KeyEvent event)를 쓴다.",
+   "KEYCODE_DPAD_CENTER는 중앙 버튼, KEYCODE_BACK은 뒤로 가기 버튼이다.",
+   "숫자와 알파벳 키 입력은 안드로이드 버전이 올라가도 제한 없이 모두 인식된다."
+  ],
+  "answerIndex": 3,
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 16
+   },
+   {
+    "doc": "mobile05",
+    "page": 17
+   }
+  ],
+  "evidence": "수업자료 5, 16쪽: 키(특정 위치를 사용하는 경우) OnKeyListener Boolean onKey(View v, int keyCode, KeyEvent event), (특정 위치를 사용하지 않는 경우) onKeyDown(int keycode, KeyEvent event). 17쪽: KEYCODE_DPAD_CENTER 중앙 버튼, KEYCODE_BACK 뒤로 가기 버튼, 키 코드 가운데 숫자, 알파벳 등의 입력은 안드로이드 버전 상승에 따라 인식이 제한됨",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0120",
+  "subject": "mobile",
+  "pointIds": [
+   "M-key"
+  ],
+  "type": "method-result",
+  "prompt": "12/06 공지 실습 코드에서 edit02에 등록한 onKey()입니다. edit02에 포커스가 있을 때 볼륨 다운 버튼을 누르면 text01에 보이는 글을 쓰세요.",
+  "code": "public boolean onKey(View v, int keyCode, KeyEvent event) {\n    if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {\n        text01.setText(\"Volume Up\");\n    }\n    if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {\n        text01.setText(\"Volume Down\");\n    }\n    return false;\n}",
+  "answer": "Volume Down",
+  "accept": [
+   "\"Volume Down\""
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 31
+   },
+   {
+    "doc": "mobile05",
+    "page": 20
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   }
+  ],
+  "evidence": "수업자료 5, 31쪽: if(keyCode == KeyEvent.KEYCODE_VOLUME_UP) text01.setText(\"Volume Up\"); if(keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) text01.setText(\"Volume Down\"); 20쪽: 지정된 키가 눌리는 경우 하단 TextView에 메시지 출력",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0121",
+  "subject": "mobile",
+  "pointIds": [
+   "M-touch"
+  ],
+  "type": "code-blank",
+  "prompt": "12/06 공지 실습 코드의 onTouch() 일부입니다. 텍스트뷰를 누른 채 움직일 때, 화면 전체 기준 X 좌표를 얻도록 빈칸을 채우세요.",
+  "code": "if (event.getAction() == MotionEvent.ACTION_MOVE) {\n    int rawX = (int) event.getRawX();\n    int rawY = (int) event.getRawY();\n    int x = (int) event.getX();\n    int y = (int) event.getY();\n    return true;\n}",
+  "blanks": [
+   {
+    "line": 0,
+    "start": 37,
+    "end": 48,
+    "answer": "ACTION_MOVE",
+    "accept": []
+   },
+   {
+    "line": 1,
+    "start": 27,
+    "end": 36,
+    "answer": "getRawX()",
+    "accept": [
+     "getRawX"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 32
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   }
+  ],
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: if(event.getAction() == MotionEvent.ACTION_MOVE) { int rawX = (int)event.getRawX(); int rawY = (int)event.getRawY(); int x = (int)event.getX(); int y = (int)event.getY(); ... return true; } 수업자료 5, 32쪽: ACTION_MOVE 터치한 상태로 움직일 때",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0122",
+  "subject": "mobile",
+  "pointIds": [
+   "M-touch"
+  ],
+  "type": "ox",
+  "prompt": "터치 이벤트에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "MotionEvent.ACTION_DOWN은 터치할 때(누를 때) 발생한다.",
+    "answer": true
+   },
+   {
+    "statement": "MotionEvent.ACTION_UP은 터치한 상태로 움직일 때 발생한다.",
+    "answer": false
+   },
+   {
+    "statement": "실습 코드의 getRawX()·getRawY()는 터치한 뷰 안 기준 좌표, getX()·getY()는 화면 전체 기준 좌표를 돌려준다.",
+    "answer": false
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 32
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   }
+  ],
+  "evidence": "수업자료 5, 32쪽: event.getAction() == MotionEvent.ACTION_DOWN 터치 할 때(누를 때), ACTION_MOVE 터치한 상태로 움직일 때, ACTION_UP 떼는 경우. 12/06 최종 공지 이벤트 실습 코드: ACTION_MOVE에서 getRawX/Y(화면 전체 기준 좌표)와 getX/Y(터치한 뷰 안 기준 좌표)를 텍스트뷰에 표시",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0123",
+  "subject": "mobile",
+  "pointIds": [
+   "M-event-return",
+   "M-listeners"
+  ],
+  "type": "mcq",
+  "prompt": "12/06 공지 실습 코드는 btn01에 클릭과 롱클릭 리스너를 함께 등록했습니다. onClick()은 \"onClick\" 토스트를 띄웁니다. btn01을 길게 눌렀다 떼면 어떤 토스트가 나오는지 고르세요.",
+  "code": "btn01.setOnClickListener(this);\nbtn01.setOnLongClickListener(this);\n\npublic boolean onLongClick(View v) {\n    Toast.makeText(this, \"onLongClick\", Toast.LENGTH_LONG).show();\n    return true;\n}",
+  "choices": [
+   "\"onLongClick\" 토스트만 나온다.",
+   "\"onLongClick\"에 이어 \"onClick\" 토스트도 나온다.",
+   "\"onClick\" 토스트만 나온다.",
+   "아무 토스트도 나오지 않는다."
+  ],
+  "answerIndex": 0,
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 30
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "18:03"
+   }
+  ],
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); onLongClick() { Toast.makeText(this, \"onLongClick\", ...).show(); return true; } true는 이벤트를 소비했다는 뜻이라 손을 떼도 onClick() 미호출. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0124",
+  "subject": "mobile",
+  "pointIds": [
+   "M-event-return",
+   "M-key"
+  ],
+  "type": "ox",
+  "prompt": "이벤트 콜백의 리턴값에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "boolean을 돌려주는 콜백이 true를 돌려주면 이벤트를 다 처리(소비)했다는 뜻이다.",
+    "answer": true
+   },
+   {
+    "statement": "실습 onKey()는 false를 돌려주므로 볼륨 키를 누르면 기기 볼륨 조절 같은 기본 동작도 그대로 실행된다.",
+    "answer": true
+   },
+   {
+    "statement": "onClick(View v)도 boolean을 돌려주므로 true를 돌려주면 롱클릭을 막을 수 있다.",
+    "answer": false
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 16
+   },
+   {
+    "doc": "mobile05",
+    "page": 31
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   }
+  ],
+  "evidence": "수업자료 5, 16쪽: void onClick(View v), boolean onLongClick(View v), Boolean onKey(View v, int keyCode, KeyEvent event), boolean onTouch(View v, MotionEvent event). 31쪽과 12/06 최종 공지 이벤트 실습 코드: onKey() — KEYCODE_VOLUME_UP / DOWN 처리 후 return false;",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0125",
+  "subject": "mobile",
+  "pointIds": [
+   "M-home-key"
+  ],
+  "type": "mcq",
+  "prompt": "12/06 공지 실습 코드에서 홈 키를 누를 때 \"홈키\" 토스트를 띄우려고 오버라이딩한 메서드를 고르세요.",
+  "choices": [
+   "onKeyDown()",
+   "onBackPressed()",
+   "onUserLeaveHint()",
+   "onFocusChange()"
+  ],
+  "answerIndex": 2,
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 17
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "17:13"
+   }
+  ],
+  "evidence": "12/06 최종 공지 이벤트 실습 코드: protected void onUserLeaveHint() { super.onUserLeaveHint(); Toast.makeText(this, \"홈키\", Toast.LENGTH_LONG).show(); }. 수업자료 5, 17쪽 키 코드 표: KEYCODE_HOME 홈 버튼(보조 근거). 12/02 수업 대본 17:13: \"그렇다고 홈버튼하고 백버튼을 여기서 다 했죠?\"",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0126",
+  "subject": "mobile",
+  "pointIds": [
+   "M-webview"
+  ],
+  "type": "ox",
+  "prompt": "WebView에 관한 설명입니다. O 또는 X를 고르세요.",
+  "items": [
+   {
+    "statement": "WebView는 액티비티 안에 온라인 콘텐츠를 표시할 수 없어서 별도의 브라우저 앱을 실행한다.",
+    "answer": false
+   },
+   {
+    "statement": "WebView는 WebKit 엔진을 이용해 웹페이지를 화면에 표시하는 뷰다.",
+    "answer": true
+   },
+   {
+    "statement": "WebView는 줌인, 줌아웃, 텍스트 탐색 같은 기능을 지원한다.",
+    "answer": true
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 34
+   }
+  ],
+  "evidence": "수업자료 5, 34쪽: 웹에서 가져온 자료를 화면에 보여주기 위해서 WebView라는 위젯을 이용, WebKit 엔진 이용, 웹페이지를 화면에 디스플레이하는 뷰, 사용자가 자신의 웹브라우저를 만드는 기반, 액티비티 안의 온라인 콘텐츠 표시 가능, 줌인, 줌아웃, 텍스트 탐색 등의 기능 지원",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0127",
+  "subject": "mobile",
+  "pointIds": [
+   "M-web-manifest"
+  ],
+  "type": "code-blank",
+  "prompt": "실습 10의 AndroidManifest.xml 일부입니다. 인터넷 접근 권한을 주고, http:// 주소를 부를 때 나는 ERR_CLEARTEXT_NOT_PERMITTED 오류를 막도록 빈칸을 채우세요.",
+  "code": "<uses-permission android:name=\"android.permission.INTERNET\"/>\n<application\n    android:usesCleartextTraffic=\"true\"\n    ... >",
+  "blanks": [
+   {
+    "line": 0,
+    "start": 50,
+    "end": 58,
+    "answer": "INTERNET",
+    "accept": []
+   },
+   {
+    "line": 2,
+    "start": 12,
+    "end": 32,
+    "answer": "usesCleartextTraffic",
+    "accept": []
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 38
+   }
+  ],
+  "evidence": "수업자료 5, 38쪽: <uses-permission android:name=\"android.permission.INTERNET\"/> 인터넷 접근 권한 허용 추가. android:usesCleartextTraffic=\"true\" ERR_CLEARTEXT_NOT_PERMITTED 해결 관련 추가 코드 → API28 (Pie) 이상을 대상으로 하는 경우, http://로 시작되는 주소를 호출 시 에러가 발생",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0128",
+  "subject": "mobile",
+  "pointIds": [
+   "M-web-settings"
+  ],
+  "type": "mcq-not",
+  "prompt": "실습 10 WebView 설정 코드의 설명으로 옳지 않은 것을 고르세요.",
+  "choices": [
+   "web01.setWebViewClient(new WebViewClient()): 웹뷰의 기본 기능을 바꾸려고 WebViewClient 클래스를 쓴다.",
+   "web01.getSettings().setBuiltInZoomControls(true): 웹페이지를 새로 고치는 주기를 정한다.",
+   "web01.getSettings().setJavaScriptEnabled(true): 자바스크립트 허용 여부를 정한다.",
+   "web01.loadUrl(\"https://www.seoil.ac.kr/\"): 주어진 URL로 웹페이지를 표시한다."
+  ],
+  "answerIndex": 1,
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 40
+   }
+  ],
+  "evidence": "수업자료 5, 40쪽: web01.setWebViewClient(new WebViewClient()); 웹뷰의 기본 기능을 변경하기 위해 WebViewClient 클래스 사용, getSettings().setJavaScriptEnabled(true) 자바스크립트 허용 여부, setBuiltInZoomControls(true) 확대 기능 사용 여부, clearCache(true), clearHistory() 캐시 및 히스토리 제거, loadUrl(\"https://www.seoil.ac.kr/\") 주어진 해당 URL을 이용하여 웹페이지 표시",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0129",
+  "subject": "mobile",
+  "pointIds": [
+   "M-web-back"
+  ],
+  "type": "code-blank",
+  "prompt": "실습 10에서 Back 키를 처리하는 코드입니다. 돌아갈 이전 페이지가 있으면 그 페이지로 돌아가고, 없으면 액티비티를 끝내도록 빈칸을 채우세요.",
+  "code": "callback = new OnBackPressedCallback(true) {\n    @Override\n    public void handleOnBackPressed() {\n        if (web01.canGoBack()) {\n            web01.goBack();\n        } else {\n            finish();\n        }\n    }\n};\ngetOnBackPressedDispatcher().addCallback(this, callback);",
+  "blanks": [
+   {
+    "line": 3,
+    "start": 18,
+    "end": 29,
+    "answer": "canGoBack()",
+    "accept": [
+     "canGoBack"
+    ]
+   },
+   {
+    "line": 4,
+    "start": 18,
+    "end": 26,
+    "answer": "goBack()",
+    "accept": [
+     "goBack"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 41
+   }
+  ],
+  "evidence": "수업자료 5, 41쪽: callback = new OnBackPressedCallback(true) { public void handleOnBackPressed() { if(web01.canGoBack()) { web01.goBack(); } else { finish(); } } }; getOnBackPressedDispatcher().addCallback(this, callback); Back키를 눌렀을 때 이전 페이지로 돌아갈 수 있으면 이전 페이지로 돌아감",
+  "generated": true,
+  "reviewed": false
+ },
+ {
+  "id": "M-0130",
+  "subject": "mobile",
+  "pointIds": [
+   "M-web-back"
+  ],
+  "type": "mcq-not",
+  "prompt": "Back 키 처리 방식의 설명으로 옳지 않은 것을 고르세요.",
+  "choices": [
+   "콜백은 쓰지 않고 액티비티의 onBackPressed()를 오버라이딩하는 방식으로만 처리한다.",
+   "OnBackPressedCallback을 만들고 handleOnBackPressed()에 Back 키를 눌렀을 때 할 일을 쓴다.",
+   "getOnBackPressedDispatcher()로 얻은 디스패처에 addCallback()으로 콜백을 등록해야 Back 키를 누를 때 handleOnBackPressed()가 호출된다.",
+   "12/06 공지 실습 코드는 finish()를 주석 처리해서, Back 키를 누르면 \"BackPressed\" 토스트만 뜨고 앱은 계속 실행된다."
+  ],
+  "answerIndex": 0,
+  "sources": [
+   {
+    "doc": "mobile05",
+    "page": 39
+   },
+   {
+    "doc": "mobile05",
+    "page": 41
+   },
+   {
+    "memo": "12/06 최종 공지의 이벤트 실습 코드 (data/notices/mobile-final-1206.md)"
+   },
+   {
+    "transcript": "모바일 프로그래밍 기초_261202.txt",
+    "time": "17:13"
+   }
+  ],
+  "evidence": "수업자료 5, 39쪽: OnBackPressedCallback callback; 41쪽: callback = new OnBackPressedCallback(true) { public void handleOnBackPressed() {...} }; getOnBackPressedDispatcher().addCallback(this, callback); 12/06 최종 공지 이벤트 실습 코드: handleOnBackPressed() { Toast.makeText(MainActivity.this, \"BackPressed\", ...).show(); // finish(); }, onBackPressed() 오버라이딩은 주석 처리. 12/02 수업 대본 17:13: 백프레스드 콜백이랑 백프레스드 디스패처 써서 기존 거 막힌 거 처리",
+  "generated": true,
+  "reviewed": false
  }
 ]

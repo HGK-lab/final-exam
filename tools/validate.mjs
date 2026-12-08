@@ -101,8 +101,10 @@ for (const s of subjects) {
       case 'ox':
         if (q.items?.length !== 3 || q.items.some((it) => typeof it.answer !== 'boolean' || !it.statement)) err(w, 'O/X 는 statement·answer 3문');
         break;
-      case 'mcq-not':
+      case 'mcq': // 옳은 것(맞는 것) 하나 고르기
+      case 'mcq-not': // 옳지 않은 것 하나 고르기
         if (!(q.choices?.length >= 4) || !(q.answerIndex >= 0 && q.answerIndex < q.choices.length)) err(w, '선택지 4개 이상, answerIndex 범위');
+        if (new Set(q.choices || []).size !== (q.choices || []).length) err(w, '같은 선택지가 두 번 있음');
         break;
       case 'method-result':
         if (!q.answer) err(w, 'answer 없음');
