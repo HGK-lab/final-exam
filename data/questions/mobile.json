@@ -74,7 +74,7 @@
     "page": 6
    }
   ],
-  "evidence": "수업자료 4, 13쪽: spref = getSharedPreferences(\"gpref\", MODE_PRIVATE); editor = spref.edit(); String temp1 = spref.getString(\"editText01\", \"1\"); 12쪽: 객체의 값을 수정하는데 사용되는 인터페이스 SharedPreference.Editor editor = spref.edit(), 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 처리. 6쪽: getSharedPreferences()에 의해 반환된 프레퍼런스 객체를 접근/수정 제공",
+  "evidence": "수업자료 4, 13쪽: spref = getSharedPreferences(\"gpref\", MODE_PRIVATE); editor = spref.edit(); String temp1 = spref.getString(\"editText01\", \"1\"); 12쪽: 객체의 값을 수정하는데 사용되는 인터페이스 SharedPreference.Editor editor = spref.edit(), 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 처리. 6쪽: getSharedPreferences()에 의해 반환된 프레퍼런스 객체를 접근/수정 제공. 12쪽 설명 글의 getSharedPreference(), SharedPreference.Editor는 6쪽 글, 13쪽 코드, 실제 API의 getSharedPreferences(), SharedPreferences.Editor에서 s가 빠진 교안 오타다",
   "generated": true,
   "reviewed": true
  },
@@ -157,7 +157,9 @@
     "accept": [
      "apply",
      "commit()",
-     "commit"
+     "commit",
+     "editor.apply()",
+     "editor.commit()"
     ]
    }
   ],
@@ -169,9 +171,17 @@
    {
     "doc": "mobile04",
     "page": 6
+   },
+   {
+    "doc": "mobile04",
+    "page": 11
+   },
+   {
+    "doc": "mobile04",
+    "page": 7
    }
   ],
-  "evidence": "수업자료 4, 14쪽: editor.putString(\"editText01\", txt01); editor.putString(\"editText02\", txt02); editor.apply(); 6쪽: 수정 후 commit() 또는 apply() 연산으로 배치 처리",
+  "evidence": "수업자료 4, 14쪽: editor.putString(\"editText01\", txt01); editor.putString(\"editText02\", txt02); editor.apply(); 6쪽: 수정 후 commit() 또는 apply() 연산으로 배치 처리. 11쪽: button01의 android:text=\"setting\". 7쪽: 사용자 정보를 입력 후에 setting 버튼을 누르면 해당 정보를 저장",
   "generated": true,
   "reviewed": true
  },
@@ -459,7 +469,8 @@
     "end": 31,
     "answer": "setOnFocusChangeListener",
     "accept": [
-     "setOnFocusChangeListener()"
+     "setOnFocusChangeListener()",
+     "setOnFocusChangeListener(this)"
     ]
    },
    {
@@ -468,7 +479,8 @@
     "end": 25,
     "answer": "setOnTouchListener",
     "accept": [
-     "setOnTouchListener()"
+     "setOnTouchListener()",
+     "setOnTouchListener(this)"
     ]
    }
   ],
@@ -899,7 +911,7 @@
     "page": 34
    }
   ],
-  "evidence": "수업자료 5, 34쪽: 웹에서 가져온 자료를 화면에 보여주기 위해서 WebView라는 위젯을 이용, WebKit 엔진 이용, 웹페이지를 화면에 디스플레이하는 뷰, 사용자가 자신의 웹브라우저를 만드는 기반, 액티비티 안의 온라인 콘텐츠 표시 가능, 줌인, 줌아웃, 텍스트 탐색 등의 기능 지원",
+  "evidence": "수업자료 5, 34쪽: 웹에서 가져온 자료를 화면에 보여주기 위해서 WebView라는 위젯을 이용, WebKit 엔진 이용, 웹페이지를 화면에 디스플레이하는 뷰, 사용자가 자신의 웹브라우저를 만드는 기반, 액티비티 안의 온라인 콘텐츠 표시 가능, 줌인, 줌아웃, 텍스트 탐색 등의 기능 지원. 지금 안드로이드 WebView는 Chromium 기반이지만, 2번 문장은 34쪽 교안 설명 기준이다(지문이 수업자료 5 기준을 밝힘)",
   "generated": true,
   "reviewed": true
  },
@@ -927,7 +939,9 @@
     "start": 12,
     "end": 32,
     "answer": "usesCleartextTraffic",
-    "accept": []
+    "accept": [
+     "android:usesCleartextTraffic"
+    ]
    }
   ],
   "sources": [
@@ -981,7 +995,8 @@
     "end": 29,
     "answer": "canGoBack()",
     "accept": [
-     "canGoBack"
+     "canGoBack",
+     "web01.canGoBack()"
     ]
    },
    {
@@ -990,7 +1005,8 @@
     "end": 26,
     "answer": "goBack()",
     "accept": [
-     "goBack"
+     "goBack",
+     "web01.goBack()"
     ]
    }
   ],

@@ -87,3 +87,11 @@
   - M-0111: "화면에 보이기까지"를 "실행 중(Activity running) 상태가 되기까지"로
   - M-0109: 코드에서 뺀 layout_width·layout_height 줄. 지문에 "일부"를 밝히기
   - M-0110·M-0116: 밑줄 대신 띄어 쓴 답("Guide percent", "LENGTH SHORT")은 틀림 처리됨. 서술형 시험에서는 이름을 정확히 써야 해서 그대로 둠
+
+### 3회차 뒤 반영한 제안(지문·보기·정답·코드는 그대로라 reviewed: true 유지)
+
+- 빈칸 앞뒤에 보이는 부분까지 쓴 맞는 답 인정: M-0105 editor.apply()·editor.commit(), M-0114 setOnFocusChangeListener(this)·setOnTouchListener(this), M-0127 android:usesCleartextTraffic, M-0129 web01.canGoBack()·web01.goBack()
+- M-0105: 지문의 "setting 버튼(button01)" 근거로 수업자료 4, 11쪽(button01의 android:text="setting")과 7쪽(setting 버튼을 누르면 저장)을 출처에 더함
+- M-0102: evidence에 "12쪽 설명 글의 getSharedPreference(), SharedPreference.Editor는 s가 빠진 교안 오타" 한 줄
+- M-0126: evidence에 "지금 WebView는 Chromium 기반이지만 2번 문장은 교안 설명 기준" 한 줄
+- 사실 주장은 쪽 이미지(수업자료 4, 6·7·11·12·13쪽)로 확인했다. 폰 폭(390px)에서 바뀐 근거·정답 줄이 넘치지 않고 끝줄에 한 낱말만 남지 않는 것을 확인했다.
