@@ -29,7 +29,7 @@
   ],
   "evidence": "수업자료 4, 6쪽: 제일 단순한 저장 형태, 각 애플리케이션에 고유한 설정값을 지정, <키, 값>의 조합으로 데이터 저장, 값에 이름을 부여하여 저장, 환경설정에 유용",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0102",
@@ -76,7 +76,7 @@
   ],
   "evidence": "수업자료 4, 13쪽: spref = getSharedPreferences(\"gpref\", MODE_PRIVATE); editor = spref.edit(); String temp1 = spref.getString(\"editText01\", \"1\"); 12쪽: 객체의 값을 수정하는데 사용되는 인터페이스 SharedPreference.Editor editor = spref.edit(), 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 처리. 6쪽: getSharedPreferences()에 의해 반환된 프레퍼런스 객체를 접근/수정 제공",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0103",
@@ -104,7 +104,7 @@
   ],
   "evidence": "수업자료 4, 13쪽: String temp1 = spref.getString(\"editText01\", \"1\") — 디폴트값. 7쪽: 처음 실행 시 기본 설정된 값으로 동작",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0104",
@@ -137,7 +137,7 @@
   ],
   "evidence": "수업자료 4, 6쪽: 프레퍼런스 객체를 수정 후, commit() 또는 apply() 연산으로 배치 처리. 13쪽: getSharedPreferences(\"gpref\", MODE_PRIVATE), spref.edit(), getString(\"editText01\", \"1\") — 디폴트값. 14쪽: editor.putString(\"editText01\", txt01); editor.apply();",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0105",
@@ -173,7 +173,7 @@
   ],
   "evidence": "수업자료 4, 14쪽: editor.putString(\"editText01\", txt01); editor.putString(\"editText02\", txt02); editor.apply(); 6쪽: 수정 후 commit() 또는 apply() 연산으로 배치 처리",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0106",
@@ -198,7 +198,7 @@
   ],
   "evidence": "수업자료 4, 17쪽: 데이터 읽기 Context.openFileInput() 메소드 호출, FileInputStream 오브젝트를 얻어서 처리 / 데이터 쓰기 Context.openFileOutput() 메소드 호출, FileOutputStream 오브젝트를 얻어서 처리",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0107",
@@ -238,7 +238,7 @@
   ],
   "evidence": "수업자료 4, 18쪽: 작성된 파일을 패키지에 포함시키는 방법, 파일 위치 res/raw, 특징 읽을 수만 있음. 19쪽: 작성한 내용이 없는 경우 원본 파일(raw/raw_data.txt)을 보여줌. 23쪽: res/raw/파일명, 수정 불가, 읽기 전용",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0108",
@@ -270,7 +270,7 @@
   ],
   "evidence": "수업자료 4, 26쪽: 기준 위치 설정, 비율 지정 등이 필요할 때 Guideline 사용. android:orientation = \"horizontal\" → 가로 기준선을 생성, \"vertical\" → 세로 기준선을 생성. 시작점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_begin",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0109",
@@ -309,7 +309,7 @@
   ],
   "evidence": "수업자료 4, 26쪽: android:orientation=\"horizontal\", app:layout_constraintGuide_percent=\"0.20\", 가로 기준선을 생성, 비율로 지정하는 경우 layout_constraintGuide_percent. 24쪽: Guideline (20%)",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0110",
@@ -355,7 +355,7 @@
   ],
   "evidence": "수업자료 4, 26쪽: 비율로 지정하는 경우 layout_constraintGuide_percent, 시작점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_begin, 끝점을 기준으로 거리를 지정하는 경우 layout_constraintGuide_end",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0111",
@@ -380,7 +380,7 @@
   ],
   "evidence": "수업자료 4, 21쪽 액티비티 생명주기 그림: Activity launched → onCreate() → onStart() → onResume() → Activity running",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0112",
@@ -416,7 +416,7 @@
   ],
   "evidence": "수업자료 4, 32쪽: onPause() — 절전 상태 혹은 새로운 액티비티가 시작될 경우(액티비티 생명주기 참조), 초점 상실, 재개(resume)되기 전 데이터 저장, 애니메이션 중지, 프로세서를 소비하는 작업 중단. 21쪽 생명주기 그림: 종료 전에는 onDestroy() → Activity shut down",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0113",
@@ -441,7 +441,7 @@
   ],
   "evidence": "수업자료 5, 16쪽: 클릭 OnClickListener void onClick(View v), 롱클릭 OnLongClickListener boolean onLongClick(View v), 포커스 변경 OnFocusChangeListener void onFocusChange(View v, boolean hasFocus), 터치 OnTouchListener boolean onTouch(View v, MotionEvent event)",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0114",
@@ -483,7 +483,7 @@
   ],
   "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); edit01.setOnFocusChangeListener(this); edit02.setOnKeyListener(this); text01.setOnTouchListener(this); 수업자료 5, 29쪽: 레이아웃과 연결한 후에 각각의 해당되는 리스너에 등록. 29쪽 코드는 롱클릭 리스너를 btn02에 등록하고, 12/06 공지 코드는 btn01에 클릭과 롱클릭을 함께 등록한다",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0115",
@@ -512,7 +512,7 @@
   ],
   "evidence": "수업자료 5, 28쪽: implements View.OnClickListener, View.OnLongClickListener, View.OnFocusChangeListener, View.OnKeyListener, View.OnTouchListener — 필요한 리스너를 모두 기술. 29쪽: 레이아웃과 연결한 후에 각각의 해당되는 리스너에 등록",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0116",
@@ -549,7 +549,7 @@
   ],
   "evidence": "수업자료 5, 30쪽: Toast.makeText(this, \"onClick\", Toast.LENGTH_LONG).show(); 토스트 알림 출력, 출력할 메시지 작성, 메시지 길이 - Toast.LENGTH_SHORT - Toast.LENGTH_LONG. 메시지 길이는 토스트가 화면에 보이는 시간이다(안드로이드 API)",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0117",
@@ -583,7 +583,7 @@
   ],
   "evidence": "수업자료 5, 31쪽: onFocusChange(View v, boolean hasFocus) — if(hasFocus) 포커스를 얻은 경우 ((EditText) v).setText(\"\"); else 포커스를 잃은 경우 edit01.setText(s + \" + focus change\"). 12/06 최종 공지 이벤트 실습 코드: edit01.setOnFocusChangeListener(this);. 26쪽: editText01의 처음 글은 \"editText01 - focus test\"이고, 처음 포커스를 줄 editText02 안에 <requestFocus /> 추가. 19쪽 실행 화면: edit01에 Edit를 입력하고 포커스를 옮기면 \"Edit + focus change\", 포커스를 다시 얻으면 기존 글 삭제",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0118",
@@ -619,7 +619,7 @@
   ],
   "evidence": "수업자료 5, 31쪽: if(hasFocus) 포커스를 얻은 경우 ((EditText) v).setText(\"\"); else 포커스를 잃은 경우 edit01.setText(s + \" + focus change\"). 26쪽: 레이아웃 상의 초기 포커스 변경이 필요한 경우, 포커스를 가지는 구성요소 안에 <requestFocus /> 추가",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0119",
@@ -648,7 +648,7 @@
   ],
   "evidence": "수업자료 5, 16쪽: 키(특정 위치를 사용하는 경우) OnKeyListener Boolean onKey(View v, int keyCode, KeyEvent event), (특정 위치를 사용하지 않는 경우) onKeyDown(int keycode, KeyEvent event). 17쪽: KEYCODE_DPAD_CENTER 중앙 버튼, KEYCODE_BACK 뒤로 가기 버튼, 키 코드 가운데 숫자, 알파벳 등의 입력은 안드로이드 버전 상승에 따라 인식이 제한됨",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0120",
@@ -678,7 +678,7 @@
   ],
   "evidence": "수업자료 5, 31쪽: if(keyCode == KeyEvent.KEYCODE_VOLUME_UP) text01.setText(\"Volume Up\"); if(keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) text01.setText(\"Volume Down\"); 20쪽: 지정된 키가 눌리는 경우 하단 TextView에 메시지 출력",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0121",
@@ -711,7 +711,7 @@
   ],
   "evidence": "12/06 최종 공지 이벤트 실습 코드: if(event.getAction() == MotionEvent.ACTION_MOVE) { int rawX = (int)event.getRawX(); int rawY = (int)event.getRawY(); int x = (int)event.getX(); int y = (int)event.getY(); ... return true; } 수업자료 5, 32쪽: ACTION_MOVE 터치한 상태로 움직일 때",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0122",
@@ -746,7 +746,7 @@
   ],
   "evidence": "수업자료 5, 32쪽: event.getAction() == MotionEvent.ACTION_DOWN 터치 할 때(누를 때), ACTION_MOVE 터치한 상태로 움직일 때, ACTION_UP 떼는 경우. 12/06 최종 공지 이벤트 실습 코드: ACTION_MOVE에서 getRawX/Y와 getX/Y 값을 텍스트뷰에 표시. 좌표의 뜻(getRawX/Y는 화면 전체 기준, getX/Y는 터치한 뷰 안 기준)은 안드로이드 API를 따른다(노트 \"터치 이벤트와 좌표\")",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0123",
@@ -788,7 +788,7 @@
   ],
   "evidence": "12/06 최종 공지 이벤트 실습 코드: btn01.setOnClickListener(this); btn01.setOnLongClickListener(this); onLongClick() { Toast.makeText(this, \"onLongClick\", ...).show(); return true; } true는 이벤트를 소비했다는 뜻이라 손을 떼도 onClick() 미호출. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때. 수업자료 5, 30쪽의 onLongClick()은 false를 돌려준다. 교안은 29쪽에서 롱클릭 리스너를 btn02에만 등록해서 18쪽 실행 화면처럼 길게 누르면 onLongClick 토스트만 뜬다. 공지 코드처럼 한 버튼(btn01)에 두 리스너를 함께 등록한 채 false를 돌려주면 손을 뗄 때 onClick()도 불려 두 토스트가 모두 뜬다(안드로이드 API). 이 문제는 true를 돌려주는 12/06 공지 코드 기준이다",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0124",
@@ -837,7 +837,7 @@
   ],
   "evidence": "수업자료 5, 16쪽: void onClick(View v), boolean onLongClick(View v), Boolean onKey(View v, int keyCode, KeyEvent event), boolean onTouch(View v, MotionEvent event). 31쪽과 12/06 최종 공지 이벤트 실습 코드: onKey() — KEYCODE_VOLUME_UP / DOWN 처리 후 return false;. 20쪽: 지정된 키가 눌리면 하단 TextView에 메시지가 나오고, 실행 화면에 기기 볼륨 패널도 함께 뜬다. 12/02 수업 대본 18:03: 리턴값이 제어하는 거, 클릭하고 2중으로 등록했을 때. 1번 문장(true면 이벤트 소비)은 노트 \"이벤트 리턴값과 클릭·롱클릭 중복 등록\"과 안드로이드 API를 따른다",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0125",
@@ -869,7 +869,7 @@
   ],
   "evidence": "12/06 최종 공지 이벤트 실습 코드: protected void onUserLeaveHint() { super.onUserLeaveHint(); Toast.makeText(this, \"홈키\", Toast.LENGTH_LONG).show(); }. 수업자료 5, 17쪽 키 코드 표: KEYCODE_HOME 홈 버튼(보조 근거). 12/02 수업 대본 17:13: \"그렇다고 홈버튼하고 백버튼을 여기서 다 했죠?\"",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0126",
@@ -901,7 +901,7 @@
   ],
   "evidence": "수업자료 5, 34쪽: 웹에서 가져온 자료를 화면에 보여주기 위해서 WebView라는 위젯을 이용, WebKit 엔진 이용, 웹페이지를 화면에 디스플레이하는 뷰, 사용자가 자신의 웹브라우저를 만드는 기반, 액티비티 안의 온라인 콘텐츠 표시 가능, 줌인, 줌아웃, 텍스트 탐색 등의 기능 지원",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0127",
@@ -938,7 +938,7 @@
   ],
   "evidence": "수업자료 5, 38쪽: <uses-permission android:name=\"android.permission.INTERNET\"/> 인터넷 접근 권한 허용 추가. android:usesCleartextTraffic=\"true\" ERR_CLEARTEXT_NOT_PERMITTED 해결 관련 추가 코드 → API28 (Pie) 이상을 대상으로 하는 경우, http://로 시작되는 주소를 호출 시 에러가 발생",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0128",
@@ -963,7 +963,7 @@
   ],
   "evidence": "수업자료 5, 40쪽: web01.setWebViewClient(new WebViewClient()); 웹뷰의 기본 기능을 변경하기 위해 WebViewClient 클래스 사용, getSettings().setJavaScriptEnabled(true) 자바스크립트 허용 여부, setBuiltInZoomControls(true) 확대 기능 사용 여부, clearCache(true), clearHistory() 캐시 및 히스토리 제거, loadUrl(\"https://www.seoil.ac.kr/\") 주어진 해당 URL을 이용하여 웹페이지 표시",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0129",
@@ -1002,7 +1002,7 @@
   ],
   "evidence": "수업자료 5, 41쪽: callback = new OnBackPressedCallback(true) { public void handleOnBackPressed() { if(web01.canGoBack()) { web01.goBack(); } else { finish(); } } }; getOnBackPressedDispatcher().addCallback(this, callback); Back키를 눌렀을 때 이전 페이지로 돌아갈 수 있으면 이전 페이지로 돌아감",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "M-0130",
@@ -1038,6 +1038,6 @@
   ],
   "evidence": "수업자료 5, 39쪽: OnBackPressedCallback callback; 41쪽: callback = new OnBackPressedCallback(true) { public void handleOnBackPressed() {...} }; getOnBackPressedDispatcher().addCallback(this, callback); 12/06 최종 공지 이벤트 실습 코드: handleOnBackPressed() { Toast.makeText(MainActivity.this, \"BackPressed\", ...).show(); // finish(); }, onBackPressed() 오버라이딩은 주석 처리. 12/02 수업 대본 17:13~17:23: 백프레스드 콜백이랑 백프레스드 이스페이처 써가지고 / 백프레스드 기존 거 막힌 거 처리하는 거에 대해서 해봤는데 (이스페이처는 디스패처의 받아쓰기 오류)",
   "generated": true,
-  "reviewed": false
+  "reviewed": true
  }
 ]
