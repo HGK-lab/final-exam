@@ -7,10 +7,6 @@
   "sources": [
    {
     "doc": "java12",
-    "page": 2
-   },
-   {
-    "doc": "java12",
     "page": 4
    },
    {
@@ -53,10 +49,6 @@
   "sources": [
    {
     "doc": "java12",
-    "page": 6
-   },
-   {
-    "doc": "java12",
     "page": 9
    },
    {
@@ -81,7 +73,6 @@
    "두 자바 응용프로그램을 동시에 실행하려면 JVM 두 개 필요. 응용프로그램끼리는 소켓 등으로 통신"
   ],
   "memorize": [
-   "스레드 = Thread of Control",
    "JVM은 스레드 단위로 스케줄링"
   ],
   "subject": "java",
@@ -91,7 +82,7 @@
   "id": "J-thread-ctor",
   "chapter": "12장",
   "title": "스레드 만드는 2가지 방법과 Thread 생성자",
-  "priority": "high",
+  "priority": "normal",
   "sources": [
    {
     "doc": "java12",
@@ -258,8 +249,8 @@
  {
   "id": "J-12-1-thread",
   "chapter": "12장",
-  "title": "Thread 상속 타이머 (예제 12-1)와 주의사항",
-  "priority": "high",
+  "title": "Thread 상속 방법과 주의사항",
+  "priority": "normal",
   "sources": [
    {
     "doc": "java12",
@@ -267,25 +258,10 @@
    },
    {
     "doc": "java12",
-    "page": 18
-   },
-   {
-    "doc": "java12",
     "page": 19
    }
   ],
   "summary": "Thread를 상속한 클래스에서 run()을 오버라이딩하고, 객체를 만든 뒤 start() 호출. run()이 끝나면 스레드도 끝나므로, 계속 살아 있게 하려면 run() 안에 무한 루프 필요.",
-  "keyLines": {
-   "lang": "java",
-   "code": "class TimerThread extends Thread {\n    private JLabel timerLabel;\n    public TimerThread(JLabel timerLabel) {\n        this.timerLabel = timerLabel;\n    }\n    @Override\n    public void run() {\n        int n=0;\n        while(true) {\n            timerLabel.setText(Integer.toString(n));\n            n++;\n            try {\n                Thread.sleep(1000);\n            }\n            catch(InterruptedException e) {\n                return;\n            }\n        }\n    }\n}",
-   "hl": [
-    1,
-    7,
-    9,
-    13,
-    16
-   ]
-  },
   "steps": [
    "run() 메소드가 종료하면 스레드도 종료",
    "스레드가 계속 살아 있게 하려면 run() 안에 무한 루프 작성",
@@ -300,175 +276,27 @@
   "status": "confirmed"
  },
  {
-  "id": "J-12-2-runnable",
-  "chapter": "12장",
-  "title": "Runnable 인터페이스로 스레드 만들기 (예제 12-2)",
-  "priority": "high",
-  "sources": [
-   {
-    "doc": "java12",
-    "page": 20
-   },
-   {
-    "doc": "java12",
-    "page": 21
-   },
-   {
-    "doc": "java12",
-    "page": 23
-   },
-   {
-    "doc": "java12",
-    "page": 24
-   }
-  ],
-  "summary": "Runnable을 구현한 클래스에 run()을 작성하고, 그 객체를 Thread 생성자에 넘겨 스레드 객체를 만든 뒤 start() 호출.",
-  "keyLines": {
-   "lang": "java",
-   "code": "interface Runnable {\n    public void run();\n}\n\nclass TimerRunnable implements Runnable {\n    @Override\n    public void run() { // run() 메소드 구현\n        ...\n    }\n}\n\nThread th = new Thread(new TimerRunnable()); // 스레드 객체 생성\nth.start(); // 스레드 시작",
-   "hl": [
-    5,
-    7,
-    12,
-    13
-   ]
-  },
-  "steps": [
-   "스레드 클래스 작성: Runnable 인터페이스를 구현하는 새 클래스 작성",
-   "스레드 코드 작성: run() 메소드 구현",
-   "스레드 객체 생성: new Thread(new TimerRunnable())",
-   "스레드 시작: th.start()"
-  ],
-  "memorize": [
-   "Runnable의 메소드는 run() 하나뿐",
-   "예제 12-2: TimerRunnable runnable = new TimerRunnable(timerLabel); Thread th = new Thread(runnable);"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
-  "id": "J-thread-state",
-  "chapter": "12장",
-  "title": "스레드 정보와 스레드 상태 6가지",
-  "priority": "high",
-  "sources": [
-   {
-    "doc": "java12",
-    "page": 25
-   },
-   {
-    "doc": "java12",
-    "page": 26
-   },
-   {
-    "doc": "java12",
-    "page": 27
-   }
-  ],
-  "summary": "스레드 상태는 NEW, RUNNABLE, WAITING, TIMED_WAITING, BLOCK, TERMINATED 6가지이고 JVM이 관리.",
-  "table": {
-   "head": [
-    "상태",
-    "뜻"
-   ],
-   "rows": [
-    [
-     "NEW",
-     "스레드가 생성되었지만 아직 실행 준비 전"
-    ],
-    [
-     "RUNNABLE",
-     "현재 실행 중이거나, 실행 준비되어 스케줄링을 기다리는 상태"
-    ],
-    [
-     "WAITING",
-     "wait()를 호출한 상태. 다른 스레드의 notify()나 notifyAll() 호출 대기"
-    ],
-    [
-     "TIMED_WAITING",
-     "sleep(n)을 호출하여 n 밀리초 동안 잠을 자고 있는 상태"
-    ],
-    [
-     "BLOCK",
-     "스레드가 I/O 작업을 요청하면 JVM이 자동으로 BLOCK 상태로 전환"
-    ],
-    [
-     "TERMINATED",
-     "스레드가 종료한 상태"
-    ]
-   ]
-  },
-  "steps": [
-   "new Thread()로 만들면 NEW",
-   "start()로 RUNNABLE(준비)",
-   "JVM이 스케줄링하면 RUNNABLE(실행 중), yield()로 다시 준비",
-   "sleep()이면 TIMED_WAITING, Object.wait()이면 WAITING, I/O 요청이면 BLOCK",
-   "스레드가 끝나면 TERMINATED"
-  ],
-  "memorize": [
-   "wait(), notify(), notifyAll()은 Thread가 아니라 Object의 메소드",
-   "스레드 정보: 이름, ID, PC, 상태, 우선순위, 그룹, 레지스터 스택",
-   "교안 표기는 BLOCK (실제 Java 상수 이름은 BLOCKED)"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
   "id": "J-thread-priority",
   "chapter": "12장",
-  "title": "스레드 우선순위와 main 스레드 (예제 12-3)",
+  "title": "main 스레드",
   "priority": "normal",
   "sources": [
    {
     "doc": "java12",
-    "page": 28
-   },
-   {
-    "doc": "java12",
     "page": 29
-   },
-   {
-    "doc": "java12",
-    "page": 30
    }
   ],
-  "summary": "우선순위는 1(MIN_PRIORITY)부터 10(MAX_PRIORITY)까지, 보통값은 5. JVM은 철저한 우선순위 기반 스케줄링. main 스레드는 JVM이 기본으로 만들어 main()을 실행.",
-  "table": {
-   "head": [
-    "항목",
-    "값"
-   ],
-   "rows": [
-    [
-     "MAX_PRIORITY",
-     "10"
-    ],
-    [
-     "MIN_PRIORITY",
-     "1"
-    ],
-    [
-     "NORMAL_PRIORITY",
-     "5"
-    ],
-    [
-     "main() 스레드 초기 우선순위",
-     "5"
-    ]
-   ]
-  },
+  "summary": "main 스레드는 JVM이 자바 응용프로그램을 시작할 때 기본으로 만드는 스레드. main() 메소드를 실행하고, main()이 끝나면 함께 종료.",
   "steps": [
-   "우선순위는 응용프로그램에서 setPriority(int), getPriority()로 변경·조회",
-   "스레드는 부모 스레드와 같은 우선순위로 탄생",
-   "가장 높은 우선순위의 스레드가 먼저 스케줄링. 같은 우선순위는 돌아가며(라운드 로빈) 스케줄링",
+   "JVM이 main 스레드에게 main() 메소드 실행을 맡김",
    "main() 메소드가 종료하면 main 스레드도 종료"
   ],
   "memorize": [
-   "예제 12-3 출력: 이름 = main, ID = 1, 우선순위 값 = 5, 상태 = RUNNABLE",
-   "현재 스레드 얻기: Thread.currentThread()"
+   "main 스레드: JVM이 디폴트로 생성"
   ],
   "subject": "java",
-  "status": "confirmed"
+  "status": "confirmed",
+  "noteOnly": true
  },
  {
   "id": "J-12-4",
@@ -482,10 +310,6 @@
    },
    {
     "doc": "java12",
-    "page": 32
-   },
-   {
-    "doc": "java12",
     "page": 33
    },
    {
@@ -496,11 +320,13 @@
   "summary": "스레드는 run()에서 리턴하면 스스로 종료. 다른 스레드를 강제 종료하려면 그 스레드의 interrupt()를 호출하고, 받은 쪽은 InterruptedException의 catch에서 return 해야 종료.",
   "keyLines": {
    "lang": "java",
-   "code": "public static void main(String [] args) {\n    TimerThread th = new TimerThread();\n    th.start();\n    th.interrupt(); // TimerThread 강제 종료\n}\n\n// TimerThread의 run() 안\ntry {\n    sleep(1000);\n}\ncatch(InterruptedException e){\n    return; // 예외를 받고 스스로 리턴하여 종료\n}",
+   "code": "import java.awt.*;\nimport java.awt.event.*;\nimport javax.swing.*;\nimport java.util.Random;\n\npublic class VibratingFrame extends JFrame\n  implements Runnable {\n  private Thread th; // 진동하는 스레드\n\n  public VibratingFrame() {\n    setTitle(\"진동하는 프레임 만들기\");\n    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    setSize(200,200);\n    setLocation(300,300);\n    setVisible(true);\n\n    getContentPane().addMouseListener(new MouseAdapter() {\n      public void mousePressed(MouseEvent e) {\n        if(!th.isAlive()) return;\n        th.interrupt();\n      }\n    });\n\n    th = new Thread(this); // 진동하는 스레드 객체 생성\n    th.start(); // 진동 시작\n  }\n\n  @Override\n  public void run() {\n    Random r = new Random();\n\n    while(true) {\n      try {\n        Thread.sleep(20); // 20ms 잠자기\n      }\n      catch(InterruptedException e){\n        return; // 리턴하면 스레드 종료\n      }\n      int x = getX() + r.nextInt()%5;\n      int y = getY() + r.nextInt()%5;\n      setLocation(x, y);\n    }\n  }\n\n  public static void main(String [] args) {\n    new VibratingFrame();\n  }\n}",
    "hl": [
-    4,
-    11,
-    12
+    7,
+    20,
+    24,
+    34,
+    37
    ]
   },
   "steps": [
@@ -526,37 +352,16 @@
    {
     "doc": "java12",
     "page": 35
-   },
-   {
-    "doc": "java12",
-    "page": 36
-   },
-   {
-    "doc": "java12",
-    "page": 37
-   },
-   {
-    "doc": "java12",
-    "page": 38
    }
   ],
   "summary": "start()로 실행 흐름이 여러 개로 분기. 흐름을 다시 하나로 합치려면 스레드가 끝나는 시점에서 join()을 쓰고, InterruptedException 처리 필요.",
-  "keyLines": {
-   "lang": "java",
-   "code": "System.out.println(\"******스레드 시작*******\");\nth1.start();\nth2.start();\nth1.join();\nth2.join();\nSystem.out.println(\"*******스레드 끝********\");",
-   "hl": [
-    4,
-    5
-   ]
-  },
   "steps": [
-   "예1: th1, th2를 start()하면 두 스레드의 출력이 뒤섞인 결과",
-   "예2: join() 없이 \"스레드 끝\"을 출력하면 스레드가 끝나기 전에 먼저 출력",
-   "예3: th1.join(); th2.join(); 뒤에 출력하면 두 스레드가 모두 끝난 다음 \"스레드 끝\" 출력"
+   "start()에 의해 실행 흐름이 여러 개로 분기",
+   "흐름을 다시 하나로 합치는 시점에 join() 사용",
+   "join()을 쓸 때 InterruptedException 처리 필요"
   ],
   "memorize": [
-   "join(): 스레드가 종료할 때까지 대기",
-   "main(String[] args) throws Exception"
+   "join(): 스레드가 종료할 때까지 대기"
   ],
   "subject": "java",
   "status": "confirmed"
@@ -570,14 +375,6 @@
    {
     "doc": "java12",
     "page": 39
-   },
-   {
-    "doc": "java12",
-    "page": 40
-   },
-   {
-    "doc": "java12",
-    "page": 41
    },
    {
     "doc": "java12",
@@ -608,94 +405,7 @@
    "synchronized는 메소드 전체나 코드 블록에 지정(임계영역 critical section 표기)"
   ],
   "memorize": [
-   "예제 12-5: synchronized를 빼면 한글과 영문이 한 줄에 섞여 출력",
-   "사례: 프린터 동시 쓰기, 공유 집계판(50+10=60)"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
-  "id": "J-wait-notify",
-  "chapter": "12장",
-  "title": "wait(), notify(), notifyAll() (예제 12-6)",
-  "priority": "high",
-  "sources": [
-   {
-    "doc": "java12",
-    "page": 45
-   },
-   {
-    "doc": "java12",
-    "page": 46
-   },
-   {
-    "doc": "java12",
-    "page": 47
-   },
-   {
-    "doc": "java12",
-    "page": 48
-   },
-   {
-    "doc": "java12",
-    "page": 49
-   },
-   {
-    "doc": "java12",
-    "page": 50
-   },
-   {
-    "doc": "java12",
-    "page": 51
-   },
-   {
-    "doc": "java12",
-    "page": 52
-   },
-   {
-    "doc": "java12",
-    "page": 54
-   }
-  ],
-  "summary": "producer-consumer 문제는 wait()와 notify()로 해결. wait()·notify()·notifyAll() 모두 Object의 메소드이고, synchronized 블록 안에서만 사용 가능.",
-  "table": {
-   "head": [
-    "메소드",
-    "뜻"
-   ],
-   "rows": [
-    [
-     "wait()",
-     "다른 스레드가 notify()를 호출할 때까지 대기"
-    ],
-    [
-     "notify()",
-     "대기 중인 스레드(하나만)를 깨워 RUNNABLE 상태로 전환"
-    ],
-    [
-     "notifyAll()",
-     "대기 중인 모든 스레드를 깨워 모두 RUNNABLE 상태로 전환"
-    ]
-   ]
-  },
-  "keyLines": {
-   "lang": "java",
-   "code": "synchronized void fill() {\n    if(barSize == maxBarSize) {\n        try {\n            wait();\n        } catch (InterruptedException e) { return; }\n    }\n    barSize++;\n    repaint(); // 바 다시 그리기\n    notify();\n}",
-   "hl": [
-    1,
-    4,
-    9
-   ]
-  },
-  "steps": [
-   "예제 12-6: 키를 누르면 fill()로 바를 1/100씩 채우기",
-   "ConsumerThread는 sleep(200) 뒤 consume()으로 바 감소",
-   "바가 꽉 차면 fill()이 wait(), 바가 0이면 consume()이 wait()",
-   "값을 바꾼 쪽은 notify()로 기다리는 스레드 깨우기"
-  ],
-  "memorize": [
-   "동기화 객체: 두 개 이상의 스레드의 동기화에 사용되는 객체",
-   "notify()는 하나만, notifyAll()은 모두 깨우기"
+   "예제 12-5: synchronized를 빼면 한글과 영문이 한 줄에 섞여 출력"
   ],
   "subject": "java",
   "status": "confirmed"
@@ -706,10 +416,6 @@
   "title": "입출력 스트림, 문자 스트림과 바이트 스트림",
   "priority": "high",
   "sources": [
-   {
-    "doc": "java13",
-    "page": 3
-   },
    {
     "doc": "java13",
     "page": 4
@@ -792,10 +498,6 @@
    {
     "doc": "java13",
     "page": 9
-   },
-   {
-    "doc": "java13",
-    "page": 16
    }
   ],
   "summary": "여러 스트림을 연결해 사용 가능. 키보드에서 문자를 받으려면 System.in과 InputStreamReader 연결.",
@@ -808,8 +510,7 @@
    ]
   },
   "memorize": [
-   "read()가 -1이면 입력 스트림의 끝",
-   "예제 13-2도 new InputStreamReader(System.in)으로 키 입력 받기(ctrl-z가 EOF)"
+   "read()가 -1이면 입력 스트림의 끝"
   ],
   "subject": "java",
   "status": "confirmed"
@@ -820,14 +521,6 @@
   "title": "FileReader로 텍스트 파일 읽기 (예제 13-1, 반드시 출제)",
   "priority": "must",
   "sources": [
-   {
-    "doc": "java13",
-    "page": 10
-   },
-   {
-    "doc": "java13",
-    "page": 12
-   },
    {
     "doc": "java13",
     "page": 13
@@ -850,146 +543,10 @@
    "파일 읽기: read()로 문자 하나씩 읽기. 파일 끝을 만나면 -1 리턴",
    "스트림 닫기: close(). 닫힌 스트림에서는 읽기 불가"
   ],
-  "table": {
-   "head": [
-    "FileReader",
-    "설명"
-   ],
-   "rows": [
-    [
-     "FileReader(File file)",
-     "file에 지정된 파일로부터 읽는 FileReader 생성"
-    ],
-    [
-     "FileReader(String name)",
-     "name 이름의 파일로부터 읽는 FileReader 생성"
-    ],
-    [
-     "int read()",
-     "한 개의 문자를 읽어 정수형으로 리턴"
-    ],
-    [
-     "int read(char[] cbuf)",
-     "최대 cbuf 크기만큼 읽어 저장. EOF를 만나면 실제 읽은 문자 개수 리턴"
-    ],
-    [
-     "int read(char[] cbuf, int off, int len)",
-     "최대 len만큼 읽어 cbuf의 off부터 저장. EOF면 실제 읽은 문자 개수 리턴"
-    ],
-    [
-     "String getEncoding()",
-     "스트림이 사용하는 문자 집합의 이름 리턴"
-    ],
-    [
-     "void close()",
-     "입력 스트림을 닫고 관련된 시스템 자원 해제"
-    ]
-   ]
-  },
   "memorize": [
    "while ((c = in.read()) != -1)",
    "System.out.print((char)c);",
    "catch (IOException e)"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
-  "id": "J-13-exception",
-  "chapter": "13장",
-  "title": "파일 입출력과 예외 처리",
-  "priority": "high",
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 11
-   }
-  ],
-  "summary": "파일 입출력 중에는 예외가 날 수 있어 예외 처리 필수(자바 컴파일러의 강제사항). 교안은 try-catch 블록으로 처리.",
-  "table": {
-   "head": [
-    "언제",
-    "예외",
-    "원인"
-   ],
-   "rows": [
-    [
-     "스트림 생성",
-     "FileNotFoundException",
-     "파일 경로명이 틀리거나 디스크 고장 등으로 파일 열기 불가"
-    ],
-    [
-     "읽기, 쓰기, 닫기",
-     "IOException",
-     "디스크 오동작, 파일이 중간에 깨짐, 디스크 공간 부족"
-    ]
-   ]
-  },
-  "memorize": [
-   "FileNotFoundException은 IOException을 상속하므로 catch(IOException e) 하나로도 처리 가능"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
-  "id": "J-writer-fw",
-  "chapter": "13장",
-  "title": "FileWriter로 텍스트 파일 쓰기 (예제 13-2)",
-  "priority": "high",
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 14
-   },
-   {
-    "doc": "java13",
-    "page": 15
-   },
-   {
-    "doc": "java13",
-    "page": 16
-   }
-  ],
-  "summary": "FileWriter로 파일을 열고 write()로 문자를 기록한 뒤 close()로 닫기. 생성자의 append가 true면 파일 끝에 이어 쓰기.",
-  "table": {
-   "head": [
-    "FileWriter",
-    "설명"
-   ],
-   "rows": [
-    [
-     "FileWriter(String name)",
-     "name 파일에 데이터를 저장할 FileWriter 생성"
-    ],
-    [
-     "FileWriter(String name, boolean append)",
-     "append가 true이면 파일의 마지막부터 데이터 저장"
-    ],
-    [
-     "void write(int c)",
-     "c를 char로 변환하여 한 개의 문자 출력"
-    ],
-    [
-     "void write(char[] cbuf, int off, int len)",
-     "인덱스 off부터 len개의 문자를 배열 cbuf에서 출력"
-    ],
-    [
-     "void flush()",
-     "스트림에 남아 있는 데이터 모두 출력"
-    ],
-    [
-     "void close()",
-     "출력 스트림을 닫고 관련된 시스템 자원 해제"
-    ]
-   ]
-  },
-  "steps": [
-   "파일 출력 스트림 생성: FileWriter fout = new FileWriter(\"c:/Temp/test.txt\");",
-   "파일 쓰기: fout.write('A'); 블록 단위: fout.write(buf, 0, buf.length);",
-   "스트림 닫기: fout.close(); 닫은 뒤에는 기록 불가"
-  ],
-  "memorize": [
-   "예제 13-2: 키보드(InputStreamReader) 입력을 ctrl-z(EOF)까지 fout.write(c)로 저장"
   ],
   "subject": "java",
   "status": "confirmed"
@@ -1006,10 +563,6 @@
    },
    {
     "doc": "java13",
-    "page": 18
-   },
-   {
-    "doc": "java13",
     "page": 19
    },
    {
@@ -1018,46 +571,10 @@
    },
    {
     "doc": "java13",
-    "page": 21
-   },
-   {
-    "doc": "java13",
     "page": 22
    }
   ],
   "summary": "바이너리 값은 바이트 스트림으로 처리. FileOutputStream의 write()로 바이트를 그대로 기록하고, FileInputStream의 read()로 한 바이트씩 읽기.",
-  "table": {
-   "head": [
-    "메소드",
-    "설명"
-   ],
-   "rows": [
-    [
-     "FileOutputStream.write(int b)",
-     "int 형으로 넘겨진 한 바이트를 출력 스트림으로 출력"
-    ],
-    [
-     "FileOutputStream.write(byte[] b)",
-     "배열 b의 바이트를 모두 출력"
-    ],
-    [
-     "FileOutputStream(String name, boolean append)",
-     "append가 true면 파일의 마지막부터 저장"
-    ],
-    [
-     "FileInputStream.read()",
-     "한 바이트를 읽어 int형으로 리턴"
-    ],
-    [
-     "FileInputStream.read(byte[] b)",
-     "최대 배열 b의 크기만큼 읽기. EOF면 실제 읽은 바이트 수 리턴"
-    ],
-    [
-     "FileInputStream.available()",
-     "현재 읽을 수 있는 바이트 수 리턴"
-    ]
-   ]
-  },
   "keyLines": {
    "lang": "java",
    "code": "byte b[] = {7,51,3,4,-1,24};\nFileOutputStream fout = new FileOutputStream(\"c:/Temp/test.out\");\nfor(int i=0; i<b.length; i++)\n    fout.write(b[i]); // fout.write(b); 한 줄로도 가능\nfout.close();\n\nFileInputStream fin = new FileInputStream(\"c:/Temp/test.out\");\nint n=0, c;\nwhile((c = fin.read()) != -1) {\n    b[n] = (byte)c; // 읽은 바이트를 배열에 저장\n    n++;\n}\nfin.close();",
@@ -1071,201 +588,8 @@
   },
   "memorize": [
    "예제 13-4 출력: 7 51 3 4 -1 24",
-   "블록 단위로 읽기: fin.read(b);"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
-  "id": "J-13-file",
-  "chapter": "13장",
-  "title": "File 클래스 (예제 13-5)",
-  "priority": "high",
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 23
-   },
-   {
-    "doc": "java13",
-    "page": 24
-   },
-   {
-    "doc": "java13",
-    "page": 25
-   },
-   {
-    "doc": "java13",
-    "page": 26
-   },
-   {
-    "doc": "java13",
-    "page": 27
-   },
-   {
-    "doc": "java13",
-    "page": 28
-   }
-  ],
-  "summary": "File은 파일 경로명과 속성을 다루는 클래스. 이름 변경, 삭제, 디렉터리 생성, 크기 같은 파일 관리용이며 읽기·쓰기 기능은 없는 클래스.",
-  "table": {
-   "head": [
-    "메소드",
-    "설명"
-   ],
-   "rows": [
-    [
-     "boolean mkdir()",
-     "새로운 디렉터리 생성"
-    ],
-    [
-     "String[] list()",
-     "디렉터리 내 파일과 서브 디렉터리 리스트를 문자열 배열로 리턴"
-    ],
-    [
-     "File[] listFiles()",
-     "디렉터리 내 파일과 서브 디렉터리 리스트를 File[] 배열로 리턴"
-    ],
-    [
-     "boolean renameTo(File dest)",
-     "dest가 지정하는 경로명으로 파일 이름 변경"
-    ],
-    [
-     "boolean delete()",
-     "파일 또는 디렉터리 삭제"
-    ],
-    [
-     "long length()",
-     "파일의 크기 리턴"
-    ],
-    [
-     "String getPath() / getParent() / getName()",
-     "경로명 전체 / 부모 디렉터리 이름 / 파일 또는 디렉터리 이름"
-    ],
-    [
-     "boolean isFile() / isDirectory()",
-     "일반 파일이면 / 디렉터리면 true"
-    ],
-    [
-     "long lastModified()",
-     "파일이 마지막으로 변경된 시간 리턴"
-    ],
-    [
-     "boolean exists()",
-     "파일 또는 디렉터리가 존재하면 true"
-    ]
-   ]
-  },
-  "steps": [
-   "File f = new File(\"c:/Temp/test.txt\"); 경로명으로 생성",
-   "File f = new File(\"c:/Temp\", \"test.txt\"); 디렉터리와 파일명을 나누어 생성",
-   "c:/windows/system.ini의 getName()은 \"system.ini\", getParent()는 \"c:\\windows\""
-  ],
-  "memorize": [
-   "File 객체에는 파일 읽기/쓰기 기능 부재. 입출력은 스트림으로",
-   "예제 13-5: exists() 확인 → mkdir() → renameTo()"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
-  "id": "J-13-printf",
-  "chapter": "13장",
-  "title": "System.out.printf() 서식",
-  "priority": "normal",
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 29
-   },
-   {
-    "doc": "java13",
-    "page": 30
-   }
-  ],
-  "summary": "printf(\"출력서식\", 출력할 내용)으로 서식 있게 출력. 날짜·시간은 %t로 시작하는 서식 사용.",
-  "table": {
-   "head": [
-    "서식",
-    "뜻"
-   ],
-   "rows": [
-    [
-     "%d",
-     "정수형"
-    ],
-    [
-     "%s",
-     "문자열"
-    ],
-    [
-     "%f",
-     "실수형"
-    ],
-    [
-     "%c",
-     "문자"
-    ],
-    [
-     "%n",
-     "줄바꿈"
-    ],
-    [
-     "%b",
-     "boolean"
-    ],
-    [
-     "%tH / %tM / %tS",
-     "시 / 분 / 초"
-    ],
-    [
-     "%tA / %td / %tB / %tY",
-     "요일 / 일자 / 달 / 연도"
-    ]
-   ]
-  },
-  "memorize": [
-   "long d = f.lastModified(); 를 %tY, %tB 등에 전달"
-  ],
-  "subject": "java",
-  "status": "confirmed"
- },
- {
-  "id": "J-13-copy",
-  "chapter": "13장",
-  "title": "파일 복사 (예제 13-6, 13-7, 13-8)",
-  "priority": "normal",
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 31
-   },
-   {
-    "doc": "java13",
-    "page": 32
-   },
-   {
-    "doc": "java13",
-    "page": 33
-   }
-  ],
-  "summary": "텍스트 파일은 FileReader와 FileWriter로, 바이너리 파일은 FileInputStream과 FileOutputStream으로 복사. 한 바이트씩 복사하면 느려서 10KB 버퍼로 블록 단위 복사.",
-  "keyLines": {
-   "lang": "java",
-   "code": "byte [] buf = new byte [1024*10]; // 10KB 버퍼\nwhile(true) {\n    int n = fi.read(buf); // n은 실제 읽은 바이트\n    fo.write(buf, 0, n); // buf[0]부터 n 바이트 쓰기\n    if(n < buf.length)\n        break; // 파일 끝에 도달. 복사 종료\n}",
-   "hl": [
-    3,
-    4,
-    5
-   ]
-  },
-  "steps": [
-   "예제 13-6 텍스트 복사: fr.read()로 한 문자 읽고 fw.write((char)c)로 한 문자 쓰기",
-   "예제 13-7 바이너리 복사: fi.read()와 fo.write((byte)c)로 한 바이트씩",
-   "예제 13-8 고속 복사: 읽은 바이트 수 n이 버퍼 크기보다 작으면 파일 끝"
-  ],
-  "memorize": [
-   "원본·복사 파일은 File src, dest로 만들어 스트림 생성자에 전달"
+   "블록 단위로 읽기: fin.read(b);",
+   "fout.write(b); 한 줄로 배열 전체 기록 가능"
   ],
   "subject": "java",
   "status": "confirmed"

@@ -122,10 +122,6 @@
    {
     "doc": "java12",
     "page": 17
-   },
-   {
-    "doc": "java12",
-    "page": 32
    }
   ],
   "evidence": "교안 12장 17쪽: class TimerThread extends Thread { … public void run() { while(true) { System.out.println(n); n++; try { sleep(1000); } catch(InterruptedException e){return;} } } } / TimerThread th = new TimerThread(); th.start();",
@@ -235,10 +231,6 @@
   "sources": [
    {
     "doc": "java13",
-    "page": 10
-   },
-   {
-    "doc": "java13",
     "page": 13
    }
   ],
@@ -328,64 +320,11 @@
   "sources": [
    {
     "doc": "java13",
-    "page": 11
-   },
-   {
-    "doc": "java13",
     "page": 13
    }
   ],
   "evidence": "교안 13장 13쪽 예제 13-1: in = new FileReader(\"c:/windows/system.ini\"); while ((c = in.read()) != -1) { System.out.print((char)c); } in.close(); catch (IOException e) — 파일 끝을 만나면 -1 리턴",
   "variantOf": "J-must-13-1",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "J-0012",
-  "subject": "java",
-  "pointIds": [
-   "J-12-2-runnable"
-  ],
-  "type": "code-blank",
-  "prompt": "Runnable 인터페이스로 만든 타이머입니다. 빈칸을 채우세요.",
-  "code": "class TimerRunnable implements Runnable {\n    private JLabel timerLabel;\n    public TimerRunnable(JLabel timerLabel) {\n        this.timerLabel = timerLabel;\n    }\n    @Override\n    public void run() {\n        int n=0;\n        while(true) {\n            timerLabel.setText(Integer.toString(n));\n            n++;\n            try {\n                Thread.sleep(1000);\n            }\n            catch(InterruptedException e) {\n                return;\n            }\n        }\n    }\n}",
-  "blanks": [
-   {
-    "line": 0,
-    "start": 20,
-    "end": 39,
-    "answer": "implements Runnable",
-    "accept": []
-   }
-  ],
-  "dim": [
-   {
-    "line": 3,
-    "start": 8,
-    "end": 37
-   },
-   {
-    "line": 9,
-    "start": 12,
-    "end": 52
-   },
-   {
-    "line": 10,
-    "start": 12,
-    "end": 16
-   }
-  ],
-  "sources": [
-   {
-    "doc": "java12",
-    "page": 21
-   },
-   {
-    "doc": "java12",
-    "page": 23
-   }
-  ],
-  "evidence": "교안 12장 23쪽 예제 12-2: class TimerRunnable implements Runnable { … }",
   "generated": true,
   "reviewed": true
  },
@@ -445,10 +384,10 @@
    },
    {
     "doc": "java12",
-    "page": 32
+    "page": 34
    }
   ],
-  "evidence": "교안 12장 32쪽: th.interrupt(); // TimerThread 강제 종료 / catch(InterruptedException e){ return; // 예외를 받고 스스로 리턴하여 종료 } — 만일 return 하지 않으면 스레드는 종료하지 않음",
+  "evidence": "교안 12장 31쪽: 강제 종료는 종료하고자 하는 스레드의 interrupt() 메소드 호출 / 34쪽: catch(InterruptedException e){ return; // 리턴하면 스레드 종료 }",
   "generated": true,
   "reviewed": true
  },
@@ -482,48 +421,6 @@
    }
   ],
   "evidence": "교안 12장 43쪽 예제 12-5: synchronized void print(String text) { … } // synchronized를 생략하면 한글과 영어가 한 줄에 섞여 출력되는 경우가 발생한다.",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "J-0020",
-  "subject": "java",
-  "pointIds": [
-   "J-wait-notify"
-  ],
-  "type": "code-blank",
-  "prompt": "예제 12-6의 fill()입니다. 바가 꽉 차면 기다리고, 채운 뒤에는 대기 중인 스레드 하나를 깨우도록 빈칸 두 곳을 채우세요.",
-  "code": "synchronized void fill() {\n    if(barSize == maxBarSize) {\n        try {\n            wait();\n        } catch (InterruptedException e) { return; }\n    }\n    barSize++;\n    repaint(); // 바 다시 그리기\n    notify();\n}",
-  "blanks": [
-   {
-    "line": 3,
-    "start": 12,
-    "end": 19,
-    "answer": "wait();",
-    "accept": []
-   },
-   {
-    "line": 8,
-    "start": 4,
-    "end": 13,
-    "answer": "notify();",
-    "accept": []
-   }
-  ],
-  "dim": [
-   {
-    "line": 7,
-    "start": 4,
-    "end": 26
-   }
-  ],
-  "sources": [
-   {
-    "doc": "java12",
-    "page": 51
-   }
-  ],
-  "evidence": "교안 12장 51쪽 예제 12-6: synchronized void fill() { if(barSize == maxBarSize) { try { wait(); } … } barSize++; repaint(); notify(); }",
   "generated": true,
   "reviewed": true
  },
@@ -564,115 +461,6 @@
   "reviewed": true
  },
  {
-  "id": "J-0023",
-  "subject": "java",
-  "pointIds": [
-   "J-writer-fw"
-  ],
-  "type": "code-blank",
-  "prompt": "예제 13-2: 키보드 입력을 EOF(ctrl-z)까지 읽어 c:/Temp/test.txt에 저장합니다. 빈칸 두 곳을 채우세요.",
-  "code": "InputStreamReader in = new InputStreamReader(System.in);\nFileWriter fout = null;\nint c;\ntry {\n    fout = new FileWriter(\"c:/Temp/test.txt\");\n    while ((c = in.read()) != -1) {\n        fout.write(c);\n    }\n    in.close();\n    fout.close();\n}\ncatch (IOException e) {\n    System.out.println(\"입출력 오류\");\n}",
-  "blanks": [
-   {
-    "line": 5,
-    "start": 16,
-    "end": 25,
-    "answer": "in.read()",
-    "accept": []
-   },
-   {
-    "line": 6,
-    "start": 13,
-    "end": 21,
-    "answer": "write(c)",
-    "accept": [
-     "write((char)c)"
-    ]
-   }
-  ],
-  "dim": [
-   {
-    "line": 12,
-    "start": 4,
-    "end": 33
-   }
-  ],
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 16
-   }
-  ],
-  "evidence": "교안 13장 16쪽 예제 13-2: fout = new FileWriter(\"c:/Temp/test.txt\"); while ((c = in.read()) != -1) { fout.write(c); // 키보드로부터 받은 문자를 파일에 저장 }",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "J-0027",
-  "subject": "java",
-  "pointIds": [
-   "J-13-copy"
-  ],
-  "type": "code-blank",
-  "prompt": "예제 13-8: 10KB 버퍼로 고속 복사합니다. 빈칸 두 곳을 채우세요.",
-  "code": "byte [] buf = new byte [1024*10];\nwhile(true) {\n    int n = fi.read(buf);\n    fo.write(buf, 0, n);\n    if(n < buf.length)\n        break;\n}",
-  "blanks": [
-   {
-    "line": 2,
-    "start": 15,
-    "end": 24,
-    "answer": "read(buf)",
-    "accept": [
-     "read(buf, 0, buf.length)"
-    ]
-   },
-   {
-    "line": 3,
-    "start": 7,
-    "end": 23,
-    "answer": "write(buf, 0, n)",
-    "accept": [
-     "write(buf,0,n)"
-    ]
-   }
-  ],
-  "dim": [],
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 33
-   }
-  ],
-  "evidence": "교안 13장 33쪽 예제 13-8: int n = fi.read(buf); // 버퍼 크기만큼 읽기. n은 실제 읽은 바이트 fo.write(buf, 0, n); // buf[0]부터 n 바이트 쓰기",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "J-0031",
-  "subject": "java",
-  "pointIds": [
-   "J-thread-state"
-  ],
-  "type": "method-result",
-  "prompt": "main() 메소드에서 아래 코드를 실행했을 때 s의 값을 쓰세요.",
-  "code": "long id = Thread.currentThread().getId();\nString name = Thread.currentThread().getName();\nint priority = Thread.currentThread().getPriority();\nThread.State s = Thread.currentThread().getState();",
-  "answer": "RUNNABLE",
-  "accept": [],
-  "sources": [
-   {
-    "doc": "java12",
-    "page": 26
-   },
-   {
-    "doc": "java12",
-    "page": 30
-   }
-  ],
-  "evidence": "교안 12장 30쪽 예제 12-3 실행 결과: 현재 스레드 이름 = main, 현재 스레드 ID = 1, 현재 스레드 우선순위 값 = 5, 현재 스레드 상태 = RUNNABLE",
-  "generated": true,
-  "reviewed": true
- },
- {
   "id": "J-0035",
   "subject": "java",
   "pointIds": [
@@ -694,27 +482,6 @@
    }
   ],
   "evidence": "교안 13장 22쪽 예제 13-4 실행 결과: 7 51 3 4 -1 24",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "J-0037",
-  "subject": "java",
-  "pointIds": [
-   "J-13-printf"
-  ],
-  "type": "method-result",
-  "prompt": "출력 결과를 쓰세요.",
-  "code": "System.out.printf(\"%b\", true);",
-  "answer": "true",
-  "accept": [],
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 29
-   }
-  ],
-  "evidence": "교안 13장 29쪽: %b boolean 출력 System.out.printf(\"%b\", true);",
   "generated": true,
   "reviewed": true
  },
@@ -844,56 +611,6 @@
   "reviewed": true
  },
  {
-  "id": "J-0058",
-  "subject": "java",
-  "pointIds": [
-   "J-thread-state"
-  ],
-  "type": "mcq-not",
-  "prompt": "스레드 상태에 대한 설명으로 옳지 않은 것을 고르세요.",
-  "choices": [
-   "NEW: 스레드가 생성되었지만 아직 실행할 준비가 되지 않은 상태",
-   "BLOCK: wait()를 호출하여 notify()를 기다리는 상태",
-   "RUNNABLE: 현재 실행되고 있거나, 실행 준비되어 스케줄링을 기다리는 상태",
-   "TERMINATED: 스레드가 종료한 상태"
-  ],
-  "answerIndex": 1,
-  "sources": [
-   {
-    "doc": "java12",
-    "page": 26
-   }
-  ],
-  "evidence": "교안 12장 26쪽: WAITING wait()를 호출한 상태 / BLOCK 스레드가 I/O 작업을 요청하면 JVM이 자동으로 BLOCK 상태로 만듦",
-  "generated": true,
-  "reviewed": true
- },
- {
-  "id": "J-0059",
-  "subject": "java",
-  "pointIds": [
-   "J-13-file"
-  ],
-  "type": "mcq-not",
-  "prompt": "File 클래스 메소드 설명으로 옳지 않은 것을 고르세요.",
-  "choices": [
-   "mkdir(): 새로운 디렉터리를 생성한다.",
-   "listFiles(): 디렉터리 내 파일과 서브 디렉터리 리스트를 File [] 배열로 리턴한다.",
-   "exists(): 파일 또는 디렉터리가 존재하면 true를 리턴한다.",
-   "length(): 파일이 마지막으로 변경된 시간을 리턴한다."
-  ],
-  "answerIndex": 3,
-  "sources": [
-   {
-    "doc": "java13",
-    "page": 25
-   }
-  ],
-  "evidence": "교안 13장 25쪽: long length() 파일의 크기 리턴 / long lastModified() 파일이 마지막으로 변경된 시간 리턴",
-  "generated": true,
-  "reviewed": true
- },
- {
   "id": "J-0060",
   "subject": "java",
   "pointIds": [
@@ -1011,95 +728,525 @@
   "reviewed": true
  },
  {
-  "id": "J-0068",
+  "id": "J-0072",
   "subject": "java",
   "pointIds": [
-   "J-thread-priority"
+   "J-must-timer"
   ],
-  "type": "mcq-not",
-  "prompt": "스레드 우선순위와 스케줄링에 대한 설명으로 옳지 않은 것을 고르세요.",
-  "choices": [
-   "스레드 우선순위의 최댓값은 10(MAX_PRIORITY)이다.",
-   "main() 스레드의 우선순위 값은 초기에 5이다.",
-   "JVM은 가장 높은 우선순위의 스레드를 우선적으로 스케줄링한다.",
-   "스레드는 부모 스레드와 다른 우선순위 값을 가지고 탄생한다."
+  "type": "code-blank",
+  "variantOf": "J-must-timer",
+  "prompt": "TimerThread의 스레드 코드가 끝나지 않고 계속 실행되도록 빈칸 두 곳을 채우세요.",
+  "code": "class TimerThread extends Thread {\n  int n = 0;\n  @Override\n  public void run() {\n    while(true) {\n      System.out.println(n);\n      n++;\n      try {\n        sleep(1000);\n      }\n      catch(InterruptedException e){return;}\n    }\n  }\n}\n\npublic class TestThread {\n  public static void main(String [] args) {\n    TimerThread th = new TimerThread();\n    th.start();\n  }\n}",
+  "blanks": [
+   {
+    "line": 3,
+    "start": 14,
+    "end": 19,
+    "answer": "run()",
+    "accept": []
+   },
+   {
+    "line": 4,
+    "start": 4,
+    "end": 15,
+    "answer": "while(true)",
+    "accept": [
+     "for(;;)"
+    ]
+   }
   ],
-  "answerIndex": 3,
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 34
+   },
+   {
+    "line": 5,
+    "start": 6,
+    "end": 28
+   }
+  ],
   "sources": [
    {
     "doc": "java12",
-    "page": 28
+    "page": 17
    }
   ],
-  "evidence": "교안 12장 28쪽: 최대값 = 10(MAX_PRIORITY) / main() 스레드의 우선순위 값은 초기에 5 / 스레드는 부모 스레드와 동일한 우선순위 값을 가지고 탄생 / 가장 높은 우선순위의 스레드가 우선적으로 스케쥴링",
+  "evidence": "교안 12장 17쪽: public void run() { while(true) { // 무한루프를 실행한다.",
   "generated": true,
   "reviewed": true
  },
  {
-  "id": "J-0069",
+  "id": "J-0073",
   "subject": "java",
   "pointIds": [
-   "J-13-exception",
-   "J-must-13-1"
+   "J-must-timer"
   ],
-  "type": "mcq-not",
-  "prompt": "파일 입출력과 FileReader에 대한 설명으로 옳지 않은 것을 고르세요.",
-  "choices": [
-   "FileReader의 read()는 파일 끝을 만나면 0을 리턴한다.",
-   "스트림을 생성하는 동안 파일 경로명이 틀리면 FileNotFoundException이 발생할 수 있다.",
-   "파일 읽기, 쓰기, 닫기를 하는 동안 IOException이 발생할 수 있다.",
-   "close()는 입력 스트림을 닫고 관련된 시스템 자원을 해제한다."
+  "type": "code-blank",
+  "variantOf": "J-must-timer",
+  "prompt": "n을 콘솔에 출력한 뒤 1 늘리도록 빈칸 두 곳을 채우세요.",
+  "code": "class TimerThread extends Thread {\n  int n = 0;\n  @Override\n  public void run() {\n    while(true) {\n      System.out.println(n);\n      n++;\n      try {\n        sleep(1000);\n      }\n      catch(InterruptedException e){return;}\n    }\n  }\n}\n\npublic class TestThread {\n  public static void main(String [] args) {\n    TimerThread th = new TimerThread();\n    th.start();\n  }\n}",
+  "blanks": [
+   {
+    "line": 5,
+    "start": 6,
+    "end": 28,
+    "answer": "System.out.println(n);",
+    "accept": [
+     "System.out.print(n+\"\\n\");"
+    ]
+   },
+   {
+    "line": 6,
+    "start": 6,
+    "end": 10,
+    "answer": "n++;",
+    "accept": [
+     "++n;",
+     "n+=1;",
+     "n=n+1;"
+    ]
+   }
   ],
-  "answerIndex": 0,
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 34
+   },
+   {
+    "line": 10,
+    "start": 6,
+    "end": 44
+   }
+  ],
   "sources": [
    {
-    "doc": "java13",
-    "page": 11
+    "doc": "java12",
+    "page": 17
+   }
+  ],
+  "evidence": "교안 12장 17쪽: System.out.println(n); n++; // 1초에 한 번씩 n을 증가시켜 콘솔에 출력한다.",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0074",
+  "subject": "java",
+  "pointIds": [
+   "J-12-4"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-12-4",
+  "prompt": "프레임 자신이 진동 스레드의 코드가 되도록 빈칸 두 곳을 채우세요.",
+  "code": "import java.awt.*;\nimport java.awt.event.*;\nimport javax.swing.*;\nimport java.util.Random;\n\npublic class VibratingFrame extends JFrame\n  implements Runnable {\n  private Thread th; // 진동하는 스레드\n\n  public VibratingFrame() {\n    setTitle(\"진동하는 프레임 만들기\");\n    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    setSize(200,200);\n    setLocation(300,300);\n    setVisible(true);\n\n    getContentPane().addMouseListener(new MouseAdapter() {\n      public void mousePressed(MouseEvent e) {\n        if(!th.isAlive()) return;\n        th.interrupt();\n      }\n    });\n\n    th = new Thread(this); // 진동하는 스레드 객체 생성\n    th.start(); // 진동 시작\n  }\n\n  @Override\n  public void run() {\n    Random r = new Random();\n\n    while(true) {\n      try {\n        Thread.sleep(20); // 20ms 잠자기\n      }\n      catch(InterruptedException e){\n        return; // 리턴하면 스레드 종료\n      }\n      int x = getX() + r.nextInt()%5;\n      int y = getY() + r.nextInt()%5;\n      setLocation(x, y);\n    }\n  }\n\n  public static void main(String [] args) {\n    new VibratingFrame();\n  }\n}",
+  "blanks": [
+   {
+    "line": 6,
+    "start": 2,
+    "end": 21,
+    "answer": "implements Runnable",
+    "accept": []
    },
    {
-    "doc": "java13",
-    "page": 12
+    "line": 23,
+    "start": 9,
+    "end": 25,
+    "answer": "new Thread(this)",
+    "accept": []
+   }
+  ],
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 18
    },
+   {
+    "line": 11,
+    "start": 4,
+    "end": 51
+   },
+   {
+    "line": 44,
+    "start": 2,
+    "end": 43
+   }
+  ],
+  "sources": [
+   {
+    "doc": "java12",
+    "page": 34
+   }
+  ],
+  "evidence": "교안 12장 34쪽: public class VibratingFrame extends JFrame implements Runnable / th = new Thread(this); // 프레임 객체가 Runnable 인터페이스를 구현한 객체이므로 this 가능",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0075",
+  "subject": "java",
+  "pointIds": [
+   "J-12-4"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-12-4",
+  "prompt": "스레드는 20ms씩 쉬면서 흔들고, 마우스를 누르면 진동이 멈추도록 빈칸 두 곳을 채우세요.",
+  "code": "import java.awt.*;\nimport java.awt.event.*;\nimport javax.swing.*;\nimport java.util.Random;\n\npublic class VibratingFrame extends JFrame\n  implements Runnable {\n  private Thread th; // 진동하는 스레드\n\n  public VibratingFrame() {\n    setTitle(\"진동하는 프레임 만들기\");\n    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    setSize(200,200);\n    setLocation(300,300);\n    setVisible(true);\n\n    getContentPane().addMouseListener(new MouseAdapter() {\n      public void mousePressed(MouseEvent e) {\n        if(!th.isAlive()) return;\n        th.interrupt();\n      }\n    });\n\n    th = new Thread(this); // 진동하는 스레드 객체 생성\n    th.start(); // 진동 시작\n  }\n\n  @Override\n  public void run() {\n    Random r = new Random();\n\n    while(true) {\n      try {\n        Thread.sleep(20); // 20ms 잠자기\n      }\n      catch(InterruptedException e){\n        return; // 리턴하면 스레드 종료\n      }\n      int x = getX() + r.nextInt()%5;\n      int y = getY() + r.nextInt()%5;\n      setLocation(x, y);\n    }\n  }\n\n  public static void main(String [] args) {\n    new VibratingFrame();\n  }\n}",
+  "blanks": [
+   {
+    "line": 19,
+    "start": 8,
+    "end": 23,
+    "answer": "th.interrupt();",
+    "accept": []
+   },
+   {
+    "line": 33,
+    "start": 8,
+    "end": 25,
+    "answer": "Thread.sleep(20);",
+    "accept": []
+   }
+  ],
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 18
+   },
+   {
+    "line": 11,
+    "start": 4,
+    "end": 51
+   },
+   {
+    "line": 44,
+    "start": 2,
+    "end": 43
+   }
+  ],
+  "sources": [
+   {
+    "doc": "java12",
+    "page": 34
+   }
+  ],
+  "evidence": "교안 12장 34쪽: th.interrupt(); / Thread.sleep(20); // 20ms 잠자기",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0076",
+  "subject": "java",
+  "pointIds": [
+   "J-12-5"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-12-5",
+  "prompt": "두 스레드가 공유 프린터에 한 줄씩 출력하도록 빈칸 두 곳을 채우세요.",
+  "code": "class SharedPrinter {\n  synchronized void print(String text) {\n    for(int i=0; i<text.length(); i++)\n      System.out.print(text.charAt(i));\n    System.out.println();\n  }\n}\n\nclass WorkerThread extends Thread {\n  private SharedPrinter p; // 공유 프린터 주소\n  private String [] text;\n\n  public WorkerThread(SharedPrinter p, String[] text) {\n    this.p = p;\n    this.text = text;\n  }\n\n  @Override\n  public void run() {\n    for (int i=0; i<text.length; i++) // 한 줄씩 출력\n      p.print(text[i]); // 공유 프린터에 출력\n  }\n}",
+  "blanks": [
+   {
+    "line": 8,
+    "start": 19,
+    "end": 33,
+    "answer": "extends Thread",
+    "accept": []
+   },
+   {
+    "line": 20,
+    "start": 6,
+    "end": 23,
+    "answer": "p.print(text[i]);",
+    "accept": [
+     "this.p.print(text[i]);"
+    ]
+   }
+  ],
+  "dim": [
+   {
+    "line": 13,
+    "start": 4,
+    "end": 15
+   },
+   {
+    "line": 14,
+    "start": 4,
+    "end": 21
+   }
+  ],
+  "sources": [
+   {
+    "doc": "java12",
+    "page": 43
+   }
+  ],
+  "evidence": "교안 12장 43쪽 예제 12-5: class WorkerThread extends Thread / p.print(text[i]); // 공유 프린터에 출력",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0077",
+  "subject": "java",
+  "pointIds": [
+   "J-must-13-1"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-must-13-1",
+  "prompt": "파일에서 읽은 값을 문자로 바꿔 화면에 출력하도록 빈칸 두 곳을 채우세요.",
+  "code": "import java.io.*;\n\npublic class FileReaderEx {\n  public static void main(String[] args) {\n    FileReader in = null;\n    try {\n      in = new FileReader(\"c:/windows/system.ini\");\n      int c;\n      while ((c = in.read()) != -1) { // 한 문자씩 파일 끝까지 읽는다.\n        System.out.print((char)c);\n      }\n      in.close();\n    }\n    catch (IOException e) {\n      System.out.println(\"입출력 오류\");\n    }\n  }\n}",
+  "blanks": [
+   {
+    "line": 8,
+    "start": 18,
+    "end": 27,
+    "answer": "in.read()",
+    "accept": []
+   },
+   {
+    "line": 9,
+    "start": 25,
+    "end": 32,
+    "answer": "(char)c",
+    "accept": []
+   }
+  ],
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 17
+   },
+   {
+    "line": 14,
+    "start": 6,
+    "end": 35
+   }
+  ],
+  "sources": [
    {
     "doc": "java13",
     "page": 13
    }
   ],
-  "evidence": "교안 13장 11쪽: 스트림 생성 동안 FileNotFoundException 발생 가능(파일의 경로명이 틀리거나…) / 파일 읽기, 쓰기, 닫기를 하는 동안 IOException 발생 가능 / 12쪽: void close() 입력 스트림을 닫고 관련된 시스템 자원 해제 / 13쪽: 파일 끝을 만나면 -1 리턴",
+  "evidence": "교안 13장 13쪽 예제 13-1: while ((c = in.read()) != -1) { System.out.print((char)c); }",
   "generated": true,
   "reviewed": true
  },
  {
-  "id": "J-0070",
+  "id": "J-0078",
   "subject": "java",
   "pointIds": [
-   "J-fis-fos",
-   "J-writer-fw"
+   "J-must-13-1"
   ],
-  "type": "mcq-not",
-  "prompt": "파일 출력·입력 스트림 메소드에 대한 설명으로 옳지 않은 것을 고르세요.",
-  "choices": [
-   "FileWriter의 write(int c)는 c를 char로 변환하여 한 개의 문자를 출력한다.",
-   "FileInputStream의 read(byte[] b)는 읽는 도중 EOF를 만나면 그때까지 읽은 바이트를 버리고 -1을 리턴한다.",
-   "FileOutputStream(String name, boolean append)에서 append가 true이면 파일의 마지막부터 데이터를 저장한다.",
-   "FileInputStream의 available()은 입력 스트림에서 현재 읽을 수 있는 바이트 수를 리턴한다."
+  "type": "code-blank",
+  "variantOf": "J-must-13-1",
+  "prompt": "파일 끝까지 한 문자씩 읽도록 while의 조건 전체를 채우세요.",
+  "code": "import java.io.*;\n\npublic class FileReaderEx {\n  public static void main(String[] args) {\n    FileReader in = null;\n    try {\n      in = new FileReader(\"c:/windows/system.ini\");\n      int c;\n      while ((c = in.read()) != -1) { // 한 문자씩 파일 끝까지 읽는다.\n        System.out.print((char)c);\n      }\n      in.close();\n    }\n    catch (IOException e) {\n      System.out.println(\"입출력 오류\");\n    }\n  }\n}",
+  "blanks": [
+   {
+    "line": 8,
+    "start": 13,
+    "end": 34,
+    "answer": "(c = in.read()) != -1",
+    "accept": []
+   }
   ],
-  "answerIndex": 1,
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 17
+   },
+   {
+    "line": 14,
+    "start": 6,
+    "end": 35
+   }
+  ],
   "sources": [
    {
     "doc": "java13",
-    "page": 15
-   },
-   {
-    "doc": "java13",
-    "page": 18
-   },
-   {
-    "doc": "java13",
-    "page": 21
+    "page": 13
    }
   ],
-  "evidence": "교안 13장 15쪽: void write(int c) c를 char로 변환하여 한 개의 문자 출력 / 18쪽: append가 true이면 name 이름의 파일의 마지막부터 데이터 저장 / 21쪽: int read(byte[] b) 최대 배열 b의 크기만큼 바이트를 읽음. 읽는 도중 EOF를 만나면 실제 읽은 바이트 수 리턴, int available() 입력 스트림에서 현재 읽을 수 있는 바이트 수 리턴",
+  "evidence": "교안 13장 13쪽 예제 13-1: while ((c = in.read()) != -1) { // 한 문자씩 파일 끝까지 읽는다.",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0079",
+  "subject": "java",
+  "pointIds": [
+   "J-fis-fos"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-fis-fos",
+  "prompt": "test.out 파일을 열고, 다 쓴 뒤 닫도록 빈칸 두 곳을 채우세요.",
+  "code": "import java.io.*;\n\npublic class FileOutputStreamEx {\n  public static void main(String[] args) {\n    byte b[] = {7,51,3,4,-1,24};\n\n    try {\n      FileOutputStream fout =\n        new FileOutputStream(\"c:/Temp/test.out\");\n      for(int i=0; i<b.length; i++)\n        fout.write(b[i]); // 배열 b의 바이너리를 그대로 기록\n\n      fout.close();\n    } catch(IOException e) { }\n    System.out.println(\"c:\\\\Temp\\\\test.out을 저장하였습니다.\");\n  }\n}",
+  "blanks": [
+   {
+    "line": 8,
+    "start": 8,
+    "end": 28,
+    "answer": "new FileOutputStream",
+    "accept": []
+   },
+   {
+    "line": 12,
+    "start": 6,
+    "end": 19,
+    "answer": "fout.close();",
+    "accept": []
+   }
+  ],
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "sources": [
+   {
+    "doc": "java13",
+    "page": 19
+   }
+  ],
+  "evidence": "교안 13장 19쪽 예제 13-3: FileOutputStream fout = new FileOutputStream(\"c:/Temp/test.out\"); … fout.close();",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0080",
+  "subject": "java",
+  "pointIds": [
+   "J-fis-fos"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-fis-fos",
+  "prompt": "배열 b의 값을 처음부터 끝까지 하나씩 파일에 기록하도록 빈칸 두 곳을 채우세요.",
+  "code": "import java.io.*;\n\npublic class FileOutputStreamEx {\n  public static void main(String[] args) {\n    byte b[] = {7,51,3,4,-1,24};\n\n    try {\n      FileOutputStream fout =\n        new FileOutputStream(\"c:/Temp/test.out\");\n      for(int i=0; i<b.length; i++)\n        fout.write(b[i]); // 배열 b의 바이너리를 그대로 기록\n\n      fout.close();\n    } catch(IOException e) { }\n    System.out.println(\"c:\\\\Temp\\\\test.out을 저장하였습니다.\");\n  }\n}",
+  "blanks": [
+   {
+    "line": 9,
+    "start": 21,
+    "end": 29,
+    "answer": "b.length",
+    "accept": [
+     "6"
+    ]
+   },
+   {
+    "line": 10,
+    "start": 8,
+    "end": 25,
+    "answer": "fout.write(b[i]);",
+    "accept": []
+   }
+  ],
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "sources": [
+   {
+    "doc": "java13",
+    "page": 19
+   }
+  ],
+  "evidence": "교안 13장 19쪽 예제 13-3: for(int i=0; i<b.length; i++) fout.write(b[i]); // 배열 b의 바이너리를 그대로 기록",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0081",
+  "subject": "java",
+  "pointIds": [
+   "J-fis-fos"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-fis-fos",
+  "prompt": "test.out 파일을 열고 파일 끝까지 한 바이트씩 읽도록 빈칸 두 곳을 채우세요.",
+  "code": "import java.io.*;\n\npublic class FileInputStreamEx {\n  public static void main(String[] args) {\n    byte b[] = new byte [6]; // 비어 있는 byte 배열\n    try {\n      FileInputStream fin =\n        new FileInputStream(\"c:/Temp/test.out\");\n      int n=0, c;\n      while((c = fin.read())!= -1) {\n        b[n] = (byte)c; // 읽은 바이트를 배열에 저장\n        n++;\n      }\n\n      System.out.println(\"c:\\\\Temp\\\\test.out에서 읽은 배열을 출력합니다.\");\n\n      for(int i=0; i<b.length; i++)\n        System.out.print(b[i]+\" \");\n      System.out.println();\n\n      fin.close();\n    } catch(IOException e) { }\n  }\n}",
+  "blanks": [
+   {
+    "line": 7,
+    "start": 8,
+    "end": 27,
+    "answer": "new FileInputStream",
+    "accept": []
+   },
+   {
+    "line": 9,
+    "start": 17,
+    "end": 27,
+    "answer": "fin.read()",
+    "accept": []
+   }
+  ],
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "sources": [
+   {
+    "doc": "java13",
+    "page": 22
+   }
+  ],
+  "evidence": "교안 13장 22쪽 예제 13-4: new FileInputStream(\"c:/Temp/test.out\"); … while((c = fin.read())!= -1)",
+  "generated": true,
+  "reviewed": true
+ },
+ {
+  "id": "J-0082",
+  "subject": "java",
+  "pointIds": [
+   "J-fis-fos"
+  ],
+  "type": "code-blank",
+  "variantOf": "J-fis-fos",
+  "prompt": "읽은 값을 byte 배열에 담고, 마지막에 스트림을 닫도록 빈칸 두 곳을 채우세요.",
+  "code": "import java.io.*;\n\npublic class FileInputStreamEx {\n  public static void main(String[] args) {\n    byte b[] = new byte [6]; // 비어 있는 byte 배열\n    try {\n      FileInputStream fin =\n        new FileInputStream(\"c:/Temp/test.out\");\n      int n=0, c;\n      while((c = fin.read())!= -1) {\n        b[n] = (byte)c; // 읽은 바이트를 배열에 저장\n        n++;\n      }\n\n      System.out.println(\"c:\\\\Temp\\\\test.out에서 읽은 배열을 출력합니다.\");\n\n      for(int i=0; i<b.length; i++)\n        System.out.print(b[i]+\" \");\n      System.out.println();\n\n      fin.close();\n    } catch(IOException e) { }\n  }\n}",
+  "blanks": [
+   {
+    "line": 10,
+    "start": 15,
+    "end": 22,
+    "answer": "(byte)c",
+    "accept": []
+   },
+   {
+    "line": 20,
+    "start": 6,
+    "end": 18,
+    "answer": "fin.close();",
+    "accept": []
+   }
+  ],
+  "dim": [
+   {
+    "line": 0,
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "sources": [
+   {
+    "doc": "java13",
+    "page": 22
+   }
+  ],
+  "evidence": "교안 13장 22쪽 예제 13-4: b[n] = (byte)c; // 읽은 바이트를 배열에 저장 / fin.close();",
   "generated": true,
   "reviewed": true
  }
